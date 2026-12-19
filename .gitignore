@@ -7,3 +7,9 @@ data/mirror/
 *.part
 data/cache/
 data/*.log
+# secrets: never commit (only .env.example, with empty values)
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
