@@ -92,6 +92,69 @@ class Catalog:
                if per.get(country, 0) > 0 and (dimension is None or self.level(lv).get("dimension") == dimension)]
         return sorted(out, key=lambda lv: -len(self.ancestors(lv)))
 
+    # ---- data quality (mirror/audit.py; docs/DESIGN_V2.md §2.6)
+    def quality(self, cuboid: str, measure: str, countries: list[str] | None = None) -> dict:
+        """{'rule': single | max_is_total | contaminated, 'drop_values': bool, 'quarantine': bool} for a query on
+        these countries. Before the audit has run, nothing is flagged."""
+        dq = self.data.get("data_quality") or {}
+        m = (dq.get("multiplicity", {}).get(cuboid) or {}).get(measure) or {}
+        asked = set(countries) if countries else None
+        touches = lambda cs: asked is None or bool(asked & set(cs))       # noqa: E731
+        hit = touches(m.get("countries", []))
+        rule = m.get("rule", "single")
+        rt = (dq.get("running_totals", {}).get(cuboid) or {}).get(measure) or {}
+        quarantined_rt = [c for c, e in rt.items() if e.get("quarantined")]
+        return {"rule": rule if rule == "max_is_total" or hit else "single",
+                "drop_values": rule == "contaminated" and hit and m.get("resolved", 0) > 0,
+                "quarantine": (rule == "contaminated" and hit and m.get("quarantined", 0) > 0) or touches(quarantined_rt)}
+
+    def quality_notes(self, cuboid: str, measure: str, countries: list[str], start: str, end: str) -> list[str]:
+        """Caveats for an answer the data-quality rules touched (only where the asked window meets them)."""
+        dq = self.data.get("data_quality") or {}
+        out = []
+        word = "deaths" if measure == "Deaths" else "cases"
+        countries = [c for c in countries if c not in self.derived(cuboid, measure)]   # left out anyway, and said why
+        m = (dq.get("multiplicity", {}).get(cuboid) or {}).get(measure) or {}
+        if m.get("rule") == "max_is_total":
+            out.append(f"each record holds the {word} of several age groups and of all ages together; the all-ages "
+                       "figure (the largest) was used, never the sum")
+        for c, e in (m.get("by_country") or {}).items():
+            if c in countries and e["first"] <= end and e["last"] >= start:
+                rec = lambda n: f"{n:,} record{'' if n == 1 else 's'}"          # noqa: E731
+                txt = (f"{c}: {rec(e['resolved'])} between {e['first']} and {e['last']} also carried a value copied "
+                       f"from the {m.get('source')} data, which was not counted")
+                if e["quarantined"]:
+                    txt += f"; {rec(e['quarantined'])} could not be told apart from it and {'was' if e['quarantined'] == 1 else 'were'} left out"
+                out.append(txt)
+        rt = (dq.get("running_totals", {}).get(cuboid) or {}).get(measure) or {}
+        for c in countries:
+            e = rt.get(c) or {}
+            if not e.get("quarantined") or not (e["first"] <= end and e["last"] >= start):
+                continue
+            sb = e.get("start_garbled")
+            if sb:
+                out.append(f"{c}: the first days of its running totals ({sb['from']} to {sb['until']} in "
+                           f"{sb['series']:,} of {sb['of']:,} regions) hold garbled values and were set aside, so its "
+                           f"{word} are counted from the day after")
+                continue
+            out.append(f"{c}: {e['quarantined']:,} region-days where the running total of {word} falls (a reporting "
+                       f"error or a later correction) were set aside, between {e['first']} and {e['last']}")
+        return out
+
+    def usable_from(self, cuboid: str, measure: str, country: str) -> str | None:
+        """First usable day when the start of a country's series was set aside (US: 2020-04-09)."""
+        dq = self.data.get("data_quality") or {}
+        sb = (((dq.get("running_totals", {}).get(cuboid) or {}).get(measure) or {}).get(country) or {}).get("start_garbled")
+        if not sb:
+            return None
+        import datetime as dt
+        return (dt.date.fromisoformat(sb["until"]) + dt.timedelta(days=1)).isoformat()
+
+    def derived(self, cuboid: str, measure: str) -> dict:
+        """Countries whose series in this cuboid only repeats another data set's records: {country: entry}."""
+        dq = self.data.get("data_quality") or {}
+        return (dq.get("derived", {}).get(cuboid) or {}).get(measure) or {}
+
     def semantics(self, cuboid: str, measure: str, country: str) -> str:
         """'cumulative' | 'per_period' | 'mixed' | 'unknown' (and 'unknown' when never checked)."""
         sem = self.cuboid(cuboid).get("measure_semantics", {}).get(measure, {})

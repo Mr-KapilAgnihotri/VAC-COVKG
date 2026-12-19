@@ -66,7 +66,14 @@ def no2_band(i: int) -> str:
     return "Good" if i % 3 else "Bad"
 
 
-def synthetic_dumps(root: Path, days: int = DAYS, spike_day: int | None = None) -> Path:
+# comorbidity, Bavaria, January 2020: each record holds age groups AND the all-ages total (the largest value),
+# as in the real CDC data; the conditions OVERLAP (one death can mention several)
+COMORBIDITY = {"Diabetes": ["20", "25", "45"], "Influenza and pneumonia": ["10", "4", "16", "30"], "Sepsis": ["8"]}
+COMORBIDITY_TOTALS = {"Diabetes": 45, "Influenza and pneumonia": 30, "Sepsis": 8}
+PLACE_OF_DEATH_TOTAL = 30 + 12 + 5 + 4          # every death in the place-of-death data, counted once
+
+
+def synthetic_dumps(root: Path, days: int = DAYS, spike_day: int | None = None, traps: bool = False) -> Path:
     """Italy (Roma, Admin2 grain): RUNNING TOTAL. Germany (Bavaria, Admin1 grain): DAILY counts.
     vaccineHesitancy: Bavaria, two score bands per day with DIFFERENT values (layout "split").
     airPollution: Bavaria, one observation per pollutant per day, the SAME count copied (layout "replicated").
@@ -77,6 +84,7 @@ def synthetic_dumps(root: Path, days: int = DAYS, spike_day: int | None = None) 
     (d / "vaccineHesitancyDataset").mkdir()
     (d / "airPollutionDataset").mkdir()
     (d / "placeOfDeathDataset").mkdir()
+    (d / "comorbidityDataset").mkdir()
     shutil.copy(FIXTURE_DUMPS / "cdw.ttl", d / "cdw.ttl")
     members = [f'<{ON}Day#{i}> <{QB4O}memberOf> <{CP}day> ; <{CA}dayName> "2020-01-{i:02d}" ; <{CA}inMonth> <{ON}Month#1> .'
                for i in range(1, days + 1)]
@@ -114,14 +122,18 @@ def synthetic_dumps(root: Path, days: int = DAYS, spike_day: int | None = None) 
                f'<{CP}adm1> <{ON}ADM1#5> ; <{CP}month> <{ON}Month#1> ; <{CP}deathPlaceType> <{ON}DeathPlaceType#> .')
     for i in range(1, days + 1):
         total += 2 * daily(i)
-        st.append(f'<urn:o:de{i}> {ds.format("spatioTemporalDataset")} ; <{CP}Confirmed> "{daily(i)}" ; <{CP}Deaths> "" ; '
+        # traps: day 2 also carries the occupation data's value for Bavaria that day (5; neither 5 nor the true 7 occurs
+        # in another data set that day), as Kosice's records do
+        extra = f', "{ENGINEER_CASES[2]}"' if traps and i == 2 else ""
+        st.append(f'<urn:o:de{i}> {ds.format("spatioTemporalDataset")} ; <{CP}Confirmed> "{daily(i)}"{extra} ; <{CP}Deaths> "" ; '
                   f'<{CP}adm1> <{ON}ADM1#5> ; <{CP}adm2> <{ON}ADM2#> ; <{CP}day> <{ON}Day#{i}> .')
         shown = 99_999 if i == spike_day else total          # a garbled day, as in the US county data
         st.append(f'<urn:o:it{i}> {ds.format("spatioTemporalDataset")} ; <{CP}Confirmed> "{shown}" ; <{CP}Deaths> "{i // 2}" ; '
                   f'<{CP}adm1> <{ON}ADM1#> ; <{CP}adm2> <{ON}ADM2#70> ; <{CP}day> <{ON}Day#{i}> .')
         for pol, band, base in (("pm", pm25_band(i), 1), ("no2", no2_band(i), 3)):
             pid = base + (band == "Bad")
-            ap.append(f'<urn:o:ap{i}_{pol}> {ds.format("airPollutionDataset")} ; <{CP}Confirmed> "{daily(i)}" ; '
+            # a data set copying the core counts copies the trap too (the real weather copy has the same 134 records)
+            ap.append(f'<urn:o:ap{i}_{pol}> {ds.format("airPollutionDataset")} ; <{CP}Confirmed> "{daily(i)}"{extra} ; '
                       f'<{CP}Deaths> "" ; <{CP}adm1> <{ON}ADM1#5> ; <{CP}day> <{ON}Day#{i}> ; <{CP}pollution> <{ON}Pollution#{pid}> .')
         for n, band in ((1, "Low"), (2, "High")):
             vh.append(f'<urn:o:vh{i}_{n}> {ds.format("vaccineHesitancyDataset")} ; <{CP}Confirmed> "{hesitancy(i, band)}" ; '
@@ -131,6 +143,14 @@ def synthetic_dumps(root: Path, days: int = DAYS, spike_day: int | None = None) 
     (d / "vaccineHesitancyDataset" / "vaccineHesitancyFact_tabox.ttl").write_text("\n".join(vh) + "\n", encoding="utf-8")
     (d / "placeOfDeathDataset" / "deathPlaceFact_tabox.ttl").write_text("\n".join(pd_) + "\n", encoding="utf-8")
     (d / "airPollutionDataset" / "airPollutionFact_tabox.ttl").write_text("\n".join(ap) + "\n", encoding="utf-8")
+    co = list(members)
+    for k, (name, values) in enumerate(COMORBIDITY.items(), 1):
+        co.append(f'<{ON}DiseaseSubtype#{k}> <{QB4O}memberOf> <{CP}diseaseSubtype> ; <{CA}diseaseSubtypeName> "{name}" ; '
+                  f'<{CA}diseaseSubtypeID> "{k}" .')
+        co.append(f'<urn:o:co{k}> {ds.format("comorbidityDataset")} ; <{CP}Confirmed> "" ; '
+                  f'<{CP}Deaths> {", ".join(chr(34) + v + chr(34) for v in values)} ; '
+                  f'<{CP}adm1> <{ON}ADM1#5> ; <{CP}month> <{ON}Month#1> ; <{CP}diseaseSubtype> <{ON}DiseaseSubtype#{k}> .')
+    (d / "comorbidityDataset" / "comorbidityFact_tabox.ttl").write_text("\n".join(co) + "\n", encoding="utf-8")
     _weather_and_occupation(d, members, days, ds)
     return d
 
@@ -191,6 +211,37 @@ def synthetic(tmp_path_factory):
     root = tmp_path_factory.mktemp("synthetic")
     stats = load.load(synthetic_dumps(root), root / "mirror", quiet=True)
     return Store(LocalEngine(root / "mirror")), stats
+
+
+@pytest.fixture(scope="session")
+def audited(tmp_path_factory):
+    """(store, catalog) of a synthetic cube WITH the data traps, after the data-quality audit (mirror/audit.py):
+    a contaminated core record (Bavaria, day 1), a garbled running-total day (Roma, day SPIKE_DAY)."""
+    import pyoxigraph as ox
+    from backend import overlap, schema_sync as ss
+    from backend.catalog import Catalog
+    from mirror import audit, load
+    from store import Store
+    from store.local import LocalEngine
+    root = tmp_path_factory.mktemp("audited")
+    stats = load.load(synthetic_dumps(root, spike_day=SPIKE_DAY, traps=True), root / "mirror", quiet=True)
+    s0 = Store(LocalEngine(root / "mirror"))
+    data, index = ss.sync(s0, stats, log=lambda *a: None)
+    s0.engine.store = None
+    del s0
+    w = ox.Store.read_only(str(root / "mirror"))
+    report, triples = audit.audit(w, data, index["members"])
+    del w
+    audit.write_quality_graph(triples, root / "mirror")
+    assert (root / "mirror" / "quality_stamp.txt").exists()
+    data["data_quality"] = report
+    cat = Catalog(data, index["members"])
+    store = Store(LocalEngine(root / "mirror"))
+    report["overlap"] = overlap.detect(cat, store, log=lambda *a: None)
+    return store, cat
+
+
+SPIKE_DAY = 6
 
 
 @pytest.fixture(scope="session")

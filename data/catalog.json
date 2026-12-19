@@ -5125,5 +5125,471 @@
     }
    }
   }
+ },
+ "data_quality": {
+  "rules": "docs/DESIGN_V2.md §2.6",
+  "multiplicity": {
+   "comorbidity": {
+    "Deaths": {
+     "records": 17868,
+     "rule": "max_is_total"
+    }
+   },
+   "spatiotemporal": {
+    "Confirmed": {
+     "records": 134,
+     "rule": "contaminated",
+     "source": "occupation",
+     "resolved": 88,
+     "quarantined": 46,
+     "countries": [
+      "Slovakia",
+      "Turkey"
+     ],
+     "by_country": {
+      "Turkey": {
+       "resolved": 0,
+       "quarantined": 45,
+       "first": "2020-04-13",
+       "last": "2020-11-19"
+      },
+      "Slovakia": {
+       "resolved": 88,
+       "quarantined": 1,
+       "first": "2020-08-01",
+       "last": "2020-10-31"
+      }
+     }
+    }
+   },
+   "weather": {
+    "Confirmed": {
+     "records": 134,
+     "rule": "contaminated",
+     "source": "occupation",
+     "resolved": 88,
+     "quarantined": 46,
+     "countries": [
+      "Slovakia",
+      "Turkey"
+     ],
+     "by_country": {
+      "Slovakia": {
+       "resolved": 88,
+       "quarantined": 1,
+       "first": "2020-08-01",
+       "last": "2020-10-31"
+      },
+      "Turkey": {
+       "resolved": 0,
+       "quarantined": 45,
+       "first": "2020-04-13",
+       "last": "2020-11-19"
+      }
+     }
+    }
+   }
+  },
+  "contamination": {},
+  "derived": {
+   "spatiotemporal": {
+    "Confirmed": {
+     "Turkey": {
+      "source": "occupation",
+      "region_days": 589,
+      "values_from_source": 1.0
+     }
+    }
+   },
+   "weather": {
+    "Confirmed": {
+     "Turkey": {
+      "source": "occupation",
+      "region_days": 589,
+      "values_from_source": 1.0
+     }
+    }
+   }
+  },
+  "running_totals": {
+   "urbanicity": {
+    "Confirmed": {
+     "United States": {
+      "values": 1572241,
+      "series": 3142,
+      "quarantined": 244846,
+      "records": 244846,
+      "start_garbled": {
+       "series": 3111,
+       "of": 3142,
+       "until": "2020-04-08",
+       "from": "2020-01-22"
+      },
+      "first": "2020-01-22",
+      "last": "2020-04-08"
+     }
+    },
+    "Deaths": {
+     "United States": {
+      "values": 1572241,
+      "series": 3142,
+      "quarantined": 235977,
+      "records": 235977,
+      "start_garbled": {
+       "series": 2277,
+       "of": 3142,
+       "until": "2020-04-08",
+       "from": "2020-01-22"
+      },
+      "first": "2020-01-22",
+      "last": "2020-04-08"
+     }
+    }
+   },
+   "airpollution": {
+    "Confirmed": {
+     "India": {
+      "values": 108276,
+      "series": 36,
+      "quarantined": 36,
+      "records": 216,
+      "start_garbled": null,
+      "first": "2020-12-15",
+      "last": "2021-07-18"
+     }
+    },
+    "Deaths": {
+     "India": {
+      "values": 108276,
+      "series": 36,
+      "quarantined": 8,
+      "records": 48,
+      "start_garbled": null,
+      "first": "2020-05-13",
+      "last": "2020-05-20"
+     }
+    }
+   },
+   "spatiotemporal": {
+    "Confirmed": {
+     "Afghanistan": {
+      "values": 17204,
+      "series": 34,
+      "quarantined": 276,
+      "records": 276,
+      "start_garbled": null,
+      "first": "2021-06-02",
+      "last": "2022-04-06"
+     },
+     "Croatia": {
+      "values": 11697,
+      "series": 21,
+      "quarantined": 23,
+      "records": 23,
+      "start_garbled": null,
+      "first": "2020-04-01",
+      "last": "2021-09-27"
+     },
+     "Denmark": {
+      "values": 88122,
+      "series": 98,
+      "quarantined": 4116,
+      "records": 4116,
+      "start_garbled": {
+       "series": 98,
+       "of": 98,
+       "until": "2020-04-08",
+       "from": "2020-02-26"
+      },
+      "first": "2020-02-26",
+      "last": "2020-04-08"
+     },
+     "Greece": {
+      "values": 47491,
+      "series": 52,
+      "quarantined": 56,
+      "records": 56,
+      "start_garbled": null,
+      "first": "2021-06-16",
+      "last": "2021-06-16"
+     },
+     "India": {
+      "values": 18046,
+      "series": 36,
+      "quarantined": 36,
+      "records": 36,
+      "start_garbled": null,
+      "first": "2020-12-15",
+      "last": "2021-07-18"
+     },
+     "Indonesia": {
+      "values": 19066,
+      "series": 34,
+      "quarantined": 1,
+      "records": 1,
+      "start_garbled": null,
+      "first": "2021-08-19",
+      "last": "2021-08-19"
+     },
+     "Ireland": {
+      "values": 24466,
+      "series": 26,
+      "quarantined": 176,
+      "records": 176,
+      "start_garbled": null,
+      "first": "2022-05-02",
+      "last": "2022-06-26"
+     },
+     "Netherlands": {
+      "values": 311408,
+      "series": 344,
+      "quarantined": 2377,
+      "records": 2377,
+      "start_garbled": null,
+      "first": "2020-11-19",
+      "last": "2022-09-21"
+     },
+     "United States": {
+      "values": 1572241,
+      "series": 3142,
+      "quarantined": 244846,
+      "records": 244846,
+      "start_garbled": {
+       "series": 3111,
+       "of": 3142,
+       "until": "2020-04-08",
+       "from": "2020-01-22"
+      },
+      "first": "2020-01-22",
+      "last": "2020-04-08"
+     }
+    },
+    "Deaths": {
+     "Afghanistan": {
+      "values": 17088,
+      "series": 34,
+      "quarantined": 186,
+      "records": 186,
+      "start_garbled": null,
+      "first": "2021-06-02",
+      "last": "2022-04-19"
+     },
+     "Croatia": {
+      "values": 11697,
+      "series": 21,
+      "quarantined": 164,
+      "records": 164,
+      "start_garbled": null,
+      "first": "2020-04-05",
+      "last": "2021-08-30"
+     },
+     "Greece": {
+      "values": 27458,
+      "series": 35,
+      "quarantined": 0,
+      "records": 0,
+      "start_garbled": null,
+      "first": null,
+      "last": null
+     },
+     "India": {
+      "values": 18046,
+      "series": 36,
+      "quarantined": 8,
+      "records": 8,
+      "start_garbled": null,
+      "first": "2020-05-13",
+      "last": "2020-05-20"
+     },
+     "Indonesia": {
+      "values": 19066,
+      "series": 34,
+      "quarantined": 4,
+      "records": 4,
+      "start_garbled": null,
+      "first": "2021-08-19",
+      "last": "2021-08-22"
+     },
+     "Netherlands": {
+      "values": 308710,
+      "series": 344,
+      "quarantined": 1625,
+      "records": 1625,
+      "start_garbled": null,
+      "first": "2020-10-17",
+      "last": "2022-08-12"
+     },
+     "United States": {
+      "values": 1572241,
+      "series": 3142,
+      "quarantined": 235977,
+      "records": 235977,
+      "start_garbled": {
+       "series": 2277,
+       "of": 3142,
+       "until": "2020-04-08",
+       "from": "2020-01-22"
+      },
+      "first": "2020-01-22",
+      "last": "2020-04-08"
+     }
+    }
+   },
+   "weather": {
+    "Confirmed": {
+     "Afghanistan": {
+      "values": 17170,
+      "series": 34,
+      "quarantined": 276,
+      "records": 276,
+      "start_garbled": null,
+      "first": "2021-06-02",
+      "last": "2022-04-06"
+     },
+     "Croatia": {
+      "values": 11697,
+      "series": 21,
+      "quarantined": 23,
+      "records": 23,
+      "start_garbled": null,
+      "first": "2020-04-01",
+      "last": "2021-09-27"
+     },
+     "Denmark": {
+      "values": 88122,
+      "series": 98,
+      "quarantined": 4116,
+      "records": 4116,
+      "start_garbled": {
+       "series": 98,
+       "of": 98,
+       "until": "2020-04-08",
+       "from": "2020-02-26"
+      },
+      "first": "2020-02-26",
+      "last": "2020-04-08"
+     },
+     "Greece": {
+      "values": 47283,
+      "series": 52,
+      "quarantined": 56,
+      "records": 56,
+      "start_garbled": null,
+      "first": "2021-06-16",
+      "last": "2021-06-16"
+     },
+     "India": {
+      "values": 18046,
+      "series": 36,
+      "quarantined": 36,
+      "records": 36,
+      "start_garbled": null,
+      "first": "2020-12-15",
+      "last": "2021-07-18"
+     },
+     "Indonesia": {
+      "values": 12923,
+      "series": 23,
+      "quarantined": 1,
+      "records": 1,
+      "start_garbled": null,
+      "first": "2021-08-19",
+      "last": "2021-08-19"
+     },
+     "Ireland": {
+      "values": 24466,
+      "series": 26,
+      "quarantined": 176,
+      "records": 176,
+      "start_garbled": null,
+      "first": "2022-05-02",
+      "last": "2022-06-26"
+     }
+    },
+    "Deaths": {
+     "Afghanistan": {
+      "values": 17050,
+      "series": 34,
+      "quarantined": 186,
+      "records": 186,
+      "start_garbled": null,
+      "first": "2021-06-02",
+      "last": "2022-04-19"
+     },
+     "Croatia": {
+      "values": 11697,
+      "series": 21,
+      "quarantined": 164,
+      "records": 164,
+      "start_garbled": null,
+      "first": "2020-04-05",
+      "last": "2021-08-30"
+     },
+     "Greece": {
+      "values": 27326,
+      "series": 35,
+      "quarantined": 0,
+      "records": 0,
+      "start_garbled": null,
+      "first": null,
+      "last": null
+     },
+     "India": {
+      "values": 18046,
+      "series": 36,
+      "quarantined": 8,
+      "records": 8,
+      "start_garbled": null,
+      "first": "2020-05-13",
+      "last": "2020-05-20"
+     },
+     "Indonesia": {
+      "values": 12923,
+      "series": 23,
+      "quarantined": 4,
+      "records": 4,
+      "start_garbled": null,
+      "first": "2021-08-19",
+      "last": "2021-08-22"
+     }
+    }
+   }
+  },
+  "quality_triples": 976510,
+  "overlap": {
+   "comorbidity": {
+    "diseaseSubtype": {
+     "overlapping": true,
+     "median_ratio": 2.41,
+     "months": 24,
+     "reference": "placeofdeath",
+     "country": "United States"
+    },
+    "diseaseType": {
+     "overlapping": true,
+     "median_ratio": 2.41,
+     "months": 24,
+     "reference": "placeofdeath",
+     "country": "United States"
+    }
+   },
+   "ethnicity": {
+    "race": {
+     "overlapping": false,
+     "median_ratio": 0.86,
+     "months": 25,
+     "reference": "placeofdeath",
+     "country": "United States"
+    },
+    "raceType": {
+     "overlapping": false,
+     "median_ratio": 0.86,
+     "months": 25,
+     "reference": "placeofdeath",
+     "country": "United States"
+    }
+   }
+  },
+  "seconds": 2265.7
  }
 }

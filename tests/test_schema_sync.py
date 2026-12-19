@@ -107,7 +107,8 @@ def test_catalog_accessors(synthetic):
     store, stats = synthetic
     data, index = ss.sync(store, stats, log=lambda *a: None)
     cat = Catalog(data, index["members"])
-    assert cat.cuboids_with_data() == ["airpollution", "occupation", "placeofdeath", "spatiotemporal", "vaccinehesitancy", "weather"]
+    assert cat.cuboids_with_data() == ["airpollution", "comorbidity", "occupation", "placeofdeath", "spatiotemporal",
+                                      "vaccinehesitancy", "weather"]
     assert cat.grain("spatiotemporal", "Italy") == ["adm2"]
     assert cat.semantics("spatiotemporal", "Confirmed", "Italy") == "cumulative"
     assert cat.semantics("spatiotemporal", "Confirmed", "Atlantis") == "unknown"

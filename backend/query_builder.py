@@ -44,6 +44,10 @@ DATA_START, DATA_END = "2020-01-01", "2022-12-31"   # the mirror's day members
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
+QUALITY_GRAPH = "https://bike-csecu.com/datasets/CovKG/graph/quality"      # written by mirror/audit.py
+QUALITY_NS = "https://bike-csecu.com/datasets/CovKG/quality#"
+
+
 class PlanError(ValueError):
     """The plan cannot be answered from this cube (message is shown to the user)."""
 
@@ -450,6 +454,26 @@ def _before(tl: str, start: str) -> str:
     return f"?tn IN ({', '.join(lit(m) for m in before)})" if before else "false"
 
 
+def _measure_value(cat: Catalog, plan: CubePlan, countries: list[str]) -> str:
+    """?raw / ?v for the measure, after the data-quality rules (mirror/audit.py, docs/DESIGN_V2.md §2.6):
+    - a record holding a total with its parts (comorbidity: age groups + all ages): its LARGEST value;
+    - values the audit found to be copied from another data set (dq:drop<Measure>) are skipped;
+    - records quarantined for this measure (dq:quarantined<Measure>) are skipped.
+    The checks are added only where the audit found something for this cuboid and these countries."""
+    m = cat.measure(plan.measure)["iri"]
+    q = cat.quality(plan.cuboid, plan.measure, countries)
+    if q["rule"] == "max_is_total":
+        out = (f'{{ SELECT ?o (MAX(xsd:decimal(?r0)) AS ?v) WHERE {{ ?o <{m}> ?r0 . FILTER(?r0 != "") }} GROUP BY ?o }} '
+               f'BIND(STR(?v) AS ?raw)')
+    else:
+        out = f'?o <{m}> ?raw . FILTER(?raw != "") BIND(xsd:decimal(?raw) AS ?v)'
+    if q["drop_values"]:
+        out += f' MINUS {{ GRAPH <{QUALITY_GRAPH}> {{ ?o <{QUALITY_NS}drop{plan.measure}> ?raw }} }}'
+    if q["quarantine"]:
+        out += f' MINUS {{ GRAPH <{QUALITY_GRAPH}> {{ ?o <{QUALITY_NS}quarantined{plan.measure}> ?why }} }}'   # an anti-join: FILTER NOT EXISTS per row cost +60% on whole-US queries, MINUS ~0
+    return out
+
+
 def _body(plan: CubePlan, cat: Catalog, countries: list[str], bucket: str | None,
           lower_bound: bool, group_var: str | None, series_var: str | None,
           stamp: bool = False) -> tuple[str, list[str]]:
@@ -486,7 +510,7 @@ def _body(plan: CubePlan, cat: Catalog, countries: list[str], bucket: str | None
             parts.append(f"BIND({src} AS {out_var}) {out_var} <{cat.level(role_level)['name_attr']}> {out_var}_name .")
     tt, tl = _time_triples(cat, C, bucket, plan.time.start, lower_bound)
     parts += [tt, _window(tl, plan.time.start, plan.time.end, lower_bound)]
-    parts.append(f'?o <{cat.measure(plan.measure)["iri"]}> ?raw . FILTER(?raw != "") BIND(xsd:decimal(?raw) AS ?v)')
+    parts.append(_measure_value(cat, plan, countries))
     if stamp:
         # "<sortable time>|<value>": the lexicographic MAX of these is the LATEST value (see
         # _last_value_sparql). Days: the ISO name sorts already. Months and years ('20-Jan' does not
@@ -559,6 +583,19 @@ def build(plan: CubePlan, cat: Catalog) -> tuple[list[Part], dict[str, str], lis
             raise PlanError(f"{', '.join(lacking)} {'does' if len(lacking) == 1 else 'do'} not record {level_words(lv)}s "
                             f"in CovKG's {CUBOID_WORDS.get(plan.cuboid, plan.cuboid)} data ({has})")
         caveats.append(f"left out, as they do not record {level_words(lv)}s: {has}")
+    caveats += cat.quality_notes(plan.cuboid, plan.measure, usable, plan.time.start, plan.time.end)
+    # a country whose series in this cuboid only repeats another data set's records (Turkey's "core" cases are
+    # its occupation records): the numbers are not what they claim to be, so the country is left out and named
+    derived = cat.derived(plan.cuboid, plan.measure)
+    gone = [c for c in usable if c in derived]
+    if gone:
+        why = "; ".join(f"{c}'s {CUBOID_WORDS.get(plan.cuboid, plan.cuboid)} data only repeats its "
+                        f"{CUBOID_WORDS.get(derived[c]['source'], derived[c]['source'])} records, so it does not give "
+                        f"{c}'s {'deaths' if plan.measure == 'Deaths' else 'cases'}" for c in gone)
+        usable = [c for c in usable if c not in gone]
+        if not usable:
+            raise PlanError(why)
+        caveats.append("left out: " + why)
     # a country can hold data for one measure only (Slovakia's occupation rows: cases, no deaths): such a
     # country is left out and SAID so; otherwise a sum of nothing would read "no deaths were recorded"
     cov_m = C.get("coverage", {}).get(plan.measure)

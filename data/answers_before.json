@@ -1,0 +1,2451 @@
+{
+ "Which district had the most confirmed cases on January 1, 2021 in Bangladesh and what is its population?": {
+  "text": "On 1 Jan 2021, Dhaka had the most new cases in Bangladesh, with 265. Dhaka's population is 14,734,701 (2022) according to Wikidata (CovKG itself holds no population figures).",
+  "facts": {
+   "measure": "cases",
+   "window": "1 Jan 2021",
+   "level": "adm2",
+   "groups_shown": 1,
+   "items": [
+    {
+     "name": "Dhaka",
+     "value": 265.0,
+     "population": 14734701,
+     "population_year": "2022"
+    }
+   ],
+   "filters": "in Bangladesh",
+   "caveats": []
+  },
+  "table": [
+   {
+    "name": "Dhaka",
+    "value": 265.0,
+    "population (Wikidata)": 14734701
+   }
+  ],
+  "caveats": [],
+  "seconds": 0.198
+ },
+ "What is the number of deaths among occupation Engineers in the United States in the year 2020 at hot temperature?": {
+  "text": "**Not applied:** \"hot temperature\" is recorded in CovKG's weather data, but the weather data cannot be matched: United States has deaths recorded per year only, not per day. The answer below ignores that condition.\n\nIn 2020, 15 deaths were recorded for Chemical Engineers, Civil Engineers, Electrical Engineers, Electronics Engineers and 7 more in United States.",
+  "facts": {
+   "measure": "deaths",
+   "window": "2020",
+   "total": 15.0,
+   "selection": "for Chemical Engineers, Civil Engineers, Electrical Engineers, Electronics Engineers and 7 more in United States",
+   "by_place": [
+    {
+     "name": "United States",
+     "value": 15.0
+    }
+   ],
+   "countries_with_data": [
+    "United States"
+   ],
+   "caveats": [
+    "not applied: hot temperature"
+   ]
+  },
+  "table": [
+   {
+    "name": "United States",
+    "value": 15.0
+   }
+  ],
+  "caveats": [
+   "not applied: hot temperature"
+  ],
+  "seconds": 0.074
+ },
+ "What disease comorbidity has the highest number of deaths during month February of year 2020?": {
+  "text": "No deaths were recorded for any disease in February 2020.",
+  "facts": {
+   "measure": "deaths",
+   "window": "February 2020",
+   "level": "diseaseSubtype",
+   "groups_shown": 21,
+   "items": [
+    {
+     "name": "Adult respiratory distress syndrome",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Alzheimer disease",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Cardiac arrest",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Cardiac arrhythmia",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Cerebrovascular diseases",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Chronic lower respiratory diseases",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Diabetes",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Heart failure",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Hypertensive diseases",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Influenza and pneumonia",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Intentional and unintentional injury, poisoning, and other adverse events",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Ischemic heart disease",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Malignant neoplasms",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Obesity",
+     "value": 0.0,
+     "share_percent": 0.0
+    },
+    {
+     "name": "Other diseases of the circulatory system",
+     "value": 0.0,
+     "share_percent": 0.0
+    }
+   ],
+   "caveats": []
+  },
+  "table": [
+   {
+    "name": "Adult respiratory distress syndrome",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Alzheimer disease",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Cardiac arrest",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Cardiac arrhythmia",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Cerebrovascular diseases",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Chronic lower respiratory diseases",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Diabetes",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Heart failure",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Hypertensive diseases",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Influenza and pneumonia",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Intentional and unintentional injury, poisoning, and other adverse events",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Ischemic heart disease",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Malignant neoplasms",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Obesity",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Other diseases of the circulatory system",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Other diseases of the respiratory system",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Renal failure",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Respiratory arrest",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Respiratory failure",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Sepsis",
+    "value": 0.0,
+    "share": 0.0
+   },
+   {
+    "name": "Vascular and unspecified dementia",
+    "value": 0.0,
+    "share": 0.0
+   }
+  ],
+  "caveats": [],
+  "seconds": 0.067
+ },
+ "What disease comorbidity has the highest number of deaths during month December of year 2020?": {
+  "text": "In December 2020, Influenza and pneumonia has the largest share with 88,876 new deaths (19.7% of the 451,797 shown). Next: Respiratory failure 16.6%; Hypertensive diseases 8.0%; Diabetes 6.7%.",
+  "facts": {
+   "measure": "deaths",
+   "window": "December 2020",
+   "level": "diseaseSubtype",
+   "groups_shown": 21,
+   "items": [
+    {
+     "name": "Influenza and pneumonia",
+     "value": 88876.0,
+     "share_percent": 19.67
+    },
+    {
+     "name": "Respiratory failure",
+     "value": 74903.0,
+     "share_percent": 16.58
+    },
+    {
+     "name": "Hypertensive diseases",
+     "value": 36109.0,
+     "share_percent": 7.99
+    },
+    {
+     "name": "Diabetes",
+     "value": 30098.0,
+     "share_percent": 6.66
+    },
+    {
+     "name": "Ischemic heart disease",
+     "value": 21564.0,
+     "share_percent": 4.77
+    },
+    {
+     "name": "Cardiac arrest",
+     "value": 21311.0,
+     "share_percent": 4.72
+    },
+    {
+     "name": "Vascular and unspecified dementia",
+     "value": 20387.0,
+     "share_percent": 4.51
+    },
+    {
+     "name": "Renal failure",
+     "value": 18786.0,
+     "share_percent": 4.16
+    },
+    {
+     "name": "Chronic lower respiratory diseases",
+     "value": 17784.0,
+     "share_percent": 3.94
+    },
+    {
+     "name": "Sepsis",
+     "value": 16839.0,
+     "share_percent": 3.73
+    },
+    {
+     "name": "Heart failure",
+     "value": 15707.0,
+     "share_percent": 3.48
+    },
+    {
+     "name": "Adult respiratory distress syndrome",
+     "value": 15449.0,
+     "share_percent": 3.42
+    },
+    {
+     "name": "Cardiac arrhythmia",
+     "value": 15411.0,
+     "share_percent": 3.41
+    },
+    {
+     "name": "Other diseases of the circulatory system",
+     "value": 12399.0,
+     "share_percent": 2.74
+    },
+    {
+     "name": "Cerebrovascular diseases",
+     "value": 9274.0,
+     "share_percent": 2.05
+    }
+   ],
+   "sum_of_values_shown": 451797.0,
+   "filters": "",
+   "caveats": []
+  },
+  "table": [
+   {
+    "name": "Influenza and pneumonia",
+    "value": 88876.0,
+    "share": 19.67
+   },
+   {
+    "name": "Respiratory failure",
+    "value": 74903.0,
+    "share": 16.58
+   },
+   {
+    "name": "Hypertensive diseases",
+    "value": 36109.0,
+    "share": 7.99
+   },
+   {
+    "name": "Diabetes",
+    "value": 30098.0,
+    "share": 6.66
+   },
+   {
+    "name": "Ischemic heart disease",
+    "value": 21564.0,
+    "share": 4.77
+   },
+   {
+    "name": "Cardiac arrest",
+    "value": 21311.0,
+    "share": 4.72
+   },
+   {
+    "name": "Vascular and unspecified dementia",
+    "value": 20387.0,
+    "share": 4.51
+   },
+   {
+    "name": "Renal failure",
+    "value": 18786.0,
+    "share": 4.16
+   },
+   {
+    "name": "Chronic lower respiratory diseases",
+    "value": 17784.0,
+    "share": 3.94
+   },
+   {
+    "name": "Sepsis",
+    "value": 16839.0,
+    "share": 3.73
+   },
+   {
+    "name": "Heart failure",
+    "value": 15707.0,
+    "share": 3.48
+   },
+   {
+    "name": "Adult respiratory distress syndrome",
+    "value": 15449.0,
+    "share": 3.42
+   },
+   {
+    "name": "Cardiac arrhythmia",
+    "value": 15411.0,
+    "share": 3.41
+   },
+   {
+    "name": "Other diseases of the circulatory system",
+    "value": 12399.0,
+    "share": 2.74
+   },
+   {
+    "name": "Cerebrovascular diseases",
+    "value": 9274.0,
+    "share": 2.05
+   },
+   {
+    "name": "Malignant neoplasms",
+    "value": 8716.0,
+    "share": 1.93
+   },
+   {
+    "name": "Alzheimer disease",
+    "value": 7761.0,
+    "share": 1.72
+   },
+   {
+    "name": "Other diseases of the respiratory system",
+    "value": 6966.0,
+    "share": 1.54
+   },
+   {
+    "name": "Obesity",
+    "value": 6563.0,
+    "share": 1.45
+   },
+   {
+    "name": "Respiratory arrest",
+    "value": 3731.0,
+    "share": 0.83
+   },
+   {
+    "name": "Intentional and unintentional injury, poisoning, and other adverse events",
+    "value": 3163.0,
+    "share": 0.7
+   }
+  ],
+  "caveats": [],
+  "seconds": 0.066
+ },
+ "How many confirmed cases are in urban areas compared to rural areas in the United States?": {
+  "text": "In 2020 to 2022, 14,390,205 cases were recorded for Metropolitan, Nonmetropolitan in United States.",
+  "facts": {
+   "measure": "cases",
+   "window": "2020 to 2022",
+   "total": 14390205.0,
+   "selection": "for Metropolitan, Nonmetropolitan in United States",
+   "by_place": [
+    {
+     "name": "United States",
+     "value": 14390205.0
+    }
+   ],
+   "countries_with_data": [
+    "United States"
+   ],
+   "caveats": [
+    "United States: CovKG's urbanicity data for this measure runs from 2020-01-22 to 2021-06-10"
+   ]
+  },
+  "table": [
+   {
+    "name": "United States",
+    "value": 14390205.0
+   }
+  ],
+  "caveats": [
+   "United States: CovKG's urbanicity data for this measure runs from 2020-01-22 to 2021-06-10"
+  ],
+  "seconds": 99.012
+ },
+ "Which countries have the strongest vaccine hesitancy for vaccines available after one year?": {
+  "text": "**Not applied:** \"hesitancy\" is recorded in CovKG's vaccine-hesitancy data, but no class was named (e.g. \"Agree to  vaccinate if vaccines are available this week\", \"Agree to vaccinate if vaccines are available after one year\", \"Agree to vaccinate if vaccines are available anytime in 2021\"). The answer below ignores that condition.\n\nGermany shows the strongest hesitancy for vaccines available after year from now: 13.0% of its 23 respondents answered \"Strongly disagree\". Next: Denmark 11.1%; Netherlands 10.7%.",
+  "facts": {
+   "window": "2020 to 2022",
+   "answers": [
+    "Strongly disagree"
+   ],
+   "range": "Available after year from now",
+   "items": [
+    {
+     "name": "Germany",
+     "share_percent": 13.0,
+     "answered_hesitant": 3.0,
+     "respondents": 23.0
+    },
+    {
+     "name": "Denmark",
+     "share_percent": 11.1,
+     "answered_hesitant": 2.0,
+     "respondents": 18.0
+    },
+    {
+     "name": "Netherlands",
+     "share_percent": 10.7,
+     "answered_hesitant": 3.0,
+     "respondents": 28.0
+    }
+   ],
+   "caveats": [
+    "not applied: hesitancy",
+    "Australia, Canada, France, Germany, Israel, Japan, Netherlands, Spain: too little data to tell daily counts from running totals, so their values were added up as daily counts",
+    "Australia: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-01-31",
+    "Canada: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-02-05",
+    "Denmark: CovKG's vaccine-hesitancy data for this measure runs from 2020-11-11 to 2021-11-01",
+    "France: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-01-31",
+    "Germany: CovKG's vaccine-hesitancy data for this measure runs from 2020-11-11 to 2021-02-05",
+    "Israel: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-26 to 2022-01-31",
+    "Japan: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-01-26",
+    "Netherlands: CovKG's vaccine-hesitancy data for this measure runs from 2020-11-11 to 2021-12-01",
+    "Spain: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-01-27"
+   ]
+  },
+  "table": [
+   {
+    "name": "Germany",
+    "value": 13.0
+   },
+   {
+    "name": "Denmark",
+    "value": 11.1
+   },
+   {
+    "name": "Netherlands",
+    "value": 10.7
+   }
+  ],
+  "caveats": [
+   "not applied: hesitancy",
+   "Australia, Canada, France, Germany, Israel, Japan, Netherlands, Spain: too little data to tell daily counts from running totals, so their values were added up as daily counts",
+   "Australia: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-01-31",
+   "Canada: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-02-05",
+   "Denmark: CovKG's vaccine-hesitancy data for this measure runs from 2020-11-11 to 2021-11-01",
+   "France: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-01-31",
+   "Germany: CovKG's vaccine-hesitancy data for this measure runs from 2020-11-11 to 2021-02-05",
+   "Israel: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-26 to 2022-01-31",
+   "Japan: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-01-26",
+   "Netherlands: CovKG's vaccine-hesitancy data for this measure runs from 2020-11-11 to 2021-12-01",
+   "Spain: CovKG's vaccine-hesitancy data for this measure runs from 2022-01-24 to 2022-01-27"
+  ],
+  "seconds": 0.039
+ },
+ "How many deaths occurred in homelike environments in month January of year 2021?": {
+  "text": "In January 2021, 28,544 deaths were recorded for Homelike in United States.",
+  "facts": {
+   "measure": "deaths",
+   "window": "January 2021",
+   "total": 28544.0,
+   "selection": "for Homelike",
+   "by_place": [
+    {
+     "name": "United States",
+     "value": 28544.0
+    }
+   ],
+   "countries_with_data": [
+    "United States"
+   ],
+   "caveats": []
+  },
+  "table": [
+   {
+    "name": "United States",
+    "value": 28544.0
+   }
+  ],
+  "caveats": [],
+  "seconds": 0.027
+ },
+ "What kind of thermal weather has most number of confirmed and/or death on January 1, 2021 in Feni, Chittagong, Bangladesh?": {
+  "text": "On 1 Jan 2021, the only temperature band recorded in Feni was Very Warm, with 1 new case.\n\n**CovKG's weather data holds no deaths for Bangladesh.**",
+  "facts": {
+   "measure": "cases",
+   "window": "1 Jan 2021",
+   "level": "thermalSubtype",
+   "groups_shown": 1,
+   "items": [
+    {
+     "name": "Very Warm",
+     "value": 1.0,
+     "share_percent": 100.0
+    }
+   ],
+   "sum_of_values_shown": 1.0,
+   "filters": "in Feni",
+   "caveats": [
+    "CovKG's weather data holds no deaths for Bangladesh"
+   ]
+  },
+  "table": [
+   {
+    "name": "Very Warm",
+    "value": 1.0,
+    "share": 100.0
+   }
+  ],
+  "caveats": [
+   "CovKG's weather data holds no deaths for Bangladesh"
+  ],
+  "seconds": 0.245
+ },
+ "How many patients died of Covid-19 in Asia in region of hazardous air pollution in 2020?": {
+  "text": "In 2020, 99,978 deaths were recorded for Hazardous CO, Hazardous NO2, Hazardous O3, Hazardous PM10 and 2 more in Asia (data for India).",
+  "facts": {
+   "measure": "deaths",
+   "window": "2020",
+   "total": 99978.0,
+   "selection": "for Hazardous CO, Hazardous NO2, Hazardous O3, Hazardous PM10 and 2 more in Asia",
+   "by_place": [
+    {
+     "name": "Asia",
+     "value": 99978.0
+    }
+   ],
+   "countries_with_data": [
+    "India"
+   ],
+   "caveats": [
+    "1 falls in running totals (data corrections) counted as 0",
+    "India: running totals were turned into daily new values before being matched with each day's attribute",
+    "India: CovKG's air-pollution data for deaths runs from 2020-01-30 to 2021-08-11"
+   ]
+  },
+  "table": [
+   {
+    "name": "Asia",
+    "value": 99978.0
+   }
+  ],
+  "caveats": [
+   "1 falls in running totals (data corrections) counted as 0",
+   "India: running totals were turned into daily new values before being matched with each day's attribute",
+   "India: CovKG's air-pollution data for deaths runs from 2020-01-30 to 2021-08-11"
+  ],
+  "seconds": 0.404
+ },
+ "Which race has the most deaths in 2021?": {
+  "text": "In 2021, White has the largest share with 301,648 new deaths (80.0% of the 377,272 shown). Next: Black 15.8%; Asian 3.0%; Alaskan Native 1.1%.\n\n**Note:** 70,334 of the 447,606 deaths (15.7%) are recorded with no race in CovKG, so they are in none of the groups shown.",
+  "facts": {
+   "measure": "deaths",
+   "window": "2021",
+   "level": "race",
+   "groups_shown": 5,
+   "items": [
+    {
+     "name": "White",
+     "value": 301648.0,
+     "share_percent": 79.96
+    },
+    {
+     "name": "Black",
+     "value": 59436.0,
+     "share_percent": 15.75
+    },
+    {
+     "name": "Asian",
+     "value": 11475.0,
+     "share_percent": 3.04
+    },
+    {
+     "name": "Alaskan Native",
+     "value": 4003.0,
+     "share_percent": 1.06
+    },
+    {
+     "name": "Hawaiian",
+     "value": 710.0,
+     "share_percent": 0.19
+    }
+   ],
+   "sum_of_values_shown": 377272.0,
+   "filters": "",
+   "caveats": [
+    "70,334 of the 447,606 deaths (15.7%) are recorded with no race in CovKG, so they are in none of the groups shown"
+   ],
+   "not_classified": 70334.0,
+   "total_including_unclassified": 447606.0
+  },
+  "table": [
+   {
+    "name": "White",
+    "value": 301648.0,
+    "share": 79.96
+   },
+   {
+    "name": "Black",
+    "value": 59436.0,
+    "share": 15.75
+   },
+   {
+    "name": "Asian",
+    "value": 11475.0,
+    "share": 3.04
+   },
+   {
+    "name": "Alaskan Native",
+    "value": 4003.0,
+    "share": 1.06
+   },
+   {
+    "name": "Hawaiian",
+    "value": 710.0,
+    "share": 0.19
+   }
+  ],
+  "caveats": [
+   "70,334 of the 447,606 deaths (15.7%) are recorded with no race in CovKG, so they are in none of the groups shown"
+  ],
+  "seconds": 0.035
+ },
+ "What is the total number of confirmed cases in medical professions?": {
+  "text": "In 2020 to 2022, 124 cases were recorded for Health Professionals, Health Associate Professionals in Slovakia.",
+  "facts": {
+   "measure": "cases",
+   "window": "2020 to 2022",
+   "total": 124.0,
+   "selection": "for Health Professionals, Health Associate Professionals",
+   "by_place": [
+    {
+     "name": "Slovakia",
+     "value": 124.0
+    }
+   ],
+   "countries_with_data": [
+    "Slovakia"
+   ],
+   "caveats": [
+    "left out, as they do not record submajor occupations: Turkey records major occupation group",
+    "United States: CovKG's occupation data holds no case counts for it",
+    "Slovakia: CovKG's occupation data for this measure runs from 2020-08-01 to 2020-10-31"
+   ]
+  },
+  "table": [
+   {
+    "name": "Slovakia",
+    "value": 124.0
+   }
+  ],
+  "caveats": [
+   "left out, as they do not record submajor occupations: Turkey records major occupation group",
+   "United States: CovKG's occupation data holds no case counts for it",
+   "Slovakia: CovKG's occupation data for this measure runs from 2020-08-01 to 2020-10-31"
+  ],
+  "seconds": 0.027
+ },
+ "Deaths by comorbidity in the United States in 2021": {
+  "text": "In 2021, Influenza and pneumonia has the largest share in United States with 475,710 new deaths (23.4% of the 2,036,744 shown). Next: Respiratory failure 18.3%; Hypertensive diseases 6.9%; Diabetes 5.9%.",
+  "facts": {
+   "measure": "deaths",
+   "window": "2021",
+   "level": "diseaseSubtype",
+   "groups_shown": 21,
+   "items": [
+    {
+     "name": "Influenza and pneumonia",
+     "value": 475710.0,
+     "share_percent": 23.36
+    },
+    {
+     "name": "Respiratory failure",
+     "value": 372574.0,
+     "share_percent": 18.29
+    },
+    {
+     "name": "Hypertensive diseases",
+     "value": 140220.0,
+     "share_percent": 6.88
+    },
+    {
+     "name": "Diabetes",
+     "value": 121028.0,
+     "share_percent": 5.94
+    },
+    {
+     "name": "Renal failure",
+     "value": 98533.0,
+     "share_percent": 4.84
+    },
+    {
+     "name": "Cardiac arrest",
+     "value": 97945.0,
+     "share_percent": 4.81
+    },
+    {
+     "name": "Adult respiratory distress syndrome",
+     "value": 86936.0,
+     "share_percent": 4.27
+    },
+    {
+     "name": "Sepsis",
+     "value": 84112.0,
+     "share_percent": 4.13
+    },
+    {
+     "name": "Ischemic heart disease",
+     "value": 79024.0,
+     "share_percent": 3.88
+    },
+    {
+     "name": "Chronic lower respiratory diseases",
+     "value": 65378.0,
+     "share_percent": 3.21
+    },
+    {
+     "name": "Cardiac arrhythmia",
+     "value": 60759.0,
+     "share_percent": 2.98
+    },
+    {
+     "name": "Other diseases of the circulatory system",
+     "value": 60388.0,
+     "share_percent": 2.96
+    },
+    {
+     "name": "Heart failure",
+     "value": 55977.0,
+     "share_percent": 2.75
+    },
+    {
+     "name": "Obesity",
+     "value": 45188.0,
+     "share_percent": 2.22
+    },
+    {
+     "name": "Vascular and unspecified dementia",
+     "value": 42586.0,
+     "share_percent": 2.09
+    }
+   ],
+   "sum_of_values_shown": 2036744.0,
+   "filters": "in United States",
+   "caveats": []
+  },
+  "table": [
+   {
+    "name": "Influenza and pneumonia",
+    "value": 475710.0,
+    "share": 23.36
+   },
+   {
+    "name": "Respiratory failure",
+    "value": 372574.0,
+    "share": 18.29
+   },
+   {
+    "name": "Hypertensive diseases",
+    "value": 140220.0,
+    "share": 6.88
+   },
+   {
+    "name": "Diabetes",
+    "value": 121028.0,
+    "share": 5.94
+   },
+   {
+    "name": "Renal failure",
+    "value": 98533.0,
+    "share": 4.84
+   },
+   {
+    "name": "Cardiac arrest",
+    "value": 97945.0,
+    "share": 4.81
+   },
+   {
+    "name": "Adult respiratory distress syndrome",
+    "value": 86936.0,
+    "share": 4.27
+   },
+   {
+    "name": "Sepsis",
+    "value": 84112.0,
+    "share": 4.13
+   },
+   {
+    "name": "Ischemic heart disease",
+    "value": 79024.0,
+    "share": 3.88
+   },
+   {
+    "name": "Chronic lower respiratory diseases",
+    "value": 65378.0,
+    "share": 3.21
+   },
+   {
+    "name": "Cardiac arrhythmia",
+    "value": 60759.0,
+    "share": 2.98
+   },
+   {
+    "name": "Other diseases of the circulatory system",
+    "value": 60388.0,
+    "share": 2.96
+   },
+   {
+    "name": "Heart failure",
+    "value": 55977.0,
+    "share": 2.75
+   },
+   {
+    "name": "Obesity",
+    "value": 45188.0,
+    "share": 2.22
+   },
+   {
+    "name": "Vascular and unspecified dementia",
+    "value": 42586.0,
+    "share": 2.09
+   },
+   {
+    "name": "Other diseases of the respiratory system",
+    "value": 39219.0,
+    "share": 1.93
+   },
+   {
+    "name": "Malignant neoplasms",
+    "value": 37342.0,
+    "share": 1.83
+   },
+   {
+    "name": "Cerebrovascular diseases",
+    "value": 32383.0,
+    "share": 1.59
+   },
+   {
+    "name": "Intentional and unintentional injury, poisoning, and other adverse events",
+    "value": 15300.0,
+    "share": 0.75
+   },
+   {
+    "name": "Alzheimer disease",
+    "value": 13997.0,
+    "share": 0.69
+   },
+   {
+    "name": "Respiratory arrest",
+    "value": 12145.0,
+    "share": 0.6
+   }
+  ],
+  "caveats": [],
+  "seconds": 30.214
+ },
+ "Deaths with diabetes in Texas in January 2021": {
+  "text": "Over January 2021, Texas recorded 4,017 new deaths. The highest month was 2021-01 with 4,017 new deaths; the data runs from 2021-01 to 2021-01.",
+  "facts": {
+   "measure": "deaths",
+   "window": "January 2021",
+   "grain": "month",
+   "places": "Texas",
+   "series": [
+    {
+     "name": "all",
+     "total": 4017.0,
+     "peak_period": "2021-01",
+     "peak_value": 4017.0,
+     "periods": 1,
+     "first_period": "2021-01",
+     "last_period": "2021-01"
+    }
+   ],
+   "caveats": []
+  },
+  "table": [
+   {
+    "period": "2021-01",
+    "series": "all",
+    "value": 4017.0
+   }
+  ],
+  "caveats": [],
+  "seconds": 0.255
+ },
+ "Monthly deaths with diabetes in the United States in 2021": {
+  "text": "Over 2021, United States recorded 121,028 new deaths. The highest month was 2021-01 with 32,169 new deaths; the data runs from 2021-01 to 2021-12.",
+  "facts": {
+   "measure": "deaths",
+   "window": "2021",
+   "grain": "month",
+   "places": "United States",
+   "series": [
+    {
+     "name": "all",
+     "total": 121028.0,
+     "peak_period": "2021-01",
+     "peak_value": 32169.0,
+     "periods": 12,
+     "first_period": "2021-01",
+     "last_period": "2021-12"
+    }
+   ],
+   "caveats": []
+  },
+  "table": [
+   {
+    "period": "2021-01",
+    "series": "all",
+    "value": 32169.0
+   },
+   {
+    "period": "2021-02",
+    "series": "all",
+    "value": 14327.0
+   },
+   {
+    "period": "2021-03",
+    "series": "all",
+    "value": 6001.0
+   },
+   {
+    "period": "2021-04",
+    "series": "all",
+    "value": 4482.0
+   },
+   {
+    "period": "2021-05",
+    "series": "all",
+    "value": 3423.0
+   },
+   {
+    "period": "2021-06",
+    "series": "all",
+    "value": 1564.0
+   },
+   {
+    "period": "2021-07",
+    "series": "all",
+    "value": 2171.0
+   },
+   {
+    "period": "2021-08",
+    "series": "all",
+    "value": 12166.0
+   },
+   {
+    "period": "2021-09",
+    "series": "all",
+    "value": 15960.0
+   },
+   {
+    "period": "2021-10",
+    "series": "all",
+    "value": 10341.0
+   },
+   {
+    "period": "2021-11",
+    "series": "all",
+    "value": 7666.0
+   },
+   {
+    "period": "2021-12",
+    "series": "all",
+    "value": 10758.0
+   }
+  ],
+  "caveats": [],
+  "seconds": 5.15
+ },
+ "How many deaths had influenza and pneumonia in 2020?": {
+  "text": "In 2020, 311,743 deaths were recorded for Influenza and pneumonia in United States.",
+  "facts": {
+   "measure": "deaths",
+   "window": "2020",
+   "total": 311743.0,
+   "selection": "for Influenza and pneumonia",
+   "by_place": [
+    {
+     "name": "United States",
+     "value": 311743.0
+    }
+   ],
+   "countries_with_data": [
+    "United States"
+   ],
+   "caveats": []
+  },
+  "table": [
+   {
+    "name": "United States",
+    "value": 311743.0
+   }
+  ],
+  "caveats": [],
+  "seconds": 11.94
+ },
+ "Cases in Slovakia by region in 2020": {
+  "text": "In 2020, Kosice had the most new cases among the 8 states / regions shown in Slovakia, with 22,969. Next: Bratislava (18,497); Presov (6,313); Zilina (6,231).",
+  "facts": {
+   "measure": "cases",
+   "window": "2020",
+   "level": "adm1",
+   "groups_shown": 8,
+   "items": [
+    {
+     "name": "Kosice",
+     "value": 22969.0
+    },
+    {
+     "name": "Bratislava",
+     "value": 18497.0
+    },
+    {
+     "name": "Presov",
+     "value": 6313.0
+    },
+    {
+     "name": "Zilina",
+     "value": 6231.0
+    },
+    {
+     "name": "Trencin",
+     "value": 4856.0
+    },
+    {
+     "name": "Nitra",
+     "value": 4790.0
+    },
+    {
+     "name": "Trnava",
+     "value": 3841.0
+    },
+    {
+     "name": "Banska Bystrica",
+     "value": 3797.0
+    }
+   ],
+   "filters": "in Slovakia",
+   "caveats": [
+    "Slovakia: CovKG's case data for this measure runs from 2020-03-19 to 2022-09-11"
+   ]
+  },
+  "table": [
+   {
+    "name": "Kosice",
+    "value": 22969.0
+   },
+   {
+    "name": "Bratislava",
+    "value": 18497.0
+   },
+   {
+    "name": "Presov",
+    "value": 6313.0
+   },
+   {
+    "name": "Zilina",
+    "value": 6231.0
+   },
+   {
+    "name": "Trencin",
+    "value": 4856.0
+   },
+   {
+    "name": "Nitra",
+    "value": 4790.0
+   },
+   {
+    "name": "Trnava",
+    "value": 3841.0
+   },
+   {
+    "name": "Banska Bystrica",
+    "value": 3797.0
+   }
+  ],
+  "caveats": [
+   "Slovakia: CovKG's case data for this measure runs from 2020-03-19 to 2022-09-11"
+  ],
+  "seconds": 0.264
+ },
+ "Monthly cases in Slovakia in 2020": {
+  "text": "Over 2020, Slovakia recorded 71,294 new cases. The highest month was 2020-12 with 32,030 new cases; the data runs from 2020-03 to 2020-12.",
+  "facts": {
+   "measure": "cases",
+   "window": "2020",
+   "grain": "month",
+   "places": "Slovakia",
+   "series": [
+    {
+     "name": "all",
+     "total": 71294.0,
+     "peak_period": "2020-12",
+     "peak_value": 32030.0,
+     "periods": 10,
+     "first_period": "2020-03",
+     "last_period": "2020-12"
+    }
+   ],
+   "caveats": [
+    "Slovakia: CovKG's case data for this measure runs from 2020-03-19 to 2022-09-11"
+   ]
+  },
+  "table": [
+   {
+    "period": "2020-03",
+    "series": "all",
+    "value": 79.0
+   },
+   {
+    "period": "2020-04",
+    "series": "all",
+    "value": 392.0
+   },
+   {
+    "period": "2020-05",
+    "series": "all",
+    "value": 41.0
+   },
+   {
+    "period": "2020-06",
+    "series": "all",
+    "value": 23.0
+   },
+   {
+    "period": "2020-07",
+    "series": "all",
+    "value": 159.0
+   },
+   {
+    "period": "2020-08",
+    "series": "all",
+    "value": 1496.0
+   },
+   {
+    "period": "2020-09",
+    "series": "all",
+    "value": 5109.0
+   },
+   {
+    "period": "2020-10",
+    "series": "all",
+    "value": 17972.0
+   },
+   {
+    "period": "2020-11",
+    "series": "all",
+    "value": 13993.0
+   },
+   {
+    "period": "2020-12",
+    "series": "all",
+    "value": 32030.0
+   }
+  ],
+  "caveats": [
+   "Slovakia: CovKG's case data for this measure runs from 2020-03-19 to 2022-09-11"
+  ],
+  "seconds": 0.23
+ },
+ "Cases in Kosice in September 2020": {
+  "text": "Over September 2020, Kosice recorded 3,590 new cases. The highest day was 2020-09-28 with 343 new cases; the data runs from 2020-09-01 to 2020-09-30.",
+  "facts": {
+   "measure": "cases",
+   "window": "September 2020",
+   "grain": "day",
+   "places": "Kosice",
+   "series": [
+    {
+     "name": "all",
+     "total": 3590.0,
+     "peak_period": "2020-09-28",
+     "peak_value": 343.0,
+     "periods": 30,
+     "first_period": "2020-09-01",
+     "last_period": "2020-09-30"
+    }
+   ],
+   "caveats": []
+  },
+  "table": [
+   {
+    "period": "2020-09-01",
+    "series": "all",
+    "value": 25.0
+   },
+   {
+    "period": "2020-09-02",
+    "series": "all",
+    "value": 14.0
+   },
+   {
+    "period": "2020-09-03",
+    "series": "all",
+    "value": 15.0
+   },
+   {
+    "period": "2020-09-04",
+    "series": "all",
+    "value": 36.0
+   },
+   {
+    "period": "2020-09-05",
+    "series": "all",
+    "value": 15.0
+   },
+   {
+    "period": "2020-09-06",
+    "series": "all",
+    "value": 34.0
+   },
+   {
+    "period": "2020-09-07",
+    "series": "all",
+    "value": 33.0
+   },
+   {
+    "period": "2020-09-08",
+    "series": "all",
+    "value": 11.0
+   },
+   {
+    "period": "2020-09-09",
+    "series": "all",
+    "value": 14.0
+   },
+   {
+    "period": "2020-09-10",
+    "series": "all",
+    "value": 19.0
+   },
+   {
+    "period": "2020-09-11",
+    "series": "all",
+    "value": 62.0
+   },
+   {
+    "period": "2020-09-12",
+    "series": "all",
+    "value": 63.0
+   },
+   {
+    "period": "2020-09-13",
+    "series": "all",
+    "value": 55.0
+   },
+   {
+    "period": "2020-09-14",
+    "series": "all",
+    "value": 256.0
+   },
+   {
+    "period": "2020-09-15",
+    "series": "all",
+    "value": 152.0
+   },
+   {
+    "period": "2020-09-16",
+    "series": "all",
+    "value": 156.0
+   },
+   {
+    "period": "2020-09-17",
+    "series": "all",
+    "value": 179.0
+   },
+   {
+    "period": "2020-09-18",
+    "series": "all",
+    "value": 184.0
+   },
+   {
+    "period": "2020-09-19",
+    "series": "all",
+    "value": 108.0
+   },
+   {
+    "period": "2020-09-20",
+    "series": "all",
+    "value": 84.0
+   },
+   {
+    "period": "2020-09-21",
+    "series": "all",
+    "value": 151.0
+   },
+   {
+    "period": "2020-09-22",
+    "series": "all",
+    "value": 156.0
+   },
+   {
+    "period": "2020-09-23",
+    "series": "all",
+    "value": 187.0
+   },
+   {
+    "period": "2020-09-24",
+    "series": "all",
+    "value": 194.0
+   },
+   {
+    "period": "2020-09-25",
+    "series": "all",
+    "value": 195.0
+   },
+   {
+    "period": "2020-09-26",
+    "series": "all",
+    "value": 176.0
+   },
+   {
+    "period": "2020-09-27",
+    "series": "all",
+    "value": 96.0
+   },
+   {
+    "period": "2020-09-28",
+    "series": "all",
+    "value": 343.0
+   },
+   {
+    "period": "2020-09-29",
+    "series": "all",
+    "value": 281.0
+   },
+   {
+    "period": "2020-09-30",
+    "series": "all",
+    "value": 296.0
+   }
+  ],
+  "caveats": [],
+  "seconds": 325.693
+ },
+ "Top 10 US states by cases in 2020": {
+  "text": "In 2020, California had the most new cases among the 10 states / regions shown in United States, with 2,243,565. Next: Texas (1,770,920); Florida (1,297,289); Illinois (946,966).",
+  "facts": {
+   "measure": "cases",
+   "window": "2020",
+   "level": "adm1",
+   "groups_shown": 10,
+   "items": [
+    {
+     "name": "California",
+     "value": 2243565.0
+    },
+    {
+     "name": "Texas",
+     "value": 1770920.0
+    },
+    {
+     "name": "Florida",
+     "value": 1297289.0
+    },
+    {
+     "name": "Illinois",
+     "value": 946966.0
+    },
+    {
+     "name": "New York",
+     "value": 822221.0
+    },
+    {
+     "name": "Ohio",
+     "value": 690277.0
+    },
+    {
+     "name": "Pennsylvania",
+     "value": 623907.0
+    },
+    {
+     "name": "Tennessee",
+     "value": 549340.0
+    },
+    {
+     "name": "North Carolina",
+     "value": 541201.0
+    },
+    {
+     "name": "Wisconsin",
+     "value": 537308.0
+    }
+   ],
+   "filters": "in United States",
+   "caveats": [
+    "United States: CovKG's case data for this measure runs from 2020-01-22 to 2021-06-10"
+   ]
+  },
+  "table": [
+   {
+    "name": "California",
+    "value": 2243565.0
+   },
+   {
+    "name": "Texas",
+    "value": 1770920.0
+   },
+   {
+    "name": "Florida",
+    "value": 1297289.0
+   },
+   {
+    "name": "Illinois",
+    "value": 946966.0
+   },
+   {
+    "name": "New York",
+    "value": 822221.0
+   },
+   {
+    "name": "Ohio",
+    "value": 690277.0
+   },
+   {
+    "name": "Pennsylvania",
+    "value": 623907.0
+   },
+   {
+    "name": "Tennessee",
+    "value": 549340.0
+   },
+   {
+    "name": "North Carolina",
+    "value": 541201.0
+   },
+   {
+    "name": "Wisconsin",
+    "value": 537308.0
+   }
+  ],
+  "caveats": [
+   "United States: CovKG's case data for this measure runs from 2020-01-22 to 2021-06-10"
+  ],
+  "seconds": 63.021
+ },
+ "Cases in Los Angeles County in March 2020": {
+  "error": "QueryTimeout('query ran longer than 3600 s')"
+ },
+ "Monthly cases in California in 2020": {
+  "text": "Over 2020, California recorded 5,882,986 new cases. The highest month was 2020-02 with 2,728,855 new cases; the data runs from 2020-01 to 2020-12.",
+  "facts": {
+   "measure": "cases",
+   "window": "2020",
+   "grain": "month",
+   "places": "California",
+   "series": [
+    {
+     "name": "all",
+     "total": 5882986.0,
+     "peak_period": "2020-02",
+     "peak_value": 2728855.0,
+     "periods": 12,
+     "first_period": "2020-01",
+     "last_period": "2020-12"
+    }
+   ],
+   "caveats": [
+    "1 falls in running totals (data corrections) shown as 0",
+    "United States: CovKG's case data for this measure runs from 2020-01-22 to 2021-06-10"
+   ]
+  },
+  "table": [
+   {
+    "period": "2020-01",
+    "series": "all",
+    "value": 932925.0
+   },
+   {
+    "period": "2020-02",
+    "series": "all",
+    "value": 2728855.0
+   },
+   {
+    "period": "2020-03",
+    "series": "all",
+    "value": 8772.0
+   },
+   {
+    "period": "2020-04",
+    "series": "all",
+    "value": 0.0
+   },
+   {
+    "period": "2020-05",
+    "series": "all",
+    "value": 62381.0
+   },
+   {
+    "period": "2020-06",
+    "series": "all",
+    "value": 117657.0
+   },
+   {
+    "period": "2020-07",
+    "series": "all",
+    "value": 270663.0
+   },
+   {
+    "period": "2020-08",
+    "series": "all",
+    "value": 211551.0
+   },
+   {
+    "period": "2020-09",
+    "series": "all",
+    "value": 107662.0
+   },
+   {
+    "period": "2020-10",
+    "series": "all",
+    "value": 112673.0
+   },
+   {
+    "period": "2020-11",
+    "series": "all",
+    "value": 296374.0
+   },
+   {
+    "period": "2020-12",
+    "series": "all",
+    "value": 1033473.0
+   }
+  ],
+  "caveats": [
+   "1 falls in running totals (data corrections) shown as 0",
+   "United States: CovKG's case data for this measure runs from 2020-01-22 to 2021-06-10"
+  ],
+  "seconds": 16.441
+ },
+ "Top 10 German states by cases in 2021": {
+  "text": "In 2021, Bavaria had the most new cases among the 10 states / regions shown in Germany, with 1,397,122. Next: North Rhine-Westphalia (1,370,111); Baden-Wurttemberg (1,076,682); Saxony (729,325).",
+  "facts": {
+   "measure": "cases",
+   "window": "2021",
+   "level": "adm1",
+   "groups_shown": 10,
+   "items": [
+    {
+     "name": "Bavaria",
+     "value": 1397122.0
+    },
+    {
+     "name": "North Rhine-Westphalia",
+     "value": 1370111.0
+    },
+    {
+     "name": "Baden-Wurttemberg",
+     "value": 1076682.0
+    },
+    {
+     "name": "Saxony",
+     "value": 729325.0
+    },
+    {
+     "name": "Hesse",
+     "value": 474348.0
+    },
+    {
+     "name": "Lower Saxony",
+     "value": 460718.0
+    },
+    {
+     "name": "Thuringia",
+     "value": 344318.0
+    },
+    {
+     "name": "Berlin",
+     "value": 320866.0
+    },
+    {
+     "name": "Rhineland-Palatinate",
+     "value": 286170.0
+    },
+    {
+     "name": "Brandenburg",
+     "value": 271556.0
+    }
+   ],
+   "filters": "in Germany",
+   "caveats": []
+  },
+  "table": [
+   {
+    "name": "Bavaria",
+    "value": 1397122.0
+   },
+   {
+    "name": "North Rhine-Westphalia",
+    "value": 1370111.0
+   },
+   {
+    "name": "Baden-Wurttemberg",
+    "value": 1076682.0
+   },
+   {
+    "name": "Saxony",
+    "value": 729325.0
+   },
+   {
+    "name": "Hesse",
+    "value": 474348.0
+   },
+   {
+    "name": "Lower Saxony",
+    "value": 460718.0
+   },
+   {
+    "name": "Thuringia",
+    "value": 344318.0
+   },
+   {
+    "name": "Berlin",
+    "value": 320866.0
+   },
+   {
+    "name": "Rhineland-Palatinate",
+    "value": 286170.0
+   },
+   {
+    "name": "Brandenburg",
+    "value": 271556.0
+   }
+  ],
+  "caveats": [],
+  "seconds": 0.03
+ },
+ "Which countries had the most deaths in 2021?": {
+  "text": "In 2021, India had the most new deaths among the 8 countries shown, with 280,441. Next: United States (258,243); Indonesia (119,189); South Africa (62,676).",
+  "facts": {
+   "measure": "deaths",
+   "window": "2021",
+   "level": "country",
+   "groups_shown": 8,
+   "items": [
+    {
+     "name": "India",
+     "value": 280441.0
+    },
+    {
+     "name": "United States",
+     "value": 258243.0
+    },
+    {
+     "name": "Indonesia",
+     "value": 119189.0
+    },
+    {
+     "name": "South Africa",
+     "value": 62676.0
+    },
+    {
+     "name": "Netherlands",
+     "value": 9497.0
+    },
+    {
+     "name": "Afghanistan",
+     "value": 5087.0
+    },
+    {
+     "name": "Croatia",
+     "value": 4730.0
+    },
+    {
+     "name": "Greece",
+     "value": 0.0
+    }
+   ],
+   "filters": "",
+   "caveats": [
+    "Austria, Bangladesh, Denmark, Finland, Germany, Ireland, Italy, Lithuania, Poland, Slovakia, Sweden, Turkey: CovKG's case data holds no deaths for them",
+    "Croatia: CovKG's case data for deaths runs from 2020-03-21 to 2021-10-01",
+    "India: CovKG's case data for deaths runs from 2020-01-30 to 2021-08-11",
+    "Indonesia: CovKG's case data for deaths runs from 2020-01-08 to 2021-09-30",
+    "United States: CovKG's case data for deaths runs from 2020-01-22 to 2021-06-10"
+   ]
+  },
+  "table": [
+   {
+    "name": "India",
+    "value": 280441.0
+   },
+   {
+    "name": "United States",
+    "value": 258243.0
+   },
+   {
+    "name": "Indonesia",
+    "value": 119189.0
+   },
+   {
+    "name": "South Africa",
+    "value": 62676.0
+   },
+   {
+    "name": "Netherlands",
+    "value": 9497.0
+   },
+   {
+    "name": "Afghanistan",
+    "value": 5087.0
+   },
+   {
+    "name": "Croatia",
+    "value": 4730.0
+   },
+   {
+    "name": "Greece",
+    "value": 0.0
+   }
+  ],
+  "caveats": [
+   "Austria, Bangladesh, Denmark, Finland, Germany, Ireland, Italy, Lithuania, Poland, Slovakia, Sweden, Turkey: CovKG's case data holds no deaths for them",
+   "Croatia: CovKG's case data for deaths runs from 2020-03-21 to 2021-10-01",
+   "India: CovKG's case data for deaths runs from 2020-01-30 to 2021-08-11",
+   "Indonesia: CovKG's case data for deaths runs from 2020-01-08 to 2021-09-30",
+   "United States: CovKG's case data for deaths runs from 2020-01-22 to 2021-06-10"
+  ],
+  "seconds": 98.932
+ },
+ "Monthly cases in India in 2021": {
+  "text": "Over 2021, India recorded 21,769,837 new cases. The highest month was 2021-05 with 9,284,558 new cases; the data runs from 2021-01 to 2021-08.",
+  "facts": {
+   "measure": "cases",
+   "window": "2021",
+   "grain": "month",
+   "places": "India",
+   "series": [
+    {
+     "name": "all",
+     "total": 21769837.0,
+     "peak_period": "2021-05",
+     "peak_value": 9284558.0,
+     "periods": 8,
+     "first_period": "2021-01",
+     "last_period": "2021-08"
+    }
+   ],
+   "caveats": [
+    "India: CovKG's case data for this measure runs from 2020-01-30 to 2021-08-11"
+   ]
+  },
+  "table": [
+   {
+    "period": "2021-01",
+    "series": "all",
+    "value": 479509.0
+   },
+   {
+    "period": "2021-02",
+    "series": "all",
+    "value": 350548.0
+   },
+   {
+    "period": "2021-03",
+    "series": "all",
+    "value": 1052604.0
+   },
+   {
+    "period": "2021-04",
+    "series": "all",
+    "value": 6613641.0
+   },
+   {
+    "period": "2021-05",
+    "series": "all",
+    "value": 9284558.0
+   },
+   {
+    "period": "2021-06",
+    "series": "all",
+    "value": 2315314.0
+   },
+   {
+    "period": "2021-07",
+    "series": "all",
+    "value": 1251145.0
+   },
+   {
+    "period": "2021-08",
+    "series": "all",
+    "value": 422518.0
+   }
+  ],
+  "caveats": [
+   "India: CovKG's case data for this measure runs from 2020-01-30 to 2021-08-11"
+  ],
+  "seconds": 0.037
+ },
+ "Share of cases by country in 2020": {
+  "text": "In 2020, United States has the largest share with 19,228,573 new cases (46.9% of the 41,005,123 shown). Next: India 25.0%; Italy 7.1%; Germany 5.5%.",
+  "facts": {
+   "measure": "cases",
+   "window": "2020",
+   "level": "country",
+   "groups_shown": 20,
+   "items": [
+    {
+     "name": "United States",
+     "value": 19228573.0,
+     "share_percent": 46.89
+    },
+    {
+     "name": "India",
+     "value": 10266674.0,
+     "share_percent": 25.04
+    },
+    {
+     "name": "Italy",
+     "value": 2898059.0,
+     "share_percent": 7.07
+    },
+    {
+     "name": "Germany",
+     "value": 2253466.0,
+     "share_percent": 5.5
+    },
+    {
+     "name": "Poland",
+     "value": 1581268.0,
+     "share_percent": 3.86
+    },
+    {
+     "name": "South Africa",
+     "value": 1057008.0,
+     "share_percent": 2.58
+    },
+    {
+     "name": "Netherlands",
+     "value": 792590.0,
+     "share_percent": 1.93
+    },
+    {
+     "name": "Indonesia",
+     "value": 744224.0,
+     "share_percent": 1.81
+    },
+    {
+     "name": "Sweden",
+     "value": 568557.0,
+     "share_percent": 1.39
+    },
+    {
+     "name": "Austria",
+     "value": 477255.0,
+     "share_percent": 1.16
+    },
+    {
+     "name": "Bangladesh",
+     "value": 226398.0,
+     "share_percent": 0.55
+    },
+    {
+     "name": "Croatia",
+     "value": 210837.0,
+     "share_percent": 0.51
+    },
+    {
+     "name": "Lithuania",
+     "value": 177089.0,
+     "share_percent": 0.43
+    },
+    {
+     "name": "Denmark",
+     "value": 160773.0,
+     "share_percent": 0.39
+    },
+    {
+     "name": "Greece",
+     "value": 131314.0,
+     "share_percent": 0.32
+    }
+   ],
+   "sum_of_values_shown": 41005123.0,
+   "filters": "",
+   "caveats": [
+    "Turkey: too little data to tell daily counts from running totals, so its values were added up as daily counts",
+    "Afghanistan: CovKG's case data for this measure runs from 2020-03-22 to 2022-10-04",
+    "Austria: CovKG's case data for this measure runs from 2020-03-10 to 2022-09-11",
+    "Bangladesh: CovKG's case data for this measure runs from 2020-07-07 to 2022-11-28",
+    "Croatia: CovKG's case data for this measure runs from 2020-03-21 to 2021-10-01",
+    "Denmark: CovKG's case data for this measure runs from 2020-02-26 to 2022-09-09",
+    "Germany: CovKG's case data for this measure runs from 2020-01-15 to 2022-09-11",
+    "Greece: CovKG's case data for this measure runs from 2020-02-26 to 2022-10-04",
+    "India: CovKG's case data for this measure runs from 2020-01-30 to 2021-08-11",
+    "Indonesia: CovKG's case data for this measure runs from 2020-01-08 to 2021-09-30",
+    "Ireland: CovKG's case data for this measure runs from 2020-02-27 to 2022-09-26",
+    "Italy: CovKG's case data for this measure runs from 2020-02-11 to 2022-02-27",
+    "Lithuania: CovKG's case data for this measure runs from 2020-03-12 to 2022-09-11",
+    "Netherlands: CovKG's case data for this measure runs from 2020-03-02 to 2022-09-30",
+    "Poland: CovKG's case data for this measure runs from 2020-03-16 to 2022-02-27",
+    "Slovakia: CovKG's case data for this measure runs from 2020-03-19 to 2022-09-11",
+    "South Africa: CovKG's case data for this measure runs from 2020-03-05 to 2022-09-14",
+    "Sweden: CovKG's case data for this measure runs from 2020-02-17 to 2022-09-11",
+    "Turkey: CovKG's case data for this measure runs from 2020-04-13 to 2020-11-25",
+    "United States: CovKG's case data for this measure runs from 2020-01-22 to 2021-06-10"
+   ]
+  },
+  "table": [
+   {
+    "name": "United States",
+    "value": 19228573.0,
+    "share": 46.89
+   },
+   {
+    "name": "India",
+    "value": 10266674.0,
+    "share": 25.04
+   },
+   {
+    "name": "Italy",
+    "value": 2898059.0,
+    "share": 7.07
+   },
+   {
+    "name": "Germany",
+    "value": 2253466.0,
+    "share": 5.5
+   },
+   {
+    "name": "Poland",
+    "value": 1581268.0,
+    "share": 3.86
+   },
+   {
+    "name": "South Africa",
+    "value": 1057008.0,
+    "share": 2.58
+   },
+   {
+    "name": "Netherlands",
+    "value": 792590.0,
+    "share": 1.93
+   },
+   {
+    "name": "Indonesia",
+    "value": 744224.0,
+    "share": 1.81
+   },
+   {
+    "name": "Sweden",
+    "value": 568557.0,
+    "share": 1.39
+   },
+   {
+    "name": "Austria",
+    "value": 477255.0,
+    "share": 1.16
+   },
+   {
+    "name": "Bangladesh",
+    "value": 226398.0,
+    "share": 0.55
+   },
+   {
+    "name": "Croatia",
+    "value": 210837.0,
+    "share": 0.51
+   },
+   {
+    "name": "Lithuania",
+    "value": 177089.0,
+    "share": 0.43
+   },
+   {
+    "name": "Denmark",
+    "value": 160773.0,
+    "share": 0.39
+   },
+   {
+    "name": "Greece",
+    "value": 131314.0,
+    "share": 0.32
+   },
+   {
+    "name": "Ireland",
+    "value": 93472.0,
+    "share": 0.23
+   },
+   {
+    "name": "Slovakia",
+    "value": 71294.0,
+    "share": 0.17
+   },
+   {
+    "name": "Afghanistan",
+    "value": 51405.0,
+    "share": 0.13
+   },
+   {
+    "name": "Finland",
+    "value": 14775.0,
+    "share": 0.04
+   },
+   {
+    "name": "Turkey",
+    "value": 92.0,
+    "share": 0.0
+   }
+  ],
+  "caveats": [
+   "Turkey: too little data to tell daily counts from running totals, so its values were added up as daily counts",
+   "Afghanistan: CovKG's case data for this measure runs from 2020-03-22 to 2022-10-04",
+   "Austria: CovKG's case data for this measure runs from 2020-03-10 to 2022-09-11",
+   "Bangladesh: CovKG's case data for this measure runs from 2020-07-07 to 2022-11-28",
+   "Croatia: CovKG's case data for this measure runs from 2020-03-21 to 2021-10-01",
+   "Denmark: CovKG's case data for this measure runs from 2020-02-26 to 2022-09-09",
+   "Germany: CovKG's case data for this measure runs from 2020-01-15 to 2022-09-11",
+   "Greece: CovKG's case data for this measure runs from 2020-02-26 to 2022-10-04",
+   "India: CovKG's case data for this measure runs from 2020-01-30 to 2021-08-11",
+   "Indonesia: CovKG's case data for this measure runs from 2020-01-08 to 2021-09-30",
+   "Ireland: CovKG's case data for this measure runs from 2020-02-27 to 2022-09-26",
+   "Italy: CovKG's case data for this measure runs from 2020-02-11 to 2022-02-27",
+   "Lithuania: CovKG's case data for this measure runs from 2020-03-12 to 2022-09-11",
+   "Netherlands: CovKG's case data for this measure runs from 2020-03-02 to 2022-09-30",
+   "Poland: CovKG's case data for this measure runs from 2020-03-16 to 2022-02-27",
+   "Slovakia: CovKG's case data for this measure runs from 2020-03-19 to 2022-09-11",
+   "South Africa: CovKG's case data for this measure runs from 2020-03-05 to 2022-09-14",
+   "Sweden: CovKG's case data for this measure runs from 2020-02-17 to 2022-09-11",
+   "Turkey: CovKG's case data for this measure runs from 2020-04-13 to 2020-11-25",
+   "United States: CovKG's case data for this measure runs from 2020-01-22 to 2021-06-10"
+  ],
+  "seconds": 0.056
+ },
+ "Deaths in the United States by race": {
+  "text": "In 2020 to 2022, White has the largest share in United States with 678,257 new deaths (79.5% of the 852,615 shown). Next: Black 16.2%; Asian 3.1%; Alaskan Native 1.1%.\n\n**Note:** 153,255 of the 1,005,870 deaths (15.2%) are recorded with no race in CovKG, so they are in none of the groups shown.",
+  "facts": {
+   "measure": "deaths",
+   "window": "2020 to 2022",
+   "level": "race",
+   "groups_shown": 5,
+   "items": [
+    {
+     "name": "White",
+     "value": 678257.0,
+     "share_percent": 79.55
+    },
+    {
+     "name": "Black",
+     "value": 137801.0,
+     "share_percent": 16.16
+    },
+    {
+     "name": "Asian",
+     "value": 26303.0,
+     "share_percent": 3.08
+    },
+    {
+     "name": "Alaskan Native",
+     "value": 9091.0,
+     "share_percent": 1.07
+    },
+    {
+     "name": "Hawaiian",
+     "value": 1163.0,
+     "share_percent": 0.14
+    }
+   ],
+   "sum_of_values_shown": 852615.0,
+   "filters": "in United States",
+   "caveats": [
+    "United States: CovKG's ethnicity data for deaths runs from 2020-01 to 2022-10",
+    "153,255 of the 1,005,870 deaths (15.2%) are recorded with no race in CovKG, so they are in none of the groups shown"
+   ],
+   "not_classified": 153255.0,
+   "total_including_unclassified": 1005870.0
+  },
+  "table": [
+   {
+    "name": "White",
+    "value": 678257.0,
+    "share": 79.55
+   },
+   {
+    "name": "Black",
+    "value": 137801.0,
+    "share": 16.16
+   },
+   {
+    "name": "Asian",
+    "value": 26303.0,
+    "share": 3.08
+   },
+   {
+    "name": "Alaskan Native",
+    "value": 9091.0,
+    "share": 1.07
+   },
+   {
+    "name": "Hawaiian",
+    "value": 1163.0,
+    "share": 0.14
+   }
+  ],
+  "caveats": [
+   "United States: CovKG's ethnicity data for deaths runs from 2020-01 to 2022-10",
+   "153,255 of the 1,005,870 deaths (15.2%) are recorded with no race in CovKG, so they are in none of the groups shown"
+  ],
+  "seconds": 3.181
+ },
+ "What share of US deaths happened in nursing homes?": {
+  "text": "In 2020 to 2022, Nursing home accounts for 134,302 of the 895,877 deaths shown in United States (15.0%). The largest place of death is Inpatient with 70.0%.\n\n**Note:** 16,961 of the 912,838 deaths (1.9%) are recorded with no place of death in CovKG, so they are in none of the groups shown.",
+  "facts": {
+   "measure": "deaths",
+   "window": "2020 to 2022",
+   "level": "deathPlaceSubtype",
+   "groups_shown": 6,
+   "items": [
+    {
+     "name": "Inpatient",
+     "value": 626837.0,
+     "share_percent": 69.97
+    },
+    {
+     "name": "Nursing home",
+     "value": 134302.0,
+     "share_percent": 14.99
+    },
+    {
+     "name": "Home of decedent",
+     "value": 78304.0,
+     "share_percent": 8.74
+    },
+    {
+     "name": "Outpatient or Emergency",
+     "value": 29394.0,
+     "share_percent": 3.28
+    },
+    {
+     "name": "Hospice facility",
+     "value": 26867.0,
+     "share_percent": 3.0
+    },
+    {
+     "name": "Dead on arrival",
+     "value": 173.0,
+     "share_percent": 0.02
+    }
+   ],
+   "sum_of_values_shown": 895877.0,
+   "filters": "in United States",
+   "asked_about": [
+    "Nursing home"
+   ],
+   "caveats": [
+    "United States: CovKG's place-of-death data for deaths runs from 2020-01 to 2022-03",
+    "16,961 of the 912,838 deaths (1.9%) are recorded with no place of death in CovKG, so they are in none of the groups shown"
+   ],
+   "not_classified": 16961.0,
+   "total_including_unclassified": 912838.0
+  },
+  "table": [
+   {
+    "name": "Inpatient",
+    "value": 626837.0,
+    "share": 69.97
+   },
+   {
+    "name": "Nursing home",
+    "value": 134302.0,
+    "share": 14.99
+   },
+   {
+    "name": "Home of decedent",
+    "value": 78304.0,
+    "share": 8.74
+   },
+   {
+    "name": "Outpatient or Emergency",
+    "value": 29394.0,
+    "share": 3.28
+   },
+   {
+    "name": "Hospice facility",
+    "value": 26867.0,
+    "share": 3.0
+   },
+   {
+    "name": "Dead on arrival",
+    "value": 173.0,
+    "share": 0.02
+   }
+  ],
+  "caveats": [
+   "United States: CovKG's place-of-death data for deaths runs from 2020-01 to 2022-03",
+   "16,961 of the 912,838 deaths (1.9%) are recorded with no place of death in CovKG, so they are in none of the groups shown"
+  ],
+  "seconds": 3.841
+ },
+ "PM2.5 bands in South Africa": {
+  "text": "In 2020 to 2022, Very Unhealthy PM2.5 has the largest share for Particulate Matter 2.5 in South Africa with 700,276 new cases (17.4% of the 4,014,411 shown). Next: Moderate PM2.5 17.2%; Unhealthy for Sensitive Groups PM2.5 17.1%; Hazardous PM2.5 16.7%.",
+  "facts": {
+   "measure": "cases",
+   "window": "2020 to 2022",
+   "level": "pollution",
+   "groups_shown": 6,
+   "items": [
+    {
+     "name": "Very Unhealthy PM2.5",
+     "value": 700276.0,
+     "share_percent": 17.44
+    },
+    {
+     "name": "Moderate PM2.5",
+     "value": 689658.0,
+     "share_percent": 17.18
+    },
+    {
+     "name": "Unhealthy for Sensitive Groups PM2.5",
+     "value": 685416.0,
+     "share_percent": 17.07
+    },
+    {
+     "name": "Hazardous PM2.5",
+     "value": 671721.0,
+     "share_percent": 16.73
+    },
+    {
+     "name": "Good PM2.5",
+     "value": 646644.0,
+     "share_percent": 16.11
+    },
+    {
+     "name": "Unhealthy PM2.5",
+     "value": 620696.0,
+     "share_percent": 15.46
+    }
+   ],
+   "sum_of_values_shown": 4014411.0,
+   "filters": "for Particulate Matter 2.5 in South Africa",
+   "caveats": [
+    "South Africa: CovKG's air-pollution data for this measure runs from 2020-03-05 to 2022-09-14"
+   ]
+  },
+  "table": [
+   {
+    "name": "Very Unhealthy PM2.5",
+    "value": 700276.0,
+    "share": 17.44
+   },
+   {
+    "name": "Moderate PM2.5",
+    "value": 689658.0,
+    "share": 17.18
+   },
+   {
+    "name": "Unhealthy for Sensitive Groups PM2.5",
+    "value": 685416.0,
+    "share": 17.07
+   },
+   {
+    "name": "Hazardous PM2.5",
+    "value": 671721.0,
+    "share": 16.73
+   },
+   {
+    "name": "Good PM2.5",
+    "value": 646644.0,
+    "share": 16.11
+   },
+   {
+    "name": "Unhealthy PM2.5",
+    "value": 620696.0,
+    "share": 15.46
+   }
+  ],
+  "caveats": [
+   "South Africa: CovKG's air-pollution data for this measure runs from 2020-03-05 to 2022-09-14"
+  ],
+  "seconds": 1.946
+ },
+ "Cases among engineers in Slovakia on hot days": {
+  "text": "**Combined with weather data:** \"hot days\" was matched with CovKG's weather data: only records whose region had Hot temperature band on that same day are counted.\n\nThere is no cases data for Slovakia in 2020 to 2022.\n\n**Note:** 11 cases of this selection fall on days the weather data records for the same region, but none on days matching \"hot days\".",
+  "facts": {
+   "measure": "cases",
+   "window": "2020 to 2022",
+   "grain": "month",
+   "places": "Slovakia",
+   "series": [],
+   "caveats": [
+    "\"hot days\" was matched with CovKG's weather data: only records whose region had Hot temperature band on that same day are counted",
+    "Slovakia: CovKG's occupation data for this measure runs from 2020-08-01 to 2020-10-31",
+    "11 cases of this selection fall on days the weather data records for the same region, but none on days matching \"hot days\""
+   ],
+   "matched_any_class": 11.0
+  },
+  "table": [],
+  "caveats": [
+   "\"hot days\" was matched with CovKG's weather data: only records whose region had Hot temperature band on that same day are counted",
+   "Slovakia: CovKG's occupation data for this measure runs from 2020-08-01 to 2020-10-31",
+   "11 cases of this selection fall on days the weather data records for the same region, but none on days matching \"hot days\""
+  ],
+  "seconds": 1.677
+ },
+ "Cases among professionals in Turkey on hot days": {
+  "text": "**Combined with weather data:** \"hot days\" was matched with CovKG's weather data: only records whose region had Hot temperature band on that same day are counted.\n\nOver 2020 to 2022, Turkey recorded 6 new cases. The highest month was 2020-08 with 3 new cases; the data runs from 2020-05 to 2020-08.",
+  "facts": {
+   "measure": "cases",
+   "window": "2020 to 2022",
+   "grain": "month",
+   "places": "Turkey",
+   "series": [
+    {
+     "name": "all",
+     "total": 6.0,
+     "peak_period": "2020-08",
+     "peak_value": 3.0,
+     "periods": 4,
+     "first_period": "2020-05",
+     "last_period": "2020-08"
+    }
+   ],
+   "caveats": [
+    "\"hot days\" was matched with CovKG's weather data: only records whose region had Hot temperature band on that same day are counted",
+    "Turkey: too little data to tell daily counts from running totals, so its values were added up as daily counts",
+    "Turkey: CovKG's occupation data for this measure runs from 2020-04-13 to 2020-11-25"
+   ]
+  },
+  "table": [
+   {
+    "period": "2020-05",
+    "series": "all",
+    "value": 1.0
+   },
+   {
+    "period": "2020-06",
+    "series": "all",
+    "value": 0.0
+   },
+   {
+    "period": "2020-07",
+    "series": "all",
+    "value": 2.0
+   },
+   {
+    "period": "2020-08",
+    "series": "all",
+    "value": 3.0
+   }
+  ],
+  "caveats": [
+   "\"hot days\" was matched with CovKG's weather data: only records whose region had Hot temperature band on that same day are counted",
+   "Turkey: too little data to tell daily counts from running totals, so its values were added up as daily counts",
+   "Turkey: CovKG's occupation data for this measure runs from 2020-04-13 to 2020-11-25"
+  ],
+  "seconds": 1.102
+ }
+}

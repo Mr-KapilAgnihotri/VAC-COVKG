@@ -84,12 +84,25 @@ def test_q3_no_deaths_recorded_is_said_not_ranked(bot, sparql):
 
 
 def test_q3_a_month_with_data(bot, sparql):
-    oracle = sparql(f"""SELECT ?dis (SUM(IF(?d = "", 0, xsd:decimal(?d))) AS ?deaths) WHERE {{ GRAPH {G('comorbidityDataset')} {{
-        ?o cp:diseaseSubtype ?s ; cp:month ?m ; cp:Deaths ?d . ?m ca:monthName "20-Dec" . ?s ca:diseaseSubtypeName ?dis }} }}
-        GROUP BY ?dis ORDER BY DESC(?deaths) LIMIT 1""", deaths="float")
+    # oracle in pandas: every value of every record; a record holds age groups AND the all-ages total, so its
+    # largest value is the record's count (checked here: the largest is never below the sum of the others)
+    rows = sparql(f"""SELECT ?o ?dis ?d WHERE {{ GRAPH {G('comorbidityDataset')} {{
+        ?o cp:diseaseSubtype ?s ; cp:month ?m ; cp:Deaths ?d . FILTER(?d != "") ?m ca:monthName "20-Dec" .
+        ?s ca:diseaseSubtypeName ?dis }} }}""")
+    rows["d"] = pd.to_numeric(rows["d"])
+    per = rows.groupby(["o", "dis"])["d"].agg(["max", "sum"]).reset_index()
+    assert (per["max"] >= per["sum"] - per["max"]).all()
+    by = per.groupby("dis")["max"].sum().sort_values(ascending=False)
+    deaths = sparql(f"""SELECT ?o ?d WHERE {{ GRAPH {G('placeOfDeathDataset')} {{
+        ?o cp:month ?m ; cp:Deaths ?d . FILTER(?d != "") ?m ca:monthName "20-Dec" }} }}""")
+    all_deaths = float(pd.to_numeric(deaths.drop_duplicates("o")["d"]).sum())
     a = bot.ask("What disease comorbidity has the highest number of deaths during month December of year 2020?", None)
     top = a.facts["items"][0]
-    assert (top["name"], top["value"]) == (oracle["dis"][0], oracle["deaths"][0]) and top["value"] > 0
+    assert (top["name"], top["value"]) == (by.index[0], float(by.iloc[0])) and top["value"] > 0
+    assert a.facts["mentions"]["covid_deaths"] == all_deaths
+    assert top["share_percent"] == round(by.iloc[0] / all_deaths * 100, 1) or \
+        abs(top["share_percent"] - by.iloc[0] / all_deaths * 100) < 0.01
+    assert "more than 100%" in a.text and a.chart_kind == "bar"
 
 
 # Q4 -------------------------------------------------------------------------------------------------
@@ -151,13 +164,19 @@ def test_q7_q10_weather_kind_for_feni(bot, word, expected):
 def test_q11_deaths_in_asia_on_hazardous_air_days_2020(bot, sparql):
     vals = sparql(f"""SELECT ?a1 ?dn (MAX(xsd:decimal(?d)) AS ?v) WHERE {{ GRAPH {G('airPollutionDataset')} {{
         ?ct ca:countryName "India" . ?a1 ca:inCountry ?ct . ?o cp:adm1 ?a1 ; cp:day ?day ; cp:Deaths ?d . FILTER(?d != "")
-        ?day ca:dayName ?dn . FILTER(?dn <= "2020-12-31") }} }} GROUP BY ?a1 ?dn""", v="float", dn="string")
+        ?day ca:dayName ?dn }} }} GROUP BY ?a1 ?dn""", v="float", dn="string")
     haz = sparql(f"""SELECT DISTINCT ?a1 ?dn WHERE {{ GRAPH {G('airPollutionDataset')} {{
         ?ct ca:countryName "India" . ?a1 ca:inCountry ?ct . ?o cp:adm1 ?a1 ; cp:day ?day ; cp:pollution ?p .
         ?p ca:pollutionName ?pn . FILTER(STRSTARTS(?pn, "Hazardous")) ?day ca:dayName ?dn .
         FILTER(?dn >= "2020-01-01" && ?dn <= "2020-12-31") }} }}""", dn="string")
     vals = vals.sort_values(["a1", "dn"])
-    vals["new"] = vals.groupby("a1")["v"].diff().fillna(vals["v"]).clip(lower=0)   # India: running totals
+    # India: running totals. Values that would make a total fall are set aside first (the audit rule R3, itself
+    # tested on hand-made series in test_audit.py), then each day's new deaths are the step from the day before
+    from mirror.audit import clean_running_total
+    vals = vals[~vals.groupby("a1")["v"].transform(lambda s: pd.Series(clean_running_total(s.tolist()), index=s.index))]
+    vals["new"] = vals.groupby("a1")["v"].diff().fillna(vals["v"])       # judged on the whole series, then cut
+    assert (vals["new"] >= 0).all()
+    vals = vals[vals["dn"] <= "2020-12-31"]
     expected = float(vals.merge(haz, on=["a1", "dn"])["new"].sum())
     a = bot.ask("How many patients died of Covid-19 in Asia in region of hazardous air pollution in 2020?", None)
     assert a.op == "total" and a.facts["total"] == pytest.approx(expected) and expected > 0

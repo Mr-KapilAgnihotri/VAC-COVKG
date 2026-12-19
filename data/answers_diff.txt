@@ -1,0 +1,153 @@
+
+### What disease comorbidity has the highest number of deaths during month February of year 2020?
+before: No deaths were recorded for any disease in February 2020.
+after:  No deaths were recorded for any disease in February 2020.
+   .facts.items[0]/Adult respiratory distress syndrome.share_percent: 0.0 -> None
+   .facts.items[10]/Intentional and unintentional injury, poisoning, and other adverse events.share_percent: 0.0 -> None
+   .facts.items[11]/Ischemic heart disease.share_percent: 0.0 -> None
+   .facts.items[12]/Malignant neoplasms.share_percent: 0.0 -> None
+   .facts.items[13]/Obesity.share_percent: 0.0 -> None
+   .facts.items[14]/Other diseases of the circulatory system.share_percent: 0.0 -> None
+   .facts.items[1]/Alzheimer disease.share_percent: 0.0 -> None
+   .facts.items[2]/Cardiac arrest.share_percent: 0.0 -> None
+   .facts.items[3]/Cardiac arrhythmia.share_percent: 0.0 -> None
+   .facts.items[4]/Cerebrovascular diseases.share_percent: 0.0 -> None
+   .facts.items[5]/Chronic lower respiratory diseases.share_percent: 0.0 -> None
+   .facts.items[6]/Diabetes.share_percent: 0.0 -> None
+
+### What disease comorbidity has the highest number of deaths during month December of year 2020?
+before: In December 2020, Influenza and pneumonia has the largest share with 88,876 new deaths (19.7% of the 451,797 shown). Next: Respiratory failure 16.6%; Hypertensive diseases 8.0%; Diabetes 6.7%.
+after:  In December 2020, Influenza and pneumonia was the disease most often mentioned: on 44,694 COVID deaths records, 46.1% of the 96,908 COVID deaths in CovKG's place-of-death data (CDC) for the same states and period. Next: Respiratory failure 38.9%; Hypertensive diseases 19.0%; Diabetes 15.8%. A death can mention several diseases, so these percentages add up to more than 100% and the counts must not 
+   .facts.items[0]/Influenza and pneumonia.share_percent: 19.67 -> 46.12 (+134.5%)
+   .facts.items[0]/Influenza and pneumonia.value: 88876.0 -> 44694.0 (-49.7%)
+   .facts.items[10]/Heart failure.share_percent: 3.48 -> 8.32 (+139.1%)
+   .facts.items[10]/Heart failure.value: 15707.0 -> 8061.0 (-48.7%)
+   .facts.items[11]/Adult respiratory distress syndrome.share_percent: 3.42 -> 8.27 (+141.8%)
+   .facts.items[11]/Adult respiratory distress syndrome.value: 15449.0 -> 8011.0 (-48.1%)
+   .facts.items[12]/Cardiac arrhythmia.share_percent: 3.41 -> 8.17 (+139.6%)
+   .facts.items[12]/Cardiac arrhythmia.value: 15411.0 -> 7915.0 (-48.6%)
+   .facts.items[13]/Other diseases of the circulatory system.share_percent: 2.74 -> 6.7 (+144.5%)
+   .facts.items[13]/Other diseases of the circulatory system.value: 12399.0 -> 6496.0 (-47.6%)
+   .facts.items[14]/Cerebrovascular diseases.share_percent: 2.05 -> 5.06 (+146.8%)
+   .facts.items[14]/Cerebrovascular diseases.value: 9274.0 -> 4904.0 (-47.1%)
+
+### How many patients died of Covid-19 in Asia in region of hazardous air pollution in 2020?
+before: In 2020, 99,978 deaths were recorded for Hazardous CO, Hazardous NO2, Hazardous O3, Hazardous PM10 and 2 more in Asia (data for India).
+after:  In 2020, 99,977 deaths were recorded for Hazardous CO, Hazardous NO2, Hazardous O3, Hazardous PM10 and 2 more in Asia (data for India).
+   .facts.by_place[0]/Asia.value: 99978.0 -> 99977.0 (-0.0%)
+   .facts.total: 99978.0 -> 99977.0 (-0.0%)
+   .table[0]/Asia.value: 99978.0 -> 99977.0 (-0.0%)
+
+### Deaths by comorbidity in the United States in 2021
+before: In 2021, Influenza and pneumonia has the largest share in United States with 475,710 new deaths (23.4% of the 2,036,744 shown). Next: Respiratory failure 18.3%; Hypertensive diseases 6.9%; Diabetes 5.9%.
+after:  In 2021, Influenza and pneumonia was the disease most often mentioned in United States: on 241,708 COVID deaths records, 54.1% of the 446,601 COVID deaths in CovKG's place-of-death data (CDC) for the same states and period. Next: Respiratory failure 42.7%; Hypertensive diseases 16.6%; Diabetes 14.5%. A death can mention several diseases, so these percentages add up to more than 100% and the counts
+   .facts.items[0]/Influenza and pneumonia.share_percent: 23.36 -> 54.12 (+131.7%)
+   .facts.items[0]/Influenza and pneumonia.value: 475710.0 -> 241708.0 (-49.2%)
+   .facts.items[10]/Cardiac arrhythmia.share_percent: 2.98 -> None
+   .facts.items[10]/Cardiac arrhythmia.value: 60759.0 -> None
+   .facts.items[10]/Other diseases of the circulatory system.share_percent: None -> 7.77
+   .facts.items[10]/Other diseases of the circulatory system.value: None -> 34682.0
+   .facts.items[11]/Cardiac arrhythmia.share_percent: None -> 7.48
+   .facts.items[11]/Cardiac arrhythmia.value: None -> 33393.0
+   .facts.items[11]/Other diseases of the circulatory system.share_percent: 2.96 -> None
+   .facts.items[11]/Other diseases of the circulatory system.value: 60388.0 -> None
+   .facts.items[12]/Heart failure.share_percent: 2.75 -> 7.02 (+155.3%)
+   .facts.items[12]/Heart failure.value: 55977.0 -> 31330.0 (-44.0%)
+
+### Deaths with diabetes in Texas in January 2021
+before: Over January 2021, Texas recorded 4,017 new deaths. The highest month was 2021-01 with 4,017 new deaths; the data runs from 2021-01 to 2021-01.
+after:  Over January 2021, Texas recorded 2,010 new deaths. The highest month was 2021-01 with 2,010 new deaths; the data runs from 2021-01 to 2021-01.
+   .facts.series[0]/all.peak_value: 4017.0 -> 2010.0 (-50.0%)
+   .facts.series[0]/all.total: 4017.0 -> 2010.0 (-50.0%)
+   .table[0]/2021-01.value: 4017.0 -> 2010.0 (-50.0%)
+
+### Monthly deaths with diabetes in the United States in 2021
+before: Over 2021, United States recorded 121,028 new deaths. The highest month was 2021-01 with 32,169 new deaths; the data runs from 2021-01 to 2021-12.
+after:  Over 2021, United States recorded 64,954 new deaths. The highest month was 2021-01 with 16,365 new deaths; the data runs from 2021-01 to 2021-12.
+   .facts.series[0]/all.peak_value: 32169.0 -> 16365.0 (-49.1%)
+   .facts.series[0]/all.total: 121028.0 -> 64954.0 (-46.3%)
+   .table[0]/2021-01.value: 32169.0 -> 16365.0 (-49.1%)
+   .table[10]/2021-11.value: 7666.0 -> 4284.0 (-44.1%)
+   .table[11]/2021-12.value: 10758.0 -> 5750.0 (-46.6%)
+   .table[1]/2021-02.value: 14327.0 -> 7420.0 (-48.2%)
+   .table[2]/2021-03.value: 6001.0 -> 3326.0 (-44.6%)
+   .table[3]/2021-04.value: 4482.0 -> 2598.0 (-42.0%)
+   .table[4]/2021-05.value: 3423.0 -> 2108.0 (-38.4%)
+   .table[5]/2021-06.value: 1564.0 -> 1079.0 (-31.0%)
+   .table[6]/2021-07.value: 2171.0 -> 1432.0 (-34.0%)
+   .table[7]/2021-08.value: 12166.0 -> 6601.0 (-45.7%)
+
+### How many deaths had influenza and pneumonia in 2020?
+before: In 2020, 311,743 deaths were recorded for Influenza and pneumonia in United States.
+after:  In 2020, 158,818 deaths were recorded for Influenza and pneumonia in United States.
+   .facts.by_place[0]/United States.value: 311743.0 -> 158818.0 (-49.1%)
+   .facts.total: 311743.0 -> 158818.0 (-49.1%)
+   .table[0]/United States.value: 311743.0 -> 158818.0 (-49.1%)
+
+### Cases in Slovakia by region in 2020
+before: In 2020, Kosice had the most new cases among the 8 states / regions shown in Slovakia, with 22,969. Next: Bratislava (18,497); Presov (6,313); Zilina (6,231).
+after:  In 2020, Bratislava had the most new cases among the 8 states / regions shown in Slovakia, with 18,497. Next: Kosice (9,961); Presov (6,313); Zilina (6,231).
+   .facts.items[0]/Bratislava.value: None -> 18497.0
+   .facts.items[0]/Kosice.value: 22969.0 -> None
+   .facts.items[1]/Bratislava.value: 18497.0 -> None
+   .facts.items[1]/Kosice.value: None -> 9961.0
+   .table[0]/Bratislava.value: None -> 18497.0
+   .table[0]/Kosice.value: 22969.0 -> None
+   .table[1]/Bratislava.value: 18497.0 -> None
+   .table[1]/Kosice.value: None -> 9961.0
+
+### Monthly cases in Slovakia in 2020
+before: Over 2020, Slovakia recorded 71,294 new cases. The highest month was 2020-12 with 32,030 new cases; the data runs from 2020-03 to 2020-12.
+after:  Over 2020, Slovakia recorded 58,286 new cases. The highest month was 2020-12 with 32,030 new cases; the data runs from 2020-03 to 2020-12.
+   .facts.series[0]/all.total: 71294.0 -> 58286.0 (-18.2%)
+   .table[5]/2020-08.value: 1496.0 -> 502.0 (-66.4%)
+   .table[6]/2020-09.value: 5109.0 -> 1720.0 (-66.3%)
+   .table[7]/2020-10.value: 17972.0 -> 9347.0 (-48.0%)
+
+### Cases in Kosice in September 2020
+before: Over September 2020, Kosice recorded 3,590 new cases. The highest day was 2020-09-28 with 343 new cases; the data runs from 2020-09-01 to 2020-09-30.
+after:  Over September 2020, Kosice recorded 201 new cases. The highest day was 2020-09-29 with 14 new cases; the data runs from 2020-09-01 to 2020-09-29.
+   .facts.series[0]/all.peak_value: 343.0 -> 14.0 (-95.9%)
+   .facts.series[0]/all.periods: 30.0 -> 29.0 (-3.3%)
+   .facts.series[0]/all.total: 3590.0 -> 201.0 (-94.4%)
+   .table[0]/2020-09-01.value: 25.0 -> 5.0 (-80.0%)
+   .table[10]/2020-09-11.value: 62.0 -> 6.0 (-90.3%)
+   .table[11]/2020-09-12.value: 63.0 -> 7.0 (-88.9%)
+   .table[12]/2020-09-13.value: 55.0 -> 6.0 (-89.1%)
+   .table[13]/2020-09-14.value: 256.0 -> 6.0 (-97.7%)
+   .table[14]/2020-09-15.value: 152.0 -> 6.0 (-96.1%)
+   .table[15]/2020-09-16.value: 156.0 -> 6.0 (-96.2%)
+   .table[16]/2020-09-17.value: 179.0 -> 6.0 (-96.6%)
+   .table[17]/2020-09-18.value: 184.0 -> 6.0 (-96.7%)
+
+### Monthly cases in California in 2020
+before: Over 2020, California recorded 5,882,986 new cases. The highest month was 2020-02 with 2,728,855 new cases; the data runs from 2020-01 to 2020-12.
+after:  Over 2020, California recorded 2,243,565 new cases. The highest month was 2020-12 with 1,033,473 new cases; the data runs from 2020-01 to 2020-12.
+   .facts.series[0]/all.peak_value: 2728855.0 -> 1033473.0 (-62.1%)
+   .facts.series[0]/all.periods: 12.0 -> 10.0 (-16.7%)
+   .facts.series[0]/all.total: 5882986.0 -> 2243565.0 (-61.9%)
+   .table[0]/2020-01.value: 932925.0 -> 0.0 (-100.0%)
+   .table[10]/2020-11.value: 296374.0 -> None
+   .table[11]/2020-12.value: 1033473.0 -> None
+   .table[1]/2020-02.value: 2728855.0 -> None
+   .table[1]/2020-04.value: None -> 31131.0
+   .table[2]/2020-03.value: 8772.0 -> None
+   .table[2]/2020-05.value: None -> 62381.0
+   .table[3]/2020-04.value: 0.0 -> None
+   .table[3]/2020-06.value: None -> 117657.0
+
+### Share of cases by country in 2020
+before: In 2020, United States has the largest share with 19,228,573 new cases (46.9% of the 41,005,123 shown). Next: India 25.0%; Italy 7.1%; Germany 5.5%.
+after:  In 2020, United States has the largest share with 19,228,573 new cases (46.9% of the 40,991,808 shown). Next: India 25.1%; Italy 7.1%; Germany 5.5%.
+   .facts.groups_shown: 20.0 -> 19.0 (-5.0%)
+   .facts.items[0]/United States.share_percent: 46.89 -> 46.91 (+0.0%)
+   .facts.items[1]/India.share_percent: 25.04 -> 25.05 (+0.0%)
+   .facts.items[7]/Indonesia.share_percent: 1.81 -> 1.82 (+0.6%)
+   .facts.sum_of_values_shown: 41005123.0 -> 40991808.0 (-0.0%)
+   .table[0]/United States.share: 46.89 -> 46.91 (+0.0%)
+   .table[16]/Slovakia.share: 0.17 -> 0.14 (-17.6%)
+   .table[16]/Slovakia.value: 71294.0 -> 58286.0 (-18.2%)
+   .table[17]/Afghanistan.share: 0.13 -> 0.12 (-7.7%)
+   .table[17]/Afghanistan.value: 51405.0 -> 51190.0 (-0.4%)
+   .table[19]/Turkey.share: 0.0 -> None
+   .table[19]/Turkey.value: 92.0 -> None

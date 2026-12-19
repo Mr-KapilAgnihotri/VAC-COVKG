@@ -193,3 +193,49 @@ against independently written SPARQL / pandas oracles on the real mirror (16 che
    on such a day" (a true zero) from "the other data set holds nothing for those regions and days" (not checked).
 5. **Typos vs phrases.** Fuzzy place matching read "as well" as Caswell County (North Carolina) and filtered the
    answer to it; a typo must now keep the word count and the first letter ("Slovakiain" -> Slovakia still works).
+
+## Data integrity audit (phase 0, 19 Dec 2026)
+
+Found while checking the comorbidity numbers; each finding has a rule in `mirror/audit.py` (docs/DESIGN_V2.md §2.6),
+which writes a small quality graph (`…/graph/quality`) and the counts into `catalog.json` → `data_quality`.
+
+- **Comorbidity records hold a total and its parts.** 17,868 of 27,846 records carry 2–10 death values: age groups plus
+  the all-ages total, as an unordered list (Texas, influenza and pneumonia, Jan 2021: nine values summing to 5,962,
+  and 5,962). In every one of them the largest value is at least the sum of the others; equal values were merged and
+  cells of 1–9 suppressed, so the parts are incomplete. Rule: a record's count is its largest value. Before phase 0
+  every comorbidity figure added all values, roughly doubling it.
+- **Comorbidity conditions overlap.** One death certificate mentions several conditions. Conditions are reported as
+  mentions, never added together; a share is "% of COVID deaths mentioning X", over the CDC place-of-death total
+  for the same states and months (one place per death, same source family).
+- **Occupation values leaked into the core case data.** 134 core records (Košice, Slovakia, Aug–Oct 2020, and 16
+  Turkish provinces in Apr–Nov 2020) hold 2–3 values, one of them equal to an occupation value of that region and
+  day (Košice, 25 Aug: 3 and 57; occupation 57). The weather copy has the same 134. Rule: drop the occupation value
+  (88 records keep exactly one value); 46 records where every value also appears in the occupation data cannot be
+  resolved and are quarantined.
+- **Turkey's "core" cases are its occupation records.** On 587 of 589 single-valued province-days the core value
+  equals the sum of that day's occupation rows; the whole series adds up to a few dozen cases. Turkey is left out of
+  core case questions, and the answer says why.
+- **Every US county running total starts with 78 garbled days.** 22 Jan – 8 Apr 2020 hold values from a later
+  period (Los Angeles: 193,576 rising to 1,201,264), then the series restarts near zero on 9 Apr (425). Rule: values
+  of a running total that would make it fall are quarantined (a short dip that recovers: the dip; a lasting fall:
+  the earlier, higher values). Before phase 0 the window logic avoided most of this by taking the latest value, but
+  a window starting or ending inside those 78 days was wrong.
+- **Denmark: the same garbled start**, 42 days (26 Feb – 8 Apr 2020) in all 98 municipalities. Smaller falls
+  elsewhere (Netherlands 0.8%, Afghanistan 1.6%, Croatia, Ireland) are quarantined by the same rule.
+- **Overlap test** (median monthly sum ÷ CDC place-of-death deaths, US): comorbidity 2.41 (overlapping: about
+  2.4 conditions per death certificate), race 0.86 (one race per death; CDC suppression explains the 14% gap).
+
+**How the corrections were checked.**
+- California 2020 cases: 5,882,986 before (with 2.7 million in February), 2,243,565 after, against roughly
+  2.2 million reported for California by the end of 2020.
+- Košice: after dropping the copied values, its daily series (6 a day in mid-September 2020) runs in step with
+  its neighbours (Prešov 1–3, Bratislava 32–34) through the autumn wave; the dropped values (146–178 a day) would
+  have made Košice five times Bratislava.
+- Comorbidity: Texas, diabetes, January 2021 is 2,010 (the all-ages value of that record), not 4,017.
+- Every changed answer, before and after: `data/answers_diff.txt` (`python -m benchmarks.answer_snapshot diff
+  data/answers_before.json data/answers_after.json`).
+
+**Cost.** The checks are written as `MINUS` anti-joins: a whole-US ranking takes 82.7 s against 82.0 s without
+them (a per-row `FILTER NOT EXISTS` took 133.9 s). Pre-existing and unchanged: questions naming one region
+(Košice: 5–10 minutes; Los Angeles County: over 15 minutes) scan the whole cuboid before applying the place,
+which phase C (pre-aggregated tables) removes.

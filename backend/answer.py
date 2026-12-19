@@ -169,6 +169,7 @@ def coverage_notes(cat: Catalog, p: qb.CubePlan, countries: list[str]) -> list[s
         if not e or not e.get("first"):
             continue
         first, last = str(e["first"]), str(e["last"])
+        first = cat.usable_from(p.cuboid, p.measure, c) or first      # garbled start set aside (US: from 9 Apr 2020)
         if len(first) == 7:                                   # months: compare with month starts / ends
             starts_late, ends_early = first > p.time.start[:7], last < p.time.end[:7]
         else:
@@ -181,7 +182,8 @@ def coverage_notes(cat: Catalog, p: qb.CubePlan, countries: list[str]) -> list[s
 
 def _facts_and_text(op: str, plans: list[qb.CubePlan], frames: list[pd.DataFrame], places: list,
                     highlight: list | None = None, cat: Catalog | None = None,
-                    population: dict | None = None, countries: list | None = None) -> tuple[dict, str, str]:
+                    population: dict | None = None, countries: list | None = None,
+                    mentions: dict | None = None) -> tuple[dict, str, str]:
     """(facts, template text, chart title). Every number in the text comes from the facts."""
     p0 = plans[0]
     mw = _measure_word(p0)
@@ -246,6 +248,8 @@ def _facts_and_text(op: str, plans: list[qb.CubePlan], frames: list[pd.DataFrame
         # a ranking of zeros is no answer: "Alzheimer disease had the most deaths (0)" would be wrong
         title = f"New {mw} by {level_label(level)}, {window}"
         return facts, f"No {mw} were recorded for any {level_label(level)}{sel} {when[0].lower() + when[1:]}.", title
+    if mentions and level == mentions["level"]:
+        return _mention_text(items, facts, mentions, when, sel, lab_level=level_label(level), window=window, mw=mw)
     if op in ("share", "breakdown"):
         # only where it is the whole the shares refer to; in a ranking the LLM read the sum of the bars
         # shown as "the country's total" ("24,920,072 cases reported across the country")
@@ -288,6 +292,34 @@ def _facts_and_text(op: str, plans: list[qb.CubePlan], frames: list[pd.DataFrame
         text += (f" {top['name']}'s population is {_fmt(top['population'])}"
                  + (f" ({top['population_year']})" if top.get("population_year") else "")
                  + " according to Wikidata (CovKG itself holds no population figures).")
+    return facts, text, title
+
+
+def _mention_text(items: list, facts: dict, m: dict, when: str, sel: str, lab_level: str, window: str,
+                  mw: str) -> tuple[dict, str, str]:
+    """Overlapping categories (comorbidity): counts of death records MENTIONING each condition, as a share of all
+    COVID deaths in the reference data set. The shares do not add up to 100% and are never summed."""
+    src = {"placeofdeath": "CovKG's place-of-death data (CDC)"}.get(m["reference"], m["reference"])
+    facts.pop("sum_of_values_shown", None)
+    facts["mentions"] = {"covid_deaths": m["deaths"], "denominator_source": src}
+    title = f"COVID {mw} mentioning each {lab_level}, {window}" + (f" ({sel.strip()})" if sel else "")
+    if not items:
+        return facts, f"No {mw} were recorded{sel} {when[0].lower() + when[1:]}.", title
+    top = items[0]
+    if m["deaths"] > 0 and "share_percent" in top:
+        rest = "; ".join(f"{i['name']} {i['share_percent']:.1f}%" for i in items[1:4])
+        text = (f"{when}, {top['name']} was the {lab_level} most often mentioned{sel}: on {_fmt(top['value'])} COVID "
+                f"death records, {top['share_percent']:.1f}% of the {_fmt(m['deaths'])} COVID {mw} in {src} for the same "
+                f"states and period." + (f" Next: {rest}." if rest else "")
+                + f" A death can mention several {lab_level}s, so these percentages add up to more than 100% and the "
+                f"counts must not be added together.")
+    else:
+        text = (f"{when}, {top['name']} was the {lab_level} most often mentioned{sel}, on {_fmt(top['value'])} COVID "
+                f"death records. No share is given: {src} has no death count for the same states and period. A death "
+                f"can mention several {lab_level}s, so the counts must not be added together.")
+    if m.get("over_100"):
+        text += (f" Note: for {', '.join(m['over_100'])} the mentions exceed the death count of the reference data, "
+                 "so the two CDC data sets disagree for this selection.")
     return facts, text, title
 
 
@@ -343,6 +375,10 @@ class Assistant:
             a.clarification = a.text = u.clarification
         else:
             missing: list[str] = []
+            from backend import overlap
+            u.plans, op2 = overlap.guard(u.plans, u.op, self.cat, a.notes)
+            if op2 != u.op:
+                u.op = a.op = op2
             try:
                 try:
                     results = self._run(u.plans, missing)
@@ -360,6 +396,7 @@ class Assistant:
                 a.clarification = a.text = f"I cannot answer that from CovKG: {e}"
                 results = []
             if results:
+                u.slots["mentions"] = overlap.shares(results, self.cat, self.store)
                 self._compose(a, u, question, results)
                 for m in missing:                          # "cases and deaths" where only cases exist
                     a.text += f"\n\n**{m[0].upper() + m[1:]}.**"
@@ -415,6 +452,9 @@ class Assistant:
             p = r.plan
             if p.group_by in qb.GEO or not p.group_by or r.df.empty:
                 continue
+            from backend import overlap
+            if overlap.overlapping(self.cat, p.cuboid, p.group_by):
+                continue                                 # mentions: no whole to compare with
             C = self.cat.cuboid(p.cuboid)
             if qb._layout(C) == "replicated":           # copies per band: parts never add up to a whole
                 continue
@@ -542,7 +582,8 @@ class Assistant:
                 plans_for_chart = [plans[0]]
             else:
                 facts, text, title = _facts_and_text(u.op, plans, [r.df for r in rs], u.slots.get("places", []),
-                                                     u.slots.get("highlight"), self.cat, population, countries)
+                                                     u.slots.get("highlight"), self.cat, population, countries,
+                                                     u.slots.get("mentions"))
                 frames_for_chart, plans_for_chart = [r.df for r in rs], plans
             texts.append(text)
             facts_all["deaths" if measure == "Deaths" else "cases"] = facts
@@ -553,10 +594,11 @@ class Assistant:
         template = "\n\n".join(texts)
         plans_c, frames_c, a.chart_title = chart_src
         a.text, a.narration_source = narrate(question, a.chart_title, a.facts, template)
-        op_for_chart = "rank" if u.op == "total" else u.op
+        op_for_chart = "rank" if u.op == "total" or u.slots.get("mentions") else u.op   # mentions: bars, never a donut
         a.chart, a.table, a.chart_kind = charts.build(op_for_chart, [p.to_dict() for p in plans_c],
                                                       [f.to_dict("records") for f in frames_c], question,
-                                                      a.chart_title, u.slots.get("highlight"))
+                                                      a.chart_title, u.slots.get("highlight"),
+                                                      mentions=bool(u.slots.get("mentions")))
         if len(by_measure) > 1:                       # the table holds every measure
             a.table = [dict(row, measure=("deaths" if m == "Deaths" else "cases"))
                        for m, rs in by_measure.items() for r in rs

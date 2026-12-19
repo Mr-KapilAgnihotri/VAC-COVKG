@@ -22,6 +22,9 @@ import pyoxigraph as ox
 from .core import QueryError, QueryTimeout, RawResult, StoreError, Term, check_read_only
 
 
+QUALITY_STAMP = "quality_stamp.txt"          # written by mirror/audit.py after it rewrites the quality graph
+
+
 def _term(t) -> Term | None:
     if t is None:
         return None
@@ -45,10 +48,13 @@ class LocalEngine:
 
     @property
     def backend_id(self) -> str:
-        """Changes when the mirror is rebuilt, so cached answers of an old mirror are not reused."""
-        stats = self.path / "load_stats.json"
-        stamp = stats.stat().st_mtime_ns if stats.exists() else 0
-        return f"mirror:{self.path.resolve()}:{stamp}"
+        """Changes when the mirror is rebuilt or re-audited (the quality graph changes what queries return), so
+        cached answers of an old mirror are not reused."""
+        stamps = []
+        for name in ("load_stats.json", QUALITY_STAMP):
+            f = self.path / name
+            stamps.append(str(f.stat().st_mtime_ns if f.exists() else 0))
+        return f"mirror:{self.path.resolve()}:{':'.join(stamps)}"
 
     def _run(self, query: str) -> RawResult:
         try:

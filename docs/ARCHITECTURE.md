@@ -61,6 +61,24 @@ cannot meet (monthly or yearly data, no shared geography), and the answer then s
 applied** with that reason. The UI's "Which countries are in the data?" panel lists every data set's countries,
 periods and the possible combinations, all read from the catalog (`backend/coverage.py`, `GET /coverage`).
 
+## Data quality (phase 0)
+`python -m mirror.audit` runs after the catalog is built (about 16 minutes). It checks the data for values that would
+make answers wrong and writes what it finds in two places:
+- a small **quality graph** (`…/graph/quality`) next to the data, marking single values or whole records of one
+  measure: `dq:dropConfirmed "57"` (a value copied from another data set), `dq:quarantinedDeaths "…"` (a record not
+  to be used for that measure);
+- `catalog.json` → `data_quality`: the rule found per data set and measure (`max_is_total`, `contaminated`), the
+  countries affected, countries whose series only repeats another data set (`derived`), running-total counts, and
+  which categorical levels **overlap** (comorbidity: a death mentions several conditions).
+
+The query builder reads `data_quality` and adds only the checks a query needs: the largest value per record where a
+record holds a total with its parts, and an anti-join against the quality graph where values were dropped or
+quarantined for the countries asked (as `MINUS`, an anti-join: a per-row `FILTER NOT EXISTS` made whole-US
+queries 60% slower, `MINUS` costs about nothing). `backend/overlap.py` rewrites plans that would add overlapping categories
+together and turns their shares into "% of COVID deaths mentioning X" (over the CDC place-of-death total). The
+audit touches `data/mirror/quality_stamp.txt`, which is part of the cache key, so no answer cached before an audit
+is served after it. Findings and numbers: `docs/data_findings.md`, "Data integrity audit".
+
 ## How a number is computed (the query builder)
 Every value means **new cases (or deaths) in the time window**:
 - per-period countries: `SUM` over the window;

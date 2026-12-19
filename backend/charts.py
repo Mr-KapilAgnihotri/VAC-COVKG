@@ -51,16 +51,25 @@ def fmt(v) -> str:
     return f"{v:,.0f}" if abs(v) >= 100 else f"{v:,.1f}"
 
 
+LABEL_MAX = 38
+
+
 def bar(df: pd.DataFrame, title: str, value_label: str, highlight: list | None = None,
         share: bool = False) -> go.Figure:
     d = df.sort_values("value", ascending=True).tail(MAX_BARS)
     colors = [FOCUS if not highlight or n in highlight else CONTEXT for n in d["name"]]
-    text = [f"{fmt(v)}  ({s:.1f}%)" if share and pd.notna(s) else fmt(v)
+    text = [f"{fmt(v)}  ({s:.1f}%{' of deaths' if 'mentioning' in value_label else ''})" if share and pd.notna(s) else fmt(v)
             for v, s in zip(d["value"], d["share"] if "share" in d else [np.nan] * len(d))]
-    fig = go.Figure(go.Bar(y=d["name"], x=d["value"], orientation="h", marker=dict(color=colors, cornerradius=4),
-                           text=text, textposition="outside", cliponaxis=False,
-                           hovertemplate="%{y}<br>" + value_label + ": %{x:,.0f}<extra></extra>"))
-    return _layout(fig, title, value_label, "", height=max(320, 34 * len(d) + 120), legend=False)
+    # long category names (CDC: "Intentional and unintentional injury, poisoning, and other adverse events")
+    # squeeze the plot: shortened on the axis, in full on hover
+    short = [n if len(str(n)) <= LABEL_MAX else str(n)[:LABEL_MAX - 1].rstrip(" ,") + "…" for n in d["name"]]
+    fig = go.Figure(go.Bar(y=short, x=d["value"], orientation="h", marker=dict(color=colors, cornerradius=4),
+                           text=text, textposition="outside", cliponaxis=False, customdata=list(d["name"]),
+                           hovertemplate="%{customdata}<br>" + value_label + ": %{x:,.0f}<extra></extra>"))
+    fig = _layout(fig, title, value_label, "", height=max(320, 34 * len(d) + 120), legend=False)
+    if len(d) and d["value"].max() > 0:      # room for the value labels outside the longest bars
+        fig.update_xaxes(range=[0, float(d["value"].max()) * (1.45 if share else 1.18)])
+    return fig
 
 
 def donut(df: pd.DataFrame, title: str, value_label: str) -> go.Figure:
@@ -115,12 +124,14 @@ def choropleth(df: pd.DataFrame, title: str, value_label: str) -> go.Figure:
 
 
 def build(op: str, plans: list[dict], data: list[list[dict]], question: str, title: str,
-          highlight: list | None = None) -> tuple[str | None, list[dict], str]:
+          highlight: list | None = None, mentions: bool = False) -> tuple[str | None, list[dict], str]:
     """(figure JSON, table rows, chart kind). op = the user's operation; plans/data as Answer holds them."""
     if not plans or not any(data):
         return None, [], "none"
     measure = plans[0].get("measure")
     label = "New deaths" if measure == "Deaths" else "New cases"
+    if mentions:                      # overlapping conditions: counts of death records mentioning each one
+        label = "COVID deaths mentioning it"
     if op in ("trend", "profile"):
         df = pd.DataFrame([r for rows in data for r in rows])
         grain = plans[0]["time"]["grain"]
