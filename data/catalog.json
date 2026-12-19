@@ -1,0 +1,5129 @@
+{
+ "generated": "2026-12-03 13:01:01",
+ "seconds": 868.1,
+ "source": {
+  "mirror_triples": 43780769,
+  "schema_graph": "https://bike-csecu.com/datasets/CovKG/graph/cdw"
+ },
+ "notes": [
+  "Analytical queries must run inside one cuboid's graph (members repeat per graph).",
+  "Member IRIs contain two '#': match them by name/ID literals, not as IRIs in query text.",
+  "Measures are strings, possibly empty: guard before xsd:decimal().",
+  "measure_semantics: 'cumulative' = running total (take the last value), 'per_period' = count per time member (sum over time)."
+ ],
+ "repairs": [
+  "hierarchy step parent 'pollutants' is not a declared level; used 'pollutant'"
+ ],
+ "measures": {
+  "Deaths": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#Deaths",
+   "aggregates": [
+    "avg",
+    "count",
+    "max",
+    "min",
+    "sum"
+   ]
+  },
+  "Confirmed": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#Confirmed",
+   "aggregates": [
+    "avg",
+    "count",
+    "max",
+    "min",
+    "sum"
+   ]
+  }
+ },
+ "dimensions": {
+  "comorbidity": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#comorbidityDim",
+   "label": "Comorbidity Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#diseaseHierarchy",
+   "levels": [
+    "diseaseSubtype",
+    "diseaseType"
+   ]
+  },
+  "geography": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#geographyDim",
+   "label": "Geography Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#geographyHierarchy",
+   "levels": [
+    "adm2",
+    "adm1",
+    "country",
+    "continent"
+   ]
+  },
+  "vaccineHesitancy": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#vaccineHesitancyDim",
+   "label": "Vaccine Hesitancy Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#vaccineHesitancyHierarchy",
+   "levels": [
+    "hesitancyScore",
+    "vaccineAvailabilityTimeRange"
+   ]
+  },
+  "climate": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#climateDim",
+   "label": "Climate Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#climateHierarchy",
+   "levels": [
+    "climateSubtype",
+    "climateType"
+   ]
+  },
+  "time": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#timeDim",
+   "label": "Time Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#calendarHierarchy",
+   "levels": [
+    "day",
+    "month",
+    "year"
+   ]
+  },
+  "occupation": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#occupationDim",
+   "label": "Occupation Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#occupationHierarchy",
+   "levels": [
+    "individualOccupation",
+    "minorOccupation",
+    "submajorOccupation",
+    "majorOccupation"
+   ]
+  },
+  "temperature": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#temperatureDim",
+   "label": "Temperature Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#temperaturehierarchy",
+   "levels": [
+    "thermalSubtype",
+    "thermalType"
+   ]
+  },
+  "precipitation": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#precipitationDim",
+   "label": "Precipitation Dimension",
+   "hierarchy": null,
+   "levels": []
+  },
+  "ethnicity": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#ethnicityDim",
+   "label": "Ethnicity Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#ethnicitiesHierarchy",
+   "levels": [
+    "race",
+    "raceType"
+   ]
+  },
+  "humidity": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#humidityDim",
+   "label": "Humidity Dimension",
+   "hierarchy": null,
+   "levels": []
+  },
+  "urbanicity": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#urbanicityDim",
+   "label": "Urbanicity Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#urbanicityHierarchy",
+   "levels": [
+    "urbanicitySubtype",
+    "urbanicityType"
+   ]
+  },
+  "placeOfDeath": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#placeOfDeathDim",
+   "label": "Place Of Death Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#placeOfDeathHierarchy",
+   "levels": [
+    "deathPlaceSubtype",
+    "deathPlaceType"
+   ]
+  },
+  "windspeed": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#windspeedDim",
+   "label": "Windspeed Dimension",
+   "hierarchy": null,
+   "levels": []
+  },
+  "airPollution": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#airPollutionDim",
+   "label": "Air Pollution Dimension",
+   "hierarchy": "http://bike-csecu.com/datasets/covid/cdw/covStructure#airPollutionHierarchy",
+   "levels": [
+    "pollution",
+    "pollutant"
+   ]
+  }
+ },
+ "levels": {
+  "hesitancyScore": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#hesitancyScore",
+   "attributes": {
+    "hesitancyScoreID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#hesitancyScoreID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "hesitancyScoreName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#hesitancyScoreName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "invaccineAvailabilityTimeRange": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#invaccineAvailabilityTimeRange",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#VaccineAvailabilityTimeRange",
+     "kind": "link"
+    }
+   },
+   "parent": {
+    "level": "vaccineAvailabilityTimeRange",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#invaccineAvailabilityTimeRange"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#hesitancyScoreName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#hesitancyScoreID",
+   "dimension": "vaccineHesitancy",
+   "members": 18
+  },
+  "year": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#year",
+   "attributes": {
+    "yearName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#yearName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "yearID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#yearID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "month"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#yearName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#yearID",
+   "dimension": "time",
+   "members": 3
+  },
+  "urbanicityType": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#urbanicityType",
+   "attributes": {
+    "urbanicityTypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#urbanicityTypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "urbanicityTypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#urbanicityTypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "urbanicitySubtype"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#urbanicityTypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#urbanicityTypeID",
+   "dimension": "urbanicity",
+   "members": 2
+  },
+  "pollution": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#pollution",
+   "attributes": {
+    "pollutionID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutionID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "aqiLb": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#aqiLb",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "pollutionColor": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutionColor",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "aqiUb": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#aqiUb",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "pollutionName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutionName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "ofPollutant": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#ofPollutant",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#Pollutant",
+     "kind": "link"
+    }
+   },
+   "parent": {
+    "level": "pollutant",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#ofPollutant"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutionName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutionID",
+   "dimension": "airPollution",
+   "members": 36
+  },
+  "urbanicitySubtype": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#urbanicitySubtype",
+   "attributes": {
+    "urbanicitySubtypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#urbanicitySubtypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "urbanicitySubtypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#urbanicitySubtypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "inUrbanicityType": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inUrbanicityType",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#UrbanicityType",
+     "kind": "link"
+    }
+   },
+   "parent": {
+    "level": "urbanicityType",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inUrbanicityType"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#urbanicitySubtypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#urbanicitySubtypeID",
+   "dimension": "urbanicity",
+   "members": 4
+  },
+  "month": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#month",
+   "attributes": {
+    "monthID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#monthID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "inYear": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inYear",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#Year",
+     "kind": "link"
+    },
+    "monthName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#monthName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "year",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inYear"
+   },
+   "children": [
+    "day"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#monthName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#monthID",
+   "dimension": "time",
+   "members": 36
+  },
+  "precipitation": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#precipitation",
+   "attributes": {
+    "precipitationLB": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#precipitationLB",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "precipitationID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#precipitationID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "precipitationUB": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#precipitationUB",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "precipitationName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#precipitationName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#precipitationName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#precipitationID",
+   "members": 3
+  },
+  "diseaseSubtype": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#diseaseSubtype",
+   "attributes": {
+    "diseaseSubtypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#diseaseSubtypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "diseaseSubtypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#diseaseSubtypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "ofDiseaseType": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#ofDiseaseType",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#DiseaseType",
+     "kind": "link"
+    }
+   },
+   "parent": {
+    "level": "diseaseType",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#ofDiseaseType"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#diseaseSubtypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#diseaseSubtypeID",
+   "dimension": "comorbidity",
+   "members": 21
+  },
+  "pollutant": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#pollutant",
+   "attributes": {
+    "pollutantName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutantName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "pollutantID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutantID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "pollutantFormula": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutantFormula",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "pollution"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutantName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#pollutantID",
+   "dimension": "airPollution",
+   "members": 6
+  },
+  "deathPlaceType": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#deathPlaceType",
+   "attributes": {
+    "deathPlaceTypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#deathPlaceTypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "deathPlaceTypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#deathPlaceTypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "deathPlaceSubtype"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#deathPlaceTypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#deathPlaceTypeID",
+   "dimension": "placeOfDeath",
+   "members": 4
+  },
+  "climateSubtype": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#climateSubtype",
+   "attributes": {
+    "climateSubtypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#climateSubtypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "inClimateType": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inClimateType",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#ClimateType",
+     "kind": "link"
+    },
+    "climateSubtypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#climateSubtypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "climateType",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inClimateType"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#climateSubtypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#climateSubtypeID",
+   "dimension": "climate",
+   "members": 0
+  },
+  "windspeed": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#windspeed",
+   "attributes": {
+    "windspeedName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#windspeedName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "windspeedUB": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#windspeedUB",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "windspeedID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#windspeedID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "windspeedLB": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#windspeedLB",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#windspeedName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#windspeedID",
+   "members": 4
+  },
+  "continent": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#continent",
+   "attributes": {
+    "continentID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#continentID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "continentName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#continentName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "country"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#continentName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#continentID",
+   "dimension": "geography",
+   "members": 7
+  },
+  "diseaseType": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#diseaseType",
+   "attributes": {
+    "diseaseTypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#diseaseTypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "diseaseTypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#diseaseTypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "diseaseSubtype"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#diseaseTypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#diseaseTypeID",
+   "dimension": "comorbidity",
+   "members": 3
+  },
+  "adm2": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#adm2",
+   "attributes": {
+    "adm2ID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm2ID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "inAdm1": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inAdm1",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#ADM1",
+     "kind": "link"
+    },
+    "adm2Name": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm2Name",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "adm1",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inAdm1"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm2Name",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm2ID",
+   "dimension": "geography",
+   "members": 3832
+  },
+  "race": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#race",
+   "attributes": {
+    "ofRaceType": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#ofRaceType",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#RaceType",
+     "kind": "link"
+    },
+    "raceName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#raceName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "raceID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#raceID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "raceType",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#ofRaceType"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#raceName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#raceID",
+   "dimension": "ethnicity",
+   "members": 5
+  },
+  "minorOccupation": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#minorOccupation",
+   "attributes": {
+    "inSubmajorOcc": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inSubmajorOcc",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#SubmajorOccupation",
+     "kind": "link"
+    },
+    "minorOccupationName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#minorOccupationName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "minorOccupationID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#minorOccupationID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "submajorOccupation",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inSubmajorOcc"
+   },
+   "children": [
+    "individualOccupation"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#minorOccupationName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#minorOccupationID",
+   "dimension": "occupation",
+   "members": 130
+  },
+  "climateType": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#climateType",
+   "attributes": {
+    "climateTypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#climateTypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "climateTypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#climateTypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "climateSubtype"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#climateTypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#climateTypeID",
+   "dimension": "climate",
+   "members": 0
+  },
+  "majorOccupation": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#majorOccupation",
+   "attributes": {
+    "majorOccupationName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#majorOccupationName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "majorOccupationID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#majorOccupationID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "submajorOccupation"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#majorOccupationName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#majorOccupationID",
+   "dimension": "occupation",
+   "members": 11
+  },
+  "country": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#country",
+   "attributes": {
+    "countryID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#countryID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "countryName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#countryName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "inContinent": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inContinent",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#Continent",
+     "kind": "link"
+    }
+   },
+   "parent": {
+    "level": "continent",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inContinent"
+   },
+   "children": [
+    "adm1"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#countryName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#countryID",
+   "dimension": "geography",
+   "members": 28
+  },
+  "thermalSubtype": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#thermalSubtype",
+   "attributes": {
+    "thermalSubtypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#thermalSubtypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "tmeanUB": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#tmeanUB",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "tmeanLB": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#tmeanLB",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "thermalSubtypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#thermalSubtypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "inThermalType": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inThermalType",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#ThermalType",
+     "kind": "link"
+    }
+   },
+   "parent": {
+    "level": "thermalType",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inThermalType"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#thermalSubtypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#thermalSubtypeID",
+   "dimension": "temperature",
+   "members": 12
+  },
+  "deathPlaceSubtype": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#deathPlaceSubtype",
+   "attributes": {
+    "deathPlaceSubtypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#deathPlaceSubtypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "inDeathPlaceType": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inDeathPlaceType",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#DeathPlaceType",
+     "kind": "link"
+    },
+    "deathPlaceSubtypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#deathPlaceSubtypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "deathPlaceType",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inDeathPlaceType"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#deathPlaceSubtypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#deathPlaceSubtypeID",
+   "dimension": "placeOfDeath",
+   "members": 6
+  },
+  "adm1": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#adm1",
+   "attributes": {
+    "adm1ID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm1ID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "adm1Name": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm1Name",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "inCountry": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inCountry",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#Country",
+     "kind": "link"
+    }
+   },
+   "parent": {
+    "level": "country",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inCountry"
+   },
+   "children": [
+    "adm2"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm1Name",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm1ID",
+   "dimension": "geography",
+   "members": 459
+  },
+  "submajorOccupation": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#submajorOccupation",
+   "attributes": {
+    "inMajorOcc": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inMajorOcc",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#MajorOccupation",
+     "kind": "link"
+    },
+    "submajorOccupationName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#submajorOccupationName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "submajorOccupationID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#submajorOccupationID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "majorOccupation",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inMajorOcc"
+   },
+   "children": [
+    "minorOccupation"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#submajorOccupationName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#submajorOccupationID",
+   "dimension": "occupation",
+   "members": 43
+  },
+  "vaccineAvailabilityTimeRange": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#vaccineAvailabilityTimeRange",
+   "attributes": {
+    "vaccineAvailabilityTimeRangeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#vaccineAvailabilityTimeRangeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "vaccineAvailabilityTimeRangeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#vaccineAvailabilityTimeRangeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "hesitancyScore"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#vaccineAvailabilityTimeRangeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#vaccineAvailabilityTimeRangeID",
+   "dimension": "vaccineHesitancy",
+   "members": 3
+  },
+  "raceType": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#raceType",
+   "attributes": {
+    "raceTypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#raceTypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "raceTypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#raceTypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "race"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#raceTypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#raceTypeID",
+   "dimension": "ethnicity",
+   "members": 2
+  },
+  "humidity": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#humidity",
+   "attributes": {
+    "humidityPartitionName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#humidityPartitionName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "humidityPartitionUB": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#humidityPartitionUB",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "humidityPartitionLB": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#humidityPartitionLB",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "humidityID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#humidityID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#humidityPartitionName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#humidityID",
+   "members": 4
+  },
+  "day": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#day",
+   "attributes": {
+    "inMonth": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inMonth",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#Month",
+     "kind": "link"
+    },
+    "dayName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#dayName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "dayID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#dayID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "month",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inMonth"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#dayName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#dayID",
+   "dimension": "time",
+   "members": 0
+  },
+  "thermalType": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#thermalType",
+   "attributes": {
+    "tminLT": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#tminLT",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "thermalTypeName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#thermalTypeName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "tmaxGT": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#tmaxGT",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "thermalTypeID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#thermalTypeID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "tmaxLT": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#tmaxLT",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "tminGT": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#tminGT",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": null,
+   "children": [
+    "thermalSubtype"
+   ],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#thermalTypeName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#thermalTypeID",
+   "dimension": "temperature",
+   "members": 3
+  },
+  "individualOccupation": {
+   "iri": "http://bike-csecu.com/datasets/covid/cdw/covProperty#individualOccupation",
+   "attributes": {
+    "inMinorOcc": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inMinorOcc",
+     "range": "http://bike-csecu.com/datasets/covid/cdw/ontology#MinorOccupation",
+     "kind": "link"
+    },
+    "individualOccupationID": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#individualOccupationID",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    },
+    "individualOccupationName": {
+     "iri": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#individualOccupationName",
+     "range": "http://www.w3.org/2001/XMLSchema#string",
+     "kind": "literal"
+    }
+   },
+   "parent": {
+    "level": "minorOccupation",
+    "rollup": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#inMinorOcc"
+   },
+   "children": [],
+   "name_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#individualOccupationName",
+   "id_attr": "http://bike-csecu.com/datasets/covid/cdw/covAttribute#individualOccupationID",
+   "dimension": "occupation",
+   "members": 436
+  }
+ },
+ "countries": [
+  "Afghanistan",
+  "Australia",
+  "Austria",
+  "Bangladesh",
+  "Canada",
+  "Croatia",
+  "Denmark",
+  "Finland",
+  "France",
+  "Germany",
+  "Greece",
+  "India",
+  "Indonesia",
+  "Ireland",
+  "Israel",
+  "Italy",
+  "Japan",
+  "Lithuania",
+  "Netherlands",
+  "Poland",
+  "Romania",
+  "Slovakia",
+  "South Africa",
+  "Spain",
+  "Sweden",
+  "Turkey",
+  "United Kingdom",
+  "United States"
+ ],
+ "cuboids": {
+  "ethnicity": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw#ethnicityDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw#ethnicityCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/ethnicityDataset",
+   "folder": "ethnicityDataset",
+   "observations": 7311,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "race": "OneToOne",
+    "adm1": "OneToOne",
+    "month": "OneToOne"
+   },
+   "dimensions": [
+    "ethnicity",
+    "geography",
+    "time"
+   ],
+   "geo_levels": [
+    "adm1"
+   ],
+   "time_level": "month",
+   "time_levels": [
+    "month"
+   ],
+   "other_levels": [
+    "race"
+   ],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 7311,
+     "filled": 0,
+     "share": 0.0
+    },
+    "Deaths": {
+     "values": 7311,
+     "filled": 7311,
+     "share": 1.0
+    }
+   },
+   "countries": {
+    "Afghanistan": [],
+    "Austria": [],
+    "Bangladesh": [],
+    "Croatia": [],
+    "Denmark": [],
+    "Finland": [],
+    "Germany": [],
+    "Greece": [],
+    "India": [],
+    "Indonesia": [],
+    "Ireland": [],
+    "Italy": [],
+    "Lithuania": [],
+    "Netherlands": [],
+    "Poland": [],
+    "Romania": [],
+    "Slovakia": [],
+    "South Africa": [],
+    "Sweden": [],
+    "Turkey": [],
+    "United Kingdom": [],
+    "United States": [
+     "adm1"
+    ]
+   },
+   "countries_with_data": [
+    "United States"
+   ],
+   "time_grains": {
+    "finest": "month",
+    "levels": [
+     "month"
+    ],
+    "observations": 7311,
+    "dated_at_finest": 7311,
+    "coarser_only": {}
+   },
+   "coverage": {
+    "Deaths": {
+     "United States": {
+      "first": "2020-01",
+      "last": "2022-10",
+      "values": 7311
+     }
+    }
+   },
+   "attribute_dynamics": {
+    "race": "changes"
+   },
+   "measure_semantics": {
+    "Deaths": {
+     "United States": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "410",
+        "kind": "per_period",
+        "changes": 30,
+        "falls": 0.567
+       },
+       {
+        "region_id": "421",
+        "kind": "per_period",
+        "changes": 25,
+        "falls": 0.56
+       },
+       {
+        "region_id": "378",
+        "kind": "per_period",
+        "changes": 32,
+        "falls": 0.469
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "split",
+    "by_country": {
+     "United States": "split"
+    }
+   },
+   "other_grain": {
+    "race": {
+     "United States": 6145
+    }
+   }
+  },
+  "urbanicity": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw#urbanicityDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw#urbanicityCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/urbanicityDataset",
+   "folder": "urbanicityDataset",
+   "observations": 1572241,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "urbanicitySubtype": "OneToOne",
+    "adm2": "OneToOne",
+    "day": "OneToOne"
+   },
+   "dimensions": [
+    "geography",
+    "time",
+    "urbanicity"
+   ],
+   "geo_levels": [
+    "adm2"
+   ],
+   "time_level": "day",
+   "time_levels": [
+    "day"
+   ],
+   "other_levels": [
+    "urbanicitySubtype"
+   ],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 1572241,
+     "filled": 1572241,
+     "share": 1.0
+    },
+    "Deaths": {
+     "values": 1572241,
+     "filled": 1572241,
+     "share": 1.0
+    }
+   },
+   "countries": {
+    "Afghanistan": [],
+    "Austria": [],
+    "Bangladesh": [],
+    "Croatia": [],
+    "Denmark": [],
+    "Finland": [],
+    "Germany": [],
+    "Greece": [],
+    "India": [],
+    "Indonesia": [],
+    "Ireland": [],
+    "Italy": [],
+    "Lithuania": [],
+    "Netherlands": [],
+    "Poland": [],
+    "Romania": [],
+    "Slovakia": [],
+    "South Africa": [],
+    "Sweden": [],
+    "Turkey": [],
+    "United Kingdom": [],
+    "United States": [
+     "adm2"
+    ]
+   },
+   "countries_with_data": [
+    "United States"
+   ],
+   "time_grains": {
+    "finest": "day",
+    "levels": [
+     "day"
+    ],
+    "observations": 1572241,
+    "dated_at_finest": 1572241,
+    "coarser_only": {}
+   },
+   "coverage": {
+    "Confirmed": {
+     "United States": {
+      "first": "2020-01-22",
+      "last": "2021-06-10",
+      "values": 1572241
+     }
+    },
+    "Deaths": {
+     "United States": {
+      "first": "2020-01-22",
+      "last": "2021-06-10",
+      "values": 1572241
+     }
+    }
+   },
+   "attribute_dynamics": {
+    "urbanicitySubtype": "fixed"
+   },
+   "measure_semantics": {
+    "Confirmed": {
+     "United States": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "2690",
+        "kind": "cumulative",
+        "changes": 135,
+        "falls": 0.007
+       },
+       {
+        "region_id": "2685",
+        "kind": "cumulative",
+        "changes": 211,
+        "falls": 0.005
+       },
+       {
+        "region_id": "2716",
+        "kind": "cumulative",
+        "changes": 268,
+        "falls": 0.004
+       }
+      ]
+     }
+    },
+    "Deaths": {
+     "United States": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "2690",
+        "kind": "cumulative",
+        "changes": 10,
+        "falls": 0.1
+       },
+       {
+        "region_id": "2685",
+        "kind": "cumulative",
+        "changes": 20,
+        "falls": 0.05
+       },
+       {
+        "region_id": "2716",
+        "kind": "cumulative",
+        "changes": 30,
+        "falls": 0.033
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "single",
+    "by_country": {
+     "United States": "single"
+    }
+   },
+   "other_grain": {
+    "urbanicitySubtype": {
+     "United States": 1354087
+    }
+   }
+  },
+  "airpollution": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw/data#airPollutionDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw/covStructure#airPollutionCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/airPollutionDataset",
+   "folder": "airPollutionDataset",
+   "observations": 157662,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "pollution": "OneToMany",
+    "adm1": "OneToMany",
+    "day": "OneToMany"
+   },
+   "dimensions": [
+    "airPollution",
+    "geography",
+    "time"
+   ],
+   "geo_levels": [
+    "adm1"
+   ],
+   "time_level": "day",
+   "time_levels": [
+    "day"
+   ],
+   "other_levels": [
+    "pollution"
+   ],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 157662,
+     "filled": 157662,
+     "share": 1.0
+    },
+    "Deaths": {
+     "values": 157662,
+     "filled": 157662,
+     "share": 1.0
+    }
+   },
+   "countries": {
+    "Afghanistan": [],
+    "Austria": [],
+    "Bangladesh": [],
+    "Croatia": [],
+    "Denmark": [],
+    "Finland": [],
+    "Germany": [],
+    "Greece": [],
+    "India": [
+     "adm1"
+    ],
+    "Indonesia": [],
+    "Ireland": [],
+    "Italy": [],
+    "Lithuania": [],
+    "Netherlands": [],
+    "Poland": [],
+    "Romania": [],
+    "Slovakia": [],
+    "South Africa": [
+     "adm1"
+    ],
+    "Sweden": [],
+    "Turkey": [],
+    "United Kingdom": [],
+    "United States": []
+   },
+   "countries_with_data": [
+    "India",
+    "South Africa"
+   ],
+   "time_grains": {
+    "finest": "day",
+    "levels": [
+     "day"
+    ],
+    "observations": 157662,
+    "dated_at_finest": 157662,
+    "coarser_only": {}
+   },
+   "coverage": {
+    "Confirmed": {
+     "India": {
+      "first": "2020-01-30",
+      "last": "2021-08-11",
+      "values": 108276
+     },
+     "South Africa": {
+      "first": "2020-03-05",
+      "last": "2022-09-14",
+      "values": 49386
+     }
+    },
+    "Deaths": {
+     "India": {
+      "first": "2020-01-30",
+      "last": "2021-08-11",
+      "values": 108276
+     },
+     "South Africa": {
+      "first": "2020-03-05",
+      "last": "2022-09-14",
+      "values": 49386
+     }
+    }
+   },
+   "attribute_dynamics": {
+    "pollution": "changes"
+   },
+   "measure_semantics": {
+    "Confirmed": {
+     "India": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "62",
+        "kind": "cumulative",
+        "changes": 496,
+        "falls": 0.004
+       },
+       {
+        "region_id": "73",
+        "kind": "cumulative",
+        "changes": 508,
+        "falls": 0.0
+       },
+       {
+        "region_id": "70",
+        "kind": "cumulative",
+        "changes": 491,
+        "falls": 0.004
+       }
+      ]
+     },
+     "South Africa": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "198",
+        "kind": "per_period",
+        "changes": 818,
+        "falls": 0.52
+       },
+       {
+        "region_id": "191",
+        "kind": "per_period",
+        "changes": 845,
+        "falls": 0.553
+       },
+       {
+        "region_id": "193",
+        "kind": "per_period",
+        "changes": 870,
+        "falls": 0.541
+       }
+      ]
+     }
+    },
+    "Deaths": {
+     "India": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "62",
+        "kind": "cumulative",
+        "changes": 460,
+        "falls": 0.0
+       },
+       {
+        "region_id": "73",
+        "kind": "cumulative",
+        "changes": 485,
+        "falls": 0.0
+       },
+       {
+        "region_id": "70",
+        "kind": "cumulative",
+        "changes": 458,
+        "falls": 0.0
+       }
+      ]
+     },
+     "South Africa": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "198",
+        "kind": "per_period",
+        "changes": 508,
+        "falls": 0.504
+       },
+       {
+        "region_id": "191",
+        "kind": "per_period",
+        "changes": 734,
+        "falls": 0.518
+       },
+       {
+        "region_id": "193",
+        "kind": "per_period",
+        "changes": 750,
+        "falls": 0.509
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "replicated",
+    "by_country": {
+     "India": "replicated",
+     "South Africa": "replicated"
+    }
+   },
+   "other_grain": {
+    "pollution": {
+     "India": 108276,
+     "South Africa": 49386
+    }
+   }
+  },
+  "climate": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw/data#climateDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw/covStructure#climateCuboid",
+   "graph": null,
+   "folder": null,
+   "observations": 0,
+   "has_data": false,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "climateSubtype": "OneToMany",
+    "year": "OneToMany",
+    "adm1": "OneToMany"
+   },
+   "dimensions": [
+    "climate",
+    "geography",
+    "time"
+   ],
+   "geo_levels": [
+    "adm1"
+   ],
+   "time_level": "year",
+   "time_levels": [
+    "year"
+   ],
+   "other_levels": [
+    "climateSubtype"
+   ]
+  },
+  "comorbidity": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw/data#comorbidityDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw/covStructure#comorbidityCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/comorbidityDataset",
+   "folder": "comorbidityDataset",
+   "observations": 27846,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "diseaseSubtype": "OneToMany",
+    "adm1": "OneToMany",
+    "month": "OneToMany"
+   },
+   "dimensions": [
+    "comorbidity",
+    "geography",
+    "time"
+   ],
+   "geo_levels": [
+    "adm1"
+   ],
+   "time_level": "month",
+   "time_levels": [
+    "month"
+   ],
+   "other_levels": [
+    "diseaseSubtype"
+   ],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 27846,
+     "filled": 0,
+     "share": 0.0
+    },
+    "Deaths": {
+     "values": 85070,
+     "filled": 85070,
+     "share": 1.0
+    }
+   },
+   "countries": {
+    "Afghanistan": [],
+    "Austria": [],
+    "Bangladesh": [],
+    "Croatia": [],
+    "Denmark": [],
+    "Finland": [],
+    "Germany": [],
+    "Greece": [],
+    "India": [],
+    "Indonesia": [],
+    "Ireland": [],
+    "Italy": [],
+    "Lithuania": [],
+    "Netherlands": [],
+    "Poland": [],
+    "Romania": [],
+    "Slovakia": [],
+    "South Africa": [],
+    "Sweden": [],
+    "Turkey": [],
+    "United Kingdom": [],
+    "United States": [
+     "adm1"
+    ]
+   },
+   "countries_with_data": [
+    "United States"
+   ],
+   "time_grains": {
+    "finest": "month",
+    "levels": [
+     "month"
+    ],
+    "observations": 27846,
+    "dated_at_finest": 27846,
+    "coarser_only": {}
+   },
+   "coverage": {
+    "Deaths": {
+     "United States": {
+      "first": "2020-01",
+      "last": "2022-02",
+      "values": 85070
+     }
+    }
+   },
+   "attribute_dynamics": {
+    "diseaseSubtype": "changes"
+   },
+   "measure_semantics": {
+    "Deaths": {
+     "United States": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "410",
+        "kind": "per_period",
+        "changes": 22,
+        "falls": 0.455
+       },
+       {
+        "region_id": "421",
+        "kind": "per_period",
+        "changes": 13,
+        "falls": 0.462
+       },
+       {
+        "region_id": "378",
+        "kind": "per_period",
+        "changes": 24,
+        "falls": 0.417
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "split",
+    "by_country": {
+     "United States": "split"
+    }
+   },
+   "other_grain": {
+    "diseaseSubtype": {
+     "United States": 27846
+    }
+   }
+  },
+  "occupation": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw/data#occupationDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw/covStructure#occupationCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/occupationDataset",
+   "folder": "occupationDataset",
+   "observations": 1918,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "day": "OneToMany",
+    "year": "OneToMany",
+    "adm1": "OneToMany",
+    "minorOccupation": "OneToMany",
+    "majorOccupation": "OneToMany",
+    "individualOccupation": "OneToMany"
+   },
+   "dimensions": [
+    "geography",
+    "occupation",
+    "time"
+   ],
+   "geo_levels": [
+    "adm1"
+   ],
+   "time_level": "day",
+   "time_levels": [
+    "day",
+    "year"
+   ],
+   "other_levels": [
+    "minorOccupation",
+    "majorOccupation",
+    "individualOccupation"
+   ],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 1918,
+     "filled": 1645,
+     "share": 0.858
+    },
+    "Deaths": {
+     "values": 1918,
+     "filled": 273,
+     "share": 0.142
+    }
+   },
+   "countries": {
+    "Afghanistan": [],
+    "Austria": [],
+    "Bangladesh": [],
+    "Croatia": [],
+    "Denmark": [],
+    "Finland": [],
+    "Germany": [],
+    "Greece": [],
+    "India": [],
+    "Indonesia": [],
+    "Ireland": [],
+    "Italy": [],
+    "Lithuania": [],
+    "Netherlands": [],
+    "Poland": [],
+    "Romania": [],
+    "Slovakia": [
+     "adm1"
+    ],
+    "South Africa": [],
+    "Sweden": [],
+    "Turkey": [
+     "adm1"
+    ],
+    "United Kingdom": [],
+    "United States": [
+     "adm1"
+    ]
+   },
+   "countries_with_data": [
+    "Slovakia",
+    "Turkey",
+    "United States"
+   ],
+   "time_grains": {
+    "finest": "day",
+    "levels": [
+     "day",
+     "year"
+    ],
+    "observations": 1918,
+    "dated_at_finest": 1645,
+    "coarser_only": {
+     "year": 273
+    }
+   },
+   "coverage": {
+    "Confirmed": {
+     "Turkey": {
+      "first": "2020-04-13",
+      "last": "2020-11-25",
+      "values": 1271
+     },
+     "Slovakia": {
+      "first": "2020-08-01",
+      "last": "2020-10-31",
+      "values": 374
+     }
+    },
+    "Deaths": {
+     "United States": {
+      "first": null,
+      "last": null,
+      "values": 0,
+      "year_only": {
+       "first": "2020",
+       "last": "2020",
+       "values": 273
+      }
+     }
+    }
+   },
+   "attribute_dynamics": {
+    "minorOccupation": "changes",
+    "majorOccupation": "changes",
+    "individualOccupation": "changes"
+   },
+   "measure_semantics": {
+    "Confirmed": {
+     "Slovakia": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "348",
+        "kind": "per_period",
+        "changes": 83,
+        "falls": 0.494
+       }
+      ]
+     },
+     "Turkey": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "118",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "174",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "176",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "United States": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "378",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     }
+    },
+    "Deaths": {
+     "Slovakia": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "348",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Turkey": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "118",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "174",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "176",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "United States": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "378",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "split",
+    "by_country": {
+     "Slovakia": "split",
+     "Turkey": "replicated"
+    }
+   },
+   "other_grain": {
+    "minorOccupation": {
+     "Slovakia": 284
+    },
+    "majorOccupation": {
+     "Turkey": 1271,
+     "Slovakia": 90
+    },
+    "individualOccupation": {
+     "United States": 273
+    }
+   }
+  },
+  "placeofdeath": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw/data#placeOfDeathDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw/covStructure#placeOfDeathCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/placeOfDeathDataset",
+   "folder": "placeOfDeathDataset",
+   "observations": 8394,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "month": "OneToMany",
+    "deathPlaceType": "OneToMany",
+    "deathPlaceSubtype": "OneToMany",
+    "adm1": "OneToMany"
+   },
+   "dimensions": [
+    "geography",
+    "placeOfDeath",
+    "time"
+   ],
+   "geo_levels": [
+    "adm1"
+   ],
+   "time_level": "month",
+   "time_levels": [
+    "month"
+   ],
+   "other_levels": [
+    "deathPlaceType",
+    "deathPlaceSubtype"
+   ],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 8394,
+     "filled": 0,
+     "share": 0.0
+    },
+    "Deaths": {
+     "values": 8394,
+     "filled": 8394,
+     "share": 1.0
+    }
+   },
+   "countries": {
+    "Afghanistan": [],
+    "Austria": [],
+    "Bangladesh": [],
+    "Croatia": [],
+    "Denmark": [],
+    "Finland": [],
+    "Germany": [],
+    "Greece": [],
+    "India": [],
+    "Indonesia": [],
+    "Ireland": [],
+    "Italy": [],
+    "Lithuania": [],
+    "Netherlands": [],
+    "Poland": [],
+    "Romania": [],
+    "Slovakia": [],
+    "South Africa": [],
+    "Sweden": [],
+    "Turkey": [],
+    "United Kingdom": [],
+    "United States": [
+     "adm1"
+    ]
+   },
+   "countries_with_data": [
+    "United States"
+   ],
+   "time_grains": {
+    "finest": "month",
+    "levels": [
+     "month"
+    ],
+    "observations": 8394,
+    "dated_at_finest": 8394,
+    "coarser_only": {}
+   },
+   "coverage": {
+    "Deaths": {
+     "United States": {
+      "first": "2020-01",
+      "last": "2022-03",
+      "values": 8394
+     }
+    }
+   },
+   "attribute_dynamics": {
+    "deathPlaceType": "changes",
+    "deathPlaceSubtype": "changes"
+   },
+   "measure_semantics": {
+    "Deaths": {
+     "United States": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "410",
+        "kind": "per_period",
+        "changes": 24,
+        "falls": 0.5
+       },
+       {
+        "region_id": "421",
+        "kind": "per_period",
+        "changes": 15,
+        "falls": 0.6
+       },
+       {
+        "region_id": "378",
+        "kind": "per_period",
+        "changes": 24,
+        "falls": 0.458
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "split",
+    "by_country": {
+     "United States": "split"
+    }
+   },
+   "other_grain": {
+    "deathPlaceType": {
+     "United States": 2059
+    },
+    "deathPlaceSubtype": {
+     "United States": 6335
+    }
+   }
+  },
+  "spatiotemporal": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw/data#spatioTemporalDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw/covStructure#spatioTemporalCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/spatioTemporalDataset",
+   "folder": "spatioTemporalDataset",
+   "observations": 2316587,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "adm1": "OneToMany",
+    "day": "OneToMany",
+    "adm2": "OneToMany"
+   },
+   "dimensions": [
+    "geography",
+    "time"
+   ],
+   "geo_levels": [
+    "adm2",
+    "adm1"
+   ],
+   "time_level": "day",
+   "time_levels": [
+    "day"
+   ],
+   "other_levels": [],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 2316855,
+     "filled": 2316851,
+     "share": 1.0
+    },
+    "Deaths": {
+     "values": 2316587,
+     "filled": 1982537,
+     "share": 0.856
+    }
+   },
+   "countries": {
+    "Afghanistan": [
+     "adm1"
+    ],
+    "Austria": [
+     "adm1"
+    ],
+    "Bangladesh": [
+     "adm2"
+    ],
+    "Croatia": [
+     "adm1"
+    ],
+    "Denmark": [
+     "adm2"
+    ],
+    "Finland": [
+     "adm1"
+    ],
+    "Germany": [
+     "adm1"
+    ],
+    "Greece": [
+     "adm2"
+    ],
+    "India": [
+     "adm1"
+    ],
+    "Indonesia": [
+     "adm1"
+    ],
+    "Ireland": [
+     "adm2"
+    ],
+    "Italy": [
+     "adm2"
+    ],
+    "Lithuania": [
+     "adm1"
+    ],
+    "Netherlands": [
+     "adm2"
+    ],
+    "Poland": [
+     "adm1"
+    ],
+    "Romania": [],
+    "Slovakia": [
+     "adm1"
+    ],
+    "South Africa": [
+     "adm1"
+    ],
+    "Sweden": [
+     "adm1"
+    ],
+    "Turkey": [
+     "adm1"
+    ],
+    "United Kingdom": [],
+    "United States": [
+     "adm2"
+    ]
+   },
+   "countries_with_data": [
+    "Afghanistan",
+    "Austria",
+    "Bangladesh",
+    "Croatia",
+    "Denmark",
+    "Finland",
+    "Germany",
+    "Greece",
+    "India",
+    "Indonesia",
+    "Ireland",
+    "Italy",
+    "Lithuania",
+    "Netherlands",
+    "Poland",
+    "Slovakia",
+    "South Africa",
+    "Sweden",
+    "Turkey",
+    "United States"
+   ],
+   "time_grains": {
+    "finest": "day",
+    "levels": [
+     "day"
+    ],
+    "observations": 2316587,
+    "dated_at_finest": 2316587,
+    "coarser_only": {}
+   },
+   "coverage": {
+    "Confirmed": {
+     "United States": {
+      "first": "2020-01-22",
+      "last": "2021-06-10",
+      "values": 1572241
+     },
+     "Italy": {
+      "first": "2020-02-11",
+      "last": "2022-02-27",
+      "values": 76020
+     },
+     "Netherlands": {
+      "first": "2020-03-02",
+      "last": "2022-09-30",
+      "values": 311408
+     },
+     "Greece": {
+      "first": "2020-02-26",
+      "last": "2022-10-04",
+      "values": 47491
+     },
+     "Ireland": {
+      "first": "2020-02-27",
+      "last": "2022-09-26",
+      "values": 24466
+     },
+     "Denmark": {
+      "first": "2020-02-26",
+      "last": "2022-09-09",
+      "values": 88122
+     },
+     "Bangladesh": {
+      "first": "2020-07-07",
+      "last": "2022-11-28",
+      "values": 40932
+     },
+     "Turkey": {
+      "first": "2020-04-13",
+      "last": "2020-11-25",
+      "values": 688
+     },
+     "Afghanistan": {
+      "first": "2020-03-22",
+      "last": "2022-10-04",
+      "values": 17204
+     },
+     "Slovakia": {
+      "first": "2020-03-19",
+      "last": "2022-09-11",
+      "values": 7428
+     },
+     "Indonesia": {
+      "first": "2020-01-08",
+      "last": "2021-09-30",
+      "values": 19066
+     },
+     "Germany": {
+      "first": "2020-01-15",
+      "last": "2022-09-11",
+      "values": 14785
+     },
+     "South Africa": {
+      "first": "2020-03-05",
+      "last": "2022-09-14",
+      "values": 8231
+     },
+     "Austria": {
+      "first": "2020-03-10",
+      "last": "2022-09-11",
+      "values": 8193
+     },
+     "India": {
+      "first": "2020-01-30",
+      "last": "2021-08-11",
+      "values": 18046
+     },
+     "Sweden": {
+      "first": "2020-02-17",
+      "last": "2022-09-11",
+      "values": 19047
+     },
+     "Finland": {
+      "first": "2020-01-01",
+      "last": "2021-10-01",
+      "values": 11520
+     },
+     "Poland": {
+      "first": "2020-03-16",
+      "last": "2022-02-27",
+      "values": 11289
+     },
+     "Croatia": {
+      "first": "2020-03-21",
+      "last": "2021-10-01",
+      "values": 11697
+     },
+     "Lithuania": {
+      "first": "2020-03-12",
+      "last": "2022-09-11",
+      "values": 8977
+     }
+    },
+    "Deaths": {
+     "United States": {
+      "first": "2020-01-22",
+      "last": "2021-06-10",
+      "values": 1572241
+     },
+     "Netherlands": {
+      "first": "2020-03-02",
+      "last": "2022-09-30",
+      "values": 308710
+     },
+     "Greece": {
+      "first": "2020-02-26",
+      "last": "2022-10-04",
+      "values": 27458
+     },
+     "Afghanistan": {
+      "first": "2020-03-22",
+      "last": "2022-10-04",
+      "values": 17088
+     },
+     "Indonesia": {
+      "first": "2020-01-08",
+      "last": "2021-09-30",
+      "values": 19066
+     },
+     "India": {
+      "first": "2020-01-30",
+      "last": "2021-08-11",
+      "values": 18046
+     },
+     "South Africa": {
+      "first": "2020-03-05",
+      "last": "2022-09-14",
+      "values": 8231
+     },
+     "Croatia": {
+      "first": "2020-03-21",
+      "last": "2021-10-01",
+      "values": 11697
+     }
+    }
+   },
+   "measure_semantics": {
+    "Confirmed": {
+     "Afghanistan": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "9",
+        "kind": "cumulative",
+        "changes": 198,
+        "falls": 0.025
+       },
+       {
+        "region_id": "22",
+        "kind": "cumulative",
+        "changes": 386,
+        "falls": 0.016
+       },
+       {
+        "region_id": "1",
+        "kind": "cumulative",
+        "changes": 233,
+        "falls": 0.021
+       }
+      ]
+     },
+     "Austria": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "203",
+        "kind": "per_period",
+        "changes": 777,
+        "falls": 0.494
+       },
+       {
+        "region_id": "205",
+        "kind": "per_period",
+        "changes": 786,
+        "falls": 0.489
+       },
+       {
+        "region_id": "207",
+        "kind": "per_period",
+        "changes": 870,
+        "falls": 0.489
+       }
+      ]
+     },
+     "Bangladesh": {
+      "kind": "per_period",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "23",
+        "kind": "per_period",
+        "changes": 547,
+        "falls": 0.512
+       },
+       {
+        "region_id": "27",
+        "kind": "per_period",
+        "changes": 623,
+        "falls": 0.525
+       },
+       {
+        "region_id": "19",
+        "kind": "per_period",
+        "changes": 703,
+        "falls": 0.504
+       }
+      ]
+     },
+     "Croatia": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "209",
+        "kind": "cumulative",
+        "changes": 392,
+        "falls": 0.0
+       },
+       {
+        "region_id": "224",
+        "kind": "cumulative",
+        "changes": 506,
+        "falls": 0.0
+       },
+       {
+        "region_id": "218",
+        "kind": "cumulative",
+        "changes": 492,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Denmark": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "139",
+        "kind": "cumulative",
+        "changes": 693,
+        "falls": 0.001
+       },
+       {
+        "region_id": "137",
+        "kind": "cumulative",
+        "changes": 677,
+        "falls": 0.001
+       },
+       {
+        "region_id": "129",
+        "kind": "cumulative",
+        "changes": 749,
+        "falls": 0.001
+       }
+      ]
+     },
+     "Finland": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "243",
+        "kind": "per_period",
+        "changes": 449,
+        "falls": 0.517
+       },
+       {
+        "region_id": "252",
+        "kind": "per_period",
+        "changes": 522,
+        "falls": 0.511
+       },
+       {
+        "region_id": "235",
+        "kind": "per_period",
+        "changes": 227,
+        "falls": 0.493
+       }
+      ]
+     },
+     "Germany": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "255",
+        "kind": "per_period",
+        "changes": 869,
+        "falls": 0.472
+       },
+       {
+        "region_id": "267",
+        "kind": "per_period",
+        "changes": 813,
+        "falls": 0.492
+       },
+       {
+        "region_id": "256",
+        "kind": "per_period",
+        "changes": 826,
+        "falls": 0.461
+       }
+      ]
+     },
+     "Greece": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "163",
+        "kind": "cumulative",
+        "changes": 777,
+        "falls": 0.001
+       },
+       {
+        "region_id": "202",
+        "kind": "cumulative",
+        "changes": 676,
+        "falls": 0.001
+       },
+       {
+        "region_id": "203",
+        "kind": "cumulative",
+        "changes": 684,
+        "falls": 0.001
+       }
+      ]
+     },
+     "India": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "62",
+        "kind": "cumulative",
+        "changes": 496,
+        "falls": 0.004
+       },
+       {
+        "region_id": "73",
+        "kind": "cumulative",
+        "changes": 508,
+        "falls": 0.0
+       },
+       {
+        "region_id": "70",
+        "kind": "cumulative",
+        "changes": 491,
+        "falls": 0.004
+       }
+      ]
+     },
+     "Indonesia": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "82",
+        "kind": "cumulative",
+        "changes": 548,
+        "falls": 0.0
+       },
+       {
+        "region_id": "92",
+        "kind": "cumulative",
+        "changes": 443,
+        "falls": 0.0
+       },
+       {
+        "region_id": "112",
+        "kind": "cumulative",
+        "changes": 540,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Ireland": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "234",
+        "kind": "cumulative",
+        "changes": 798,
+        "falls": 0.004
+       },
+       {
+        "region_id": "235",
+        "kind": "cumulative",
+        "changes": 859,
+        "falls": 0.003
+       },
+       {
+        "region_id": "237",
+        "kind": "cumulative",
+        "changes": 797,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Italy": {
+      "kind": "per_period",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "329",
+        "kind": "per_period",
+        "changes": 523,
+        "falls": 0.514
+       },
+       {
+        "region_id": "328",
+        "kind": "per_period",
+        "changes": 488,
+        "falls": 0.508
+       },
+       {
+        "region_id": "330",
+        "kind": "per_period",
+        "changes": 522,
+        "falls": 0.496
+       }
+      ]
+     },
+     "Lithuania": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "311",
+        "kind": "per_period",
+        "changes": 596,
+        "falls": 0.453
+       },
+       {
+        "region_id": "309",
+        "kind": "per_period",
+        "changes": 676,
+        "falls": 0.462
+       },
+       {
+        "region_id": "314",
+        "kind": "per_period",
+        "changes": 512,
+        "falls": 0.471
+       }
+      ]
+     },
+     "Netherlands": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "676",
+        "kind": "cumulative",
+        "changes": 655,
+        "falls": 0.003
+       },
+       {
+        "region_id": "677",
+        "kind": "cumulative",
+        "changes": 861,
+        "falls": 0.002
+       },
+       {
+        "region_id": "653",
+        "kind": "cumulative",
+        "changes": 737,
+        "falls": 0.007
+       }
+      ]
+     },
+     "Poland": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "334",
+        "kind": "per_period",
+        "changes": 580,
+        "falls": 0.469
+       },
+       {
+        "region_id": "336",
+        "kind": "per_period",
+        "changes": 490,
+        "falls": 0.441
+       },
+       {
+        "region_id": "344",
+        "kind": "per_period",
+        "changes": 552,
+        "falls": 0.457
+       }
+      ]
+     },
+     "Slovakia": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "348",
+        "kind": "per_period",
+        "changes": 653,
+        "falls": 0.542
+       },
+       {
+        "region_id": "351",
+        "kind": "per_period",
+        "changes": 455,
+        "falls": 0.532
+       },
+       {
+        "region_id": "350",
+        "kind": "per_period",
+        "changes": 499,
+        "falls": 0.539
+       }
+      ]
+     },
+     "South Africa": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "198",
+        "kind": "per_period",
+        "changes": 818,
+        "falls": 0.52
+       },
+       {
+        "region_id": "191",
+        "kind": "per_period",
+        "changes": 845,
+        "falls": 0.553
+       },
+       {
+        "region_id": "193",
+        "kind": "per_period",
+        "changes": 870,
+        "falls": 0.541
+       }
+      ]
+     },
+     "Sweden": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "363",
+        "kind": "per_period",
+        "changes": 602,
+        "falls": 0.487
+       },
+       {
+        "region_id": "355",
+        "kind": "per_period",
+        "changes": 664,
+        "falls": 0.471
+       },
+       {
+        "region_id": "367",
+        "kind": "per_period",
+        "changes": 652,
+        "falls": 0.471
+       }
+      ]
+     },
+     "Turkey": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "118",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "174",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "176",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "United States": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "2690",
+        "kind": "cumulative",
+        "changes": 135,
+        "falls": 0.007
+       },
+       {
+        "region_id": "2685",
+        "kind": "cumulative",
+        "changes": 211,
+        "falls": 0.005
+       },
+       {
+        "region_id": "2716",
+        "kind": "cumulative",
+        "changes": 268,
+        "falls": 0.004
+       }
+      ]
+     }
+    },
+    "Deaths": {
+     "Afghanistan": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "9",
+        "kind": "cumulative",
+        "changes": 74,
+        "falls": 0.054
+       },
+       {
+        "region_id": "22",
+        "kind": "cumulative",
+        "changes": 168,
+        "falls": 0.024
+       },
+       {
+        "region_id": "1",
+        "kind": "cumulative",
+        "changes": 45,
+        "falls": 0.089
+       }
+      ]
+     },
+     "Austria": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "203",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "205",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "207",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Bangladesh": {
+      "kind": "unknown",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "23",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "27",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "19",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Croatia": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "209",
+        "kind": "cumulative",
+        "changes": 126,
+        "falls": 0.0
+       },
+       {
+        "region_id": "224",
+        "kind": "cumulative",
+        "changes": 294,
+        "falls": 0.024
+       },
+       {
+        "region_id": "218",
+        "kind": "cumulative",
+        "changes": 283,
+        "falls": 0.021
+       }
+      ]
+     },
+     "Denmark": {
+      "kind": "unknown",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "139",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "137",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "129",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Finland": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "243",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "252",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "235",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Germany": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "255",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "267",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "256",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Greece": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "163",
+        "kind": "cumulative",
+        "changes": 129,
+        "falls": 0.0
+       },
+       {
+        "region_id": "202",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "203",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "India": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "62",
+        "kind": "cumulative",
+        "changes": 460,
+        "falls": 0.0
+       },
+       {
+        "region_id": "73",
+        "kind": "cumulative",
+        "changes": 485,
+        "falls": 0.0
+       },
+       {
+        "region_id": "70",
+        "kind": "cumulative",
+        "changes": 458,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Indonesia": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "82",
+        "kind": "cumulative",
+        "changes": 436,
+        "falls": 0.0
+       },
+       {
+        "region_id": "92",
+        "kind": "cumulative",
+        "changes": 212,
+        "falls": 0.0
+       },
+       {
+        "region_id": "112",
+        "kind": "cumulative",
+        "changes": 392,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Ireland": {
+      "kind": "unknown",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "234",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "235",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "237",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Italy": {
+      "kind": "unknown",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "329",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "328",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "330",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Lithuania": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "311",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "309",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "314",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Netherlands": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "676",
+        "kind": "cumulative",
+        "changes": 9,
+        "falls": 0.0
+       },
+       {
+        "region_id": "677",
+        "kind": "cumulative",
+        "changes": 62,
+        "falls": 0.0
+       },
+       {
+        "region_id": "653",
+        "kind": "cumulative",
+        "changes": 30,
+        "falls": 0.033
+       }
+      ]
+     },
+     "Poland": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "334",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "336",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "344",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Slovakia": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "348",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "351",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "350",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "South Africa": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "198",
+        "kind": "per_period",
+        "changes": 508,
+        "falls": 0.504
+       },
+       {
+        "region_id": "191",
+        "kind": "per_period",
+        "changes": 734,
+        "falls": 0.518
+       },
+       {
+        "region_id": "193",
+        "kind": "per_period",
+        "changes": 750,
+        "falls": 0.509
+       }
+      ]
+     },
+     "Sweden": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "363",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "355",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "367",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Turkey": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "118",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "174",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "176",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "United States": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "2690",
+        "kind": "cumulative",
+        "changes": 10,
+        "falls": 0.1
+       },
+       {
+        "region_id": "2685",
+        "kind": "cumulative",
+        "changes": 20,
+        "falls": 0.05
+       },
+       {
+        "region_id": "2716",
+        "kind": "cumulative",
+        "changes": 30,
+        "falls": 0.033
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "single",
+    "by_country": {
+     "Afghanistan": "single",
+     "Austria": "single",
+     "Bangladesh": "single",
+     "Croatia": "single",
+     "Denmark": "single",
+     "Finland": "single",
+     "Germany": "single",
+     "Greece": "single",
+     "India": "single",
+     "Indonesia": "single",
+     "Ireland": "single",
+     "Italy": "single",
+     "Lithuania": "single",
+     "Netherlands": "single",
+     "Poland": "single",
+     "Slovakia": "single",
+     "South Africa": "single",
+     "Sweden": "single",
+     "Turkey": "single",
+     "United States": "single"
+    }
+   }
+  },
+  "vaccinehesitancy": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw/data#vaccineHesitancyDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw/covStructure#vaccineHesitancyCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/vaccineHesitancyDataset",
+   "folder": "vaccineHesitancyDataset",
+   "observations": 2425,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "hesitancyScore": "OneToMany",
+    "adm1": "OneToMany",
+    "day": "OneToMany"
+   },
+   "dimensions": [
+    "geography",
+    "time",
+    "vaccineHesitancy"
+   ],
+   "geo_levels": [
+    "adm1"
+   ],
+   "time_level": "day",
+   "time_levels": [
+    "day"
+   ],
+   "other_levels": [
+    "hesitancyScore"
+   ],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 2425,
+     "filled": 2425,
+     "share": 1.0
+    },
+    "Deaths": {
+     "values": 2425,
+     "filled": 0,
+     "share": 0.0
+    }
+   },
+   "countries": {
+    "Afghanistan": [],
+    "Australia": [
+     "adm1"
+    ],
+    "Austria": [],
+    "Bangladesh": [],
+    "Canada": [
+     "adm1"
+    ],
+    "Croatia": [],
+    "Denmark": [
+     "adm1"
+    ],
+    "Finland": [],
+    "France": [
+     "adm1"
+    ],
+    "Germany": [
+     "adm1"
+    ],
+    "Greece": [],
+    "India": [],
+    "Indonesia": [],
+    "Ireland": [],
+    "Israel": [
+     "adm1"
+    ],
+    "Italy": [],
+    "Japan": [
+     "adm1"
+    ],
+    "Lithuania": [],
+    "Netherlands": [
+     "adm1"
+    ],
+    "Poland": [],
+    "Romania": [],
+    "Slovakia": [],
+    "South Africa": [],
+    "Spain": [
+     "adm1"
+    ],
+    "Sweden": [],
+    "Turkey": [],
+    "United Kingdom": [],
+    "United States": []
+   },
+   "countries_with_data": [
+    "Australia",
+    "Canada",
+    "Denmark",
+    "France",
+    "Germany",
+    "Israel",
+    "Japan",
+    "Netherlands",
+    "Spain"
+   ],
+   "time_grains": {
+    "finest": "day",
+    "levels": [
+     "day"
+    ],
+    "observations": 2425,
+    "dated_at_finest": 2425,
+    "coarser_only": {}
+   },
+   "coverage": {
+    "Confirmed": {
+     "Israel": {
+      "first": "2022-01-26",
+      "last": "2022-01-31",
+      "values": 58
+     },
+     "Denmark": {
+      "first": "2020-11-11",
+      "last": "2021-11-01",
+      "values": 880
+     },
+     "Canada": {
+      "first": "2022-01-24",
+      "last": "2022-02-05",
+      "values": 134
+     },
+     "Germany": {
+      "first": "2020-11-11",
+      "last": "2021-02-05",
+      "values": 728
+     },
+     "France": {
+      "first": "2022-01-24",
+      "last": "2022-01-31",
+      "values": 72
+     },
+     "Spain": {
+      "first": "2022-01-24",
+      "last": "2022-01-27",
+      "values": 92
+     },
+     "Netherlands": {
+      "first": "2020-11-11",
+      "last": "2021-12-01",
+      "values": 412
+     },
+     "Australia": {
+      "first": "2022-01-24",
+      "last": "2022-01-31",
+      "values": 31
+     },
+     "Japan": {
+      "first": "2022-01-24",
+      "last": "2022-01-26",
+      "values": 18
+     }
+    }
+   },
+   "attribute_dynamics": {
+    "hesitancyScore": "changes"
+   },
+   "measure_semantics": {
+    "Confirmed": {
+     "Australia": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "901",
+        "kind": "unknown",
+        "changes": 7,
+        "falls": null
+       }
+      ]
+     },
+     "Canada": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "927",
+        "kind": "unknown",
+        "changes": 3,
+        "falls": null
+       },
+       {
+        "region_id": "925",
+        "kind": "unknown",
+        "changes": 5,
+        "falls": null
+       },
+       {
+        "region_id": "932",
+        "kind": "unknown",
+        "changes": 2,
+        "falls": null
+       }
+      ]
+     },
+     "Denmark": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "233",
+        "kind": "unknown",
+        "changes": 4,
+        "falls": null
+       },
+       {
+        "region_id": "231",
+        "kind": "per_period",
+        "changes": 11,
+        "falls": 0.545
+       },
+       {
+        "region_id": "232",
+        "kind": "unknown",
+        "changes": 4,
+        "falls": null
+       }
+      ]
+     },
+     "France": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "921",
+        "kind": "unknown",
+        "changes": 6,
+        "falls": null
+       },
+       {
+        "region_id": "922",
+        "kind": "unknown",
+        "changes": 2,
+        "falls": null
+       },
+       {
+        "region_id": "924",
+        "kind": "unknown",
+        "changes": 1,
+        "falls": null
+       }
+      ]
+     },
+     "Germany": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "255",
+        "kind": "unknown",
+        "changes": 6,
+        "falls": null
+       },
+       {
+        "region_id": "267",
+        "kind": "unknown",
+        "changes": 2,
+        "falls": null
+       },
+       {
+        "region_id": "256",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Israel": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "919",
+        "kind": "unknown",
+        "changes": 2,
+        "falls": null
+       },
+       {
+        "region_id": "915",
+        "kind": "unknown",
+        "changes": 3,
+        "falls": null
+       },
+       {
+        "region_id": "918",
+        "kind": "unknown",
+        "changes": 3,
+        "falls": null
+       }
+      ]
+     },
+     "Japan": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "913",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "912",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "914",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Netherlands": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "327",
+        "kind": "unknown",
+        "changes": 6,
+        "falls": null
+       },
+       {
+        "region_id": "319",
+        "kind": "unknown",
+        "changes": 2,
+        "falls": null
+       },
+       {
+        "region_id": "328",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Spain": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "908",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "905",
+        "kind": "unknown",
+        "changes": 3,
+        "falls": null
+       },
+       {
+        "region_id": "903",
+        "kind": "unknown",
+        "changes": 1,
+        "falls": null
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "split",
+    "by_country": {
+     "Australia": "split",
+     "Canada": "replicated",
+     "Denmark": "replicated",
+     "France": "split",
+     "Germany": "replicated",
+     "Israel": "split",
+     "Japan": "replicated",
+     "Netherlands": "replicated",
+     "Spain": "split"
+    }
+   },
+   "other_grain": {
+    "hesitancyScore": {
+     "Israel": 58,
+     "Denmark": 880,
+     "Canada": 134,
+     "Germany": 728,
+     "France": 72,
+     "Spain": 92,
+     "Netherlands": 412,
+     "Australia": 31,
+     "Japan": 18
+    }
+   }
+  },
+  "weather": {
+   "dataset": "http://bike-csecu.com/datasets/covid/cdw/data#weatherDataset",
+   "structure": "http://bike-csecu.com/datasets/covid/cdw/covStructure#weatherCuboid",
+   "graph": "https://bike-csecu.com/datasets/CovKG/graph/weatherDataset",
+   "folder": "weatherDataset",
+   "observations": 1336647,
+   "has_data": true,
+   "measures": [
+    "Confirmed",
+    "Deaths"
+   ],
+   "levels": {
+    "day": "OneToMany",
+    "adm1": "OneToMany",
+    "humidity": "OneToMany",
+    "windspeed": "OneToMany",
+    "adm2": "OneToMany",
+    "thermalSubtype": "OneToMany",
+    "precipitation": "OneToMany"
+   },
+   "dimensions": [
+    "geography",
+    "temperature",
+    "time"
+   ],
+   "geo_levels": [
+    "adm2",
+    "adm1"
+   ],
+   "time_level": "day",
+   "time_levels": [
+    "day"
+   ],
+   "other_levels": [
+    "humidity",
+    "windspeed",
+    "thermalSubtype",
+    "precipitation"
+   ],
+   "measure_fill": {
+    "Confirmed": {
+     "values": 1336915,
+     "filled": 1336915,
+     "share": 1.0
+    },
+    "Deaths": {
+     "values": 1336647,
+     "filled": 1007471,
+     "share": 0.754
+    }
+   },
+   "countries": {
+    "Afghanistan": [
+     "adm1"
+    ],
+    "Austria": [
+     "adm1"
+    ],
+    "Bangladesh": [
+     "adm2"
+    ],
+    "Croatia": [
+     "adm1"
+    ],
+    "Denmark": [
+     "adm2"
+    ],
+    "Finland": [
+     "adm1"
+    ],
+    "Germany": [
+     "adm1"
+    ],
+    "Greece": [
+     "adm2"
+    ],
+    "India": [
+     "adm1"
+    ],
+    "Indonesia": [
+     "adm1"
+    ],
+    "Ireland": [
+     "adm2"
+    ],
+    "Italy": [
+     "adm2"
+    ],
+    "Lithuania": [
+     "adm1"
+    ],
+    "Netherlands": [],
+    "Poland": [
+     "adm1"
+    ],
+    "Romania": [],
+    "Slovakia": [
+     "adm1"
+    ],
+    "South Africa": [
+     "adm1"
+    ],
+    "Sweden": [
+     "adm1"
+    ],
+    "Turkey": [
+     "adm1"
+    ],
+    "United Kingdom": [],
+    "United States": [
+     "adm2"
+    ]
+   },
+   "countries_with_data": [
+    "Afghanistan",
+    "Austria",
+    "Bangladesh",
+    "Croatia",
+    "Denmark",
+    "Finland",
+    "Germany",
+    "Greece",
+    "India",
+    "Indonesia",
+    "Ireland",
+    "Italy",
+    "Lithuania",
+    "Poland",
+    "Slovakia",
+    "South Africa",
+    "Sweden",
+    "Turkey",
+    "United States"
+   ],
+   "time_grains": {
+    "finest": "day",
+    "levels": [
+     "day"
+    ],
+    "observations": 1336647,
+    "dated_at_finest": 1336647,
+    "coarser_only": {}
+   },
+   "coverage": {
+    "Confirmed": {
+     "United States": {
+      "first": "2020-01-22",
+      "last": "2021-06-10",
+      "values": 912198
+     },
+     "Italy": {
+      "first": "2020-02-11",
+      "last": "2022-02-27",
+      "values": 76020
+     },
+     "Denmark": {
+      "first": "2020-02-26",
+      "last": "2022-09-09",
+      "values": 88122
+     },
+     "Greece": {
+      "first": "2020-02-26",
+      "last": "2022-09-30",
+      "values": 47283
+     },
+     "Ireland": {
+      "first": "2020-02-27",
+      "last": "2022-09-26",
+      "values": 24466
+     },
+     "Bangladesh": {
+      "first": "2020-07-07",
+      "last": "2022-09-30",
+      "values": 39741
+     },
+     "Turkey": {
+      "first": "2020-04-13",
+      "last": "2020-11-25",
+      "values": 688
+     },
+     "Afghanistan": {
+      "first": "2020-03-22",
+      "last": "2022-09-29",
+      "values": 17170
+     },
+     "Slovakia": {
+      "first": "2020-03-19",
+      "last": "2022-09-11",
+      "values": 7428
+     },
+     "Indonesia": {
+      "first": "2020-01-08",
+      "last": "2021-09-30",
+      "values": 12923
+     },
+     "Germany": {
+      "first": "2020-01-15",
+      "last": "2022-09-11",
+      "values": 14785
+     },
+     "South Africa": {
+      "first": "2020-03-05",
+      "last": "2022-09-14",
+      "values": 8231
+     },
+     "Austria": {
+      "first": "2020-03-10",
+      "last": "2022-09-11",
+      "values": 7284
+     },
+     "India": {
+      "first": "2020-01-30",
+      "last": "2021-08-11",
+      "values": 18046
+     },
+     "Sweden": {
+      "first": "2020-02-17",
+      "last": "2022-09-11",
+      "values": 19047
+     },
+     "Finland": {
+      "first": "2020-01-01",
+      "last": "2021-10-01",
+      "values": 11520
+     },
+     "Poland": {
+      "first": "2020-03-16",
+      "last": "2022-02-27",
+      "values": 11289
+     },
+     "Croatia": {
+      "first": "2020-03-21",
+      "last": "2021-10-01",
+      "values": 11697
+     },
+     "Lithuania": {
+      "first": "2020-03-12",
+      "last": "2022-09-11",
+      "values": 8977
+     }
+    },
+    "Deaths": {
+     "United States": {
+      "first": "2020-01-22",
+      "last": "2021-06-10",
+      "values": 912198
+     },
+     "Greece": {
+      "first": "2020-02-26",
+      "last": "2022-09-30",
+      "values": 27326
+     },
+     "Afghanistan": {
+      "first": "2020-03-22",
+      "last": "2022-09-29",
+      "values": 17050
+     },
+     "Indonesia": {
+      "first": "2020-01-08",
+      "last": "2021-09-30",
+      "values": 12923
+     },
+     "India": {
+      "first": "2020-01-30",
+      "last": "2021-08-11",
+      "values": 18046
+     },
+     "South Africa": {
+      "first": "2020-03-05",
+      "last": "2022-09-14",
+      "values": 8231
+     },
+     "Croatia": {
+      "first": "2020-03-21",
+      "last": "2021-10-01",
+      "values": 11697
+     }
+    }
+   },
+   "attribute_dynamics": {
+    "humidity": "changes",
+    "windspeed": "changes",
+    "thermalSubtype": "changes",
+    "precipitation": "fixed"
+   },
+   "measure_semantics": {
+    "Confirmed": {
+     "Afghanistan": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "9",
+        "kind": "cumulative",
+        "changes": 197,
+        "falls": 0.025
+       },
+       {
+        "region_id": "22",
+        "kind": "cumulative",
+        "changes": 385,
+        "falls": 0.016
+       },
+       {
+        "region_id": "1",
+        "kind": "cumulative",
+        "changes": 232,
+        "falls": 0.022
+       }
+      ]
+     },
+     "Austria": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "203",
+        "kind": "per_period",
+        "changes": 777,
+        "falls": 0.494
+       },
+       {
+        "region_id": "207",
+        "kind": "per_period",
+        "changes": 870,
+        "falls": 0.489
+       },
+       {
+        "region_id": "202",
+        "kind": "per_period",
+        "changes": 835,
+        "falls": 0.477
+       }
+      ]
+     },
+     "Bangladesh": {
+      "kind": "per_period",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "23",
+        "kind": "per_period",
+        "changes": 537,
+        "falls": 0.514
+       },
+       {
+        "region_id": "27",
+        "kind": "per_period",
+        "changes": 604,
+        "falls": 0.525
+       },
+       {
+        "region_id": "19",
+        "kind": "per_period",
+        "changes": 676,
+        "falls": 0.503
+       }
+      ]
+     },
+     "Croatia": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "209",
+        "kind": "cumulative",
+        "changes": 392,
+        "falls": 0.0
+       },
+       {
+        "region_id": "224",
+        "kind": "cumulative",
+        "changes": 506,
+        "falls": 0.0
+       },
+       {
+        "region_id": "218",
+        "kind": "cumulative",
+        "changes": 492,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Denmark": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "139",
+        "kind": "cumulative",
+        "changes": 693,
+        "falls": 0.001
+       },
+       {
+        "region_id": "137",
+        "kind": "cumulative",
+        "changes": 677,
+        "falls": 0.001
+       },
+       {
+        "region_id": "129",
+        "kind": "cumulative",
+        "changes": 749,
+        "falls": 0.001
+       }
+      ]
+     },
+     "Finland": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "243",
+        "kind": "per_period",
+        "changes": 449,
+        "falls": 0.517
+       },
+       {
+        "region_id": "252",
+        "kind": "per_period",
+        "changes": 522,
+        "falls": 0.511
+       },
+       {
+        "region_id": "235",
+        "kind": "per_period",
+        "changes": 227,
+        "falls": 0.493
+       }
+      ]
+     },
+     "Germany": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "255",
+        "kind": "per_period",
+        "changes": 869,
+        "falls": 0.472
+       },
+       {
+        "region_id": "267",
+        "kind": "per_period",
+        "changes": 813,
+        "falls": 0.492
+       },
+       {
+        "region_id": "256",
+        "kind": "per_period",
+        "changes": 826,
+        "falls": 0.461
+       }
+      ]
+     },
+     "Greece": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "163",
+        "kind": "cumulative",
+        "changes": 776,
+        "falls": 0.001
+       },
+       {
+        "region_id": "202",
+        "kind": "cumulative",
+        "changes": 675,
+        "falls": 0.001
+       },
+       {
+        "region_id": "203",
+        "kind": "cumulative",
+        "changes": 683,
+        "falls": 0.001
+       }
+      ]
+     },
+     "India": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "62",
+        "kind": "cumulative",
+        "changes": 496,
+        "falls": 0.004
+       },
+       {
+        "region_id": "73",
+        "kind": "cumulative",
+        "changes": 508,
+        "falls": 0.0
+       },
+       {
+        "region_id": "70",
+        "kind": "cumulative",
+        "changes": 491,
+        "falls": 0.004
+       }
+      ]
+     },
+     "Indonesia": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "112",
+        "kind": "cumulative",
+        "changes": 540,
+        "falls": 0.0
+       },
+       {
+        "region_id": "108",
+        "kind": "cumulative",
+        "changes": 527,
+        "falls": 0.0
+       },
+       {
+        "region_id": "109",
+        "kind": "cumulative",
+        "changes": 493,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Ireland": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "234",
+        "kind": "cumulative",
+        "changes": 798,
+        "falls": 0.004
+       },
+       {
+        "region_id": "235",
+        "kind": "cumulative",
+        "changes": 859,
+        "falls": 0.003
+       },
+       {
+        "region_id": "237",
+        "kind": "cumulative",
+        "changes": 797,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Italy": {
+      "kind": "per_period",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "329",
+        "kind": "per_period",
+        "changes": 523,
+        "falls": 0.514
+       },
+       {
+        "region_id": "328",
+        "kind": "per_period",
+        "changes": 488,
+        "falls": 0.508
+       },
+       {
+        "region_id": "330",
+        "kind": "per_period",
+        "changes": 522,
+        "falls": 0.496
+       }
+      ]
+     },
+     "Lithuania": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "311",
+        "kind": "per_period",
+        "changes": 596,
+        "falls": 0.453
+       },
+       {
+        "region_id": "309",
+        "kind": "per_period",
+        "changes": 676,
+        "falls": 0.462
+       },
+       {
+        "region_id": "314",
+        "kind": "per_period",
+        "changes": 512,
+        "falls": 0.471
+       }
+      ]
+     },
+     "Poland": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "334",
+        "kind": "per_period",
+        "changes": 580,
+        "falls": 0.469
+       },
+       {
+        "region_id": "336",
+        "kind": "per_period",
+        "changes": 490,
+        "falls": 0.441
+       },
+       {
+        "region_id": "344",
+        "kind": "per_period",
+        "changes": 552,
+        "falls": 0.457
+       }
+      ]
+     },
+     "Slovakia": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "348",
+        "kind": "per_period",
+        "changes": 653,
+        "falls": 0.542
+       },
+       {
+        "region_id": "351",
+        "kind": "per_period",
+        "changes": 455,
+        "falls": 0.532
+       },
+       {
+        "region_id": "350",
+        "kind": "per_period",
+        "changes": 499,
+        "falls": 0.539
+       }
+      ]
+     },
+     "South Africa": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "198",
+        "kind": "per_period",
+        "changes": 818,
+        "falls": 0.52
+       },
+       {
+        "region_id": "191",
+        "kind": "per_period",
+        "changes": 845,
+        "falls": 0.553
+       },
+       {
+        "region_id": "193",
+        "kind": "per_period",
+        "changes": 870,
+        "falls": 0.541
+       }
+      ]
+     },
+     "Sweden": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "363",
+        "kind": "per_period",
+        "changes": 602,
+        "falls": 0.487
+       },
+       {
+        "region_id": "355",
+        "kind": "per_period",
+        "changes": 664,
+        "falls": 0.471
+       },
+       {
+        "region_id": "367",
+        "kind": "per_period",
+        "changes": 652,
+        "falls": 0.471
+       }
+      ]
+     },
+     "Turkey": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "118",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "174",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "176",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "United States": {
+      "kind": "per_period",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "2690",
+        "kind": "per_period",
+        "changes": 71,
+        "falls": 0.535
+       },
+       {
+        "region_id": "2685",
+        "kind": "per_period",
+        "changes": 207,
+        "falls": 0.517
+       },
+       {
+        "region_id": "2716",
+        "kind": "per_period",
+        "changes": 156,
+        "falls": 0.526
+       }
+      ]
+     }
+    },
+    "Deaths": {
+     "Afghanistan": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "9",
+        "kind": "cumulative",
+        "changes": 74,
+        "falls": 0.054
+       },
+       {
+        "region_id": "22",
+        "kind": "cumulative",
+        "changes": 168,
+        "falls": 0.024
+       },
+       {
+        "region_id": "1",
+        "kind": "cumulative",
+        "changes": 45,
+        "falls": 0.089
+       }
+      ]
+     },
+     "Austria": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "203",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "207",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "202",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Bangladesh": {
+      "kind": "unknown",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "23",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "27",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "19",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Croatia": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "209",
+        "kind": "cumulative",
+        "changes": 126,
+        "falls": 0.0
+       },
+       {
+        "region_id": "224",
+        "kind": "cumulative",
+        "changes": 294,
+        "falls": 0.024
+       },
+       {
+        "region_id": "218",
+        "kind": "cumulative",
+        "changes": 283,
+        "falls": 0.021
+       }
+      ]
+     },
+     "Denmark": {
+      "kind": "unknown",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "139",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "137",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "129",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Finland": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "243",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "252",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "235",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Germany": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "255",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "267",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "256",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Greece": {
+      "kind": "cumulative",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "163",
+        "kind": "cumulative",
+        "changes": 129,
+        "falls": 0.0
+       },
+       {
+        "region_id": "202",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "203",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "India": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "62",
+        "kind": "cumulative",
+        "changes": 460,
+        "falls": 0.0
+       },
+       {
+        "region_id": "73",
+        "kind": "cumulative",
+        "changes": 485,
+        "falls": 0.0
+       },
+       {
+        "region_id": "70",
+        "kind": "cumulative",
+        "changes": 458,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Indonesia": {
+      "kind": "cumulative",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "112",
+        "kind": "cumulative",
+        "changes": 392,
+        "falls": 0.0
+       },
+       {
+        "region_id": "108",
+        "kind": "cumulative",
+        "changes": 289,
+        "falls": 0.0
+       },
+       {
+        "region_id": "109",
+        "kind": "cumulative",
+        "changes": 175,
+        "falls": 0.0
+       }
+      ]
+     },
+     "Ireland": {
+      "kind": "unknown",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "234",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "235",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "237",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Italy": {
+      "kind": "unknown",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "329",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "328",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "330",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Lithuania": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "311",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "309",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "314",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Poland": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "334",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "336",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "344",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Slovakia": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "348",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "351",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "350",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "South Africa": {
+      "kind": "per_period",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "198",
+        "kind": "per_period",
+        "changes": 508,
+        "falls": 0.504
+       },
+       {
+        "region_id": "191",
+        "kind": "per_period",
+        "changes": 734,
+        "falls": 0.518
+       },
+       {
+        "region_id": "193",
+        "kind": "per_period",
+        "changes": 750,
+        "falls": 0.509
+       }
+      ]
+     },
+     "Sweden": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "363",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "355",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "367",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "Turkey": {
+      "kind": "unknown",
+      "grain": "adm1",
+      "regions": [
+       {
+        "region_id": "118",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "174",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       },
+       {
+        "region_id": "176",
+        "kind": "unknown",
+        "changes": 0,
+        "falls": null
+       }
+      ]
+     },
+     "United States": {
+      "kind": "per_period",
+      "grain": "adm2",
+      "regions": [
+       {
+        "region_id": "2690",
+        "kind": "unknown",
+        "changes": 6,
+        "falls": null
+       },
+       {
+        "region_id": "2685",
+        "kind": "per_period",
+        "changes": 17,
+        "falls": 0.471
+       },
+       {
+        "region_id": "2716",
+        "kind": "per_period",
+        "changes": 18,
+        "falls": 0.5
+       }
+      ]
+     }
+    }
+   },
+   "value_layout": {
+    "layout": "single",
+    "by_country": {
+     "Afghanistan": "single",
+     "Austria": "single",
+     "Bangladesh": "single",
+     "Croatia": "single",
+     "Denmark": "single",
+     "Finland": "single",
+     "Germany": "single",
+     "Greece": "single",
+     "India": "single",
+     "Indonesia": "single",
+     "Ireland": "single",
+     "Italy": "single",
+     "Lithuania": "single",
+     "Poland": "single",
+     "Slovakia": "single",
+     "South Africa": "single",
+     "Sweden": "single",
+     "Turkey": "single",
+     "United States": "single"
+    }
+   },
+   "other_grain": {
+    "humidity": {
+     "Italy": 76020,
+     "Denmark": 88122,
+     "Ireland": 24466,
+     "Greece": 47283,
+     "Bangladesh": 39741,
+     "Turkey": 634,
+     "Indonesia": 12923,
+     "Afghanistan": 17170,
+     "Slovakia": 7214,
+     "Germany": 14785,
+     "South Africa": 8231,
+     "India": 18046,
+     "Austria": 7284,
+     "Poland": 11289,
+     "Sweden": 19047,
+     "Finland": 11520,
+     "Croatia": 11697,
+     "Lithuania": 8977
+    },
+    "windspeed": {
+     "Italy": 76014,
+     "Ireland": 24457,
+     "Denmark": 87899,
+     "Bangladesh": 39741,
+     "Greece": 47237,
+     "Turkey": 634,
+     "Afghanistan": 17166,
+     "Indonesia": 12923,
+     "Slovakia": 7214,
+     "Germany": 14781,
+     "South Africa": 8231,
+     "India": 18042,
+     "Austria": 7284,
+     "Poland": 11286,
+     "Sweden": 19044,
+     "Finland": 11503,
+     "Croatia": 11690,
+     "Lithuania": 8974
+    },
+    "thermalSubtype": {
+     "Italy": 73193,
+     "Denmark": 84533,
+     "Ireland": 23083,
+     "Greece": 45772,
+     "Bangladesh": 39727,
+     "Turkey": 602,
+     "Afghanistan": 16715,
+     "Indonesia": 12923,
+     "Slovakia": 7001,
+     "Germany": 14238,
+     "South Africa": 7883,
+     "India": 17905,
+     "Austria": 7023,
+     "Poland": 10947,
+     "Sweden": 18374,
+     "Finland": 11161,
+     "Croatia": 11251,
+     "Lithuania": 8692
+    },
+    "precipitation": {
+     "United States": 912198,
+     "Italy": 76020,
+     "Denmark": 88122,
+     "Greece": 47283,
+     "Ireland": 24466,
+     "Bangladesh": 39741,
+     "Turkey": 634,
+     "Afghanistan": 17170,
+     "Indonesia": 12923,
+     "Slovakia": 7214,
+     "Germany": 14785,
+     "South Africa": 8231,
+     "India": 18046,
+     "Austria": 7284,
+     "Poland": 11289,
+     "Sweden": 19047,
+     "Finland": 11520,
+     "Croatia": 11697,
+     "Lithuania": 8977
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+# Python 3.11 (tested). Phase 1: the mirror.
+pyoxigraph>=0.5.13   # SPARQL store on disk: the local CovKG mirror
+truststore>=0.10     # use the Windows trust store (the dump site's chain trips OpenSSL's bundle)
+pytest>=8.0
+# Phase 2: the store
+pandas>=2.2
+python-dotenv>=1.0
+# Phase 5: language
+rapidfuzz>=3.6       # fuzzy place names ("Bavarai")
+anthropic>=2.14      # LLM_PROVIDER=anthropic
+openai>=1.40         # LLM_PROVIDER=groq (OpenAI-compatible API)
+# Phase 6: charts, API, UI, PDF
+plotly>=6.1
+fastapi>=0.110
+uvicorn>=0.29
+streamlit>=1.45
+requests>=2.31
+httpx>=0.27          # FastAPI TestClient
+reportlab>=4.0       # PDF layout
+kaleido>=1.0         # Plotly chart -> PNG for the PDF (uses Chrome; downloads one if missing)
+pypdf>=4.0           # PDF tests

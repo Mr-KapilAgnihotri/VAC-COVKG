@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "covkg-ui",
+      "runtimeExecutable": "E:\\VAC-COVKG\\.venv\\Scripts\\streamlit.exe",
+      "runtimeArgs": ["run", "frontend/app.py", "--server.port", "8501", "--server.headless", "true"],
+      "port": 8501
+    },
+    {
+      "name": "covkg-api",
+      "runtimeExecutable": "E:\\VAC-COVKG\\.venv\\Scripts\\uvicorn.exe",
+      "runtimeArgs": ["backend.main:app", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}

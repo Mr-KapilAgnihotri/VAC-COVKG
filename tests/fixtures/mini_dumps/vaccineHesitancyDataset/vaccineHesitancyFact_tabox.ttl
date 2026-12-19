@@ -1,0 +1,23 @@
+# Mini vaccine-hesitancy cuboid: repeats the same members, as the real dumps do.
+<http://bike-csecu.com/datasets/covid/cdw/ontology#Day#1> a <http://purl.org/qb4olap/cubes#LevelMember> ;
+    <http://purl.org/qb4olap/cubes#memberOf> <http://bike-csecu.com/datasets/covid/cdw/covProperty#day> ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#dayName> "2020-01-01" .
+<http://bike-csecu.com/datasets/covid/cdw/ontology#Day#2> a <http://purl.org/qb4olap/cubes#LevelMember> ;
+    <http://purl.org/qb4olap/cubes#memberOf> <http://bike-csecu.com/datasets/covid/cdw/covProperty#day> ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#dayName> "2020-01-02" .
+<http://bike-csecu.com/datasets/covid/cdw/ontology#Country#11> <http://purl.org/qb4olap/cubes#memberOf> <http://bike-csecu.com/datasets/covid/cdw/covProperty#country> ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#countryName> "Germany" .
+<http://bike-csecu.com/datasets/covid/cdw/ontology#Country#13> <http://purl.org/qb4olap/cubes#memberOf> <http://bike-csecu.com/datasets/covid/cdw/covProperty#country> ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#countryName> "Italy" .
+<http://bike-csecu.com/datasets/covid/cdw/ontology#ADM1#5> <http://purl.org/qb4olap/cubes#memberOf> <http://bike-csecu.com/datasets/covid/cdw/covProperty#adm1> ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm1Name> "Bavaria" ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#inCountry> <http://bike-csecu.com/datasets/covid/cdw/ontology#Country#11> .
+<http://bike-csecu.com/datasets/covid/cdw/ontology#ADM1#7> <http://purl.org/qb4olap/cubes#memberOf> <http://bike-csecu.com/datasets/covid/cdw/covProperty#adm1> ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm1Name> "Lazio" ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#inCountry> <http://bike-csecu.com/datasets/covid/cdw/ontology#Country#13> .
+<http://bike-csecu.com/datasets/covid/cdw/ontology#ADM2#70> <http://purl.org/qb4olap/cubes#memberOf> <http://bike-csecu.com/datasets/covid/cdw/covProperty#adm2> ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#adm2Name> "Roma" ;
+    <http://bike-csecu.com/datasets/covid/cdw/covAttribute#inAdm1> <http://bike-csecu.com/datasets/covid/cdw/ontology#ADM1#7> .
+
+<http://bike-csecu.com/datasets/covid/vaccineHesitancyDataset#1> a <http://purl.org/linked-data/cube#Observation> ; <http://bike-csecu.com/datasets/covid/cdw/covProperty#Confirmed> "0" ; <http://bike-csecu.com/datasets/covid/cdw/covProperty#Deaths> "" ; <http://bike-csecu.com/datasets/covid/cdw/covProperty#adm1> <http://bike-csecu.com/datasets/covid/cdw/ontology#ADM1#5> ; <http://bike-csecu.com/datasets/covid/cdw/covProperty#day> <http://bike-csecu.com/datasets/covid/cdw/ontology#Day#1> ; <http://purl.org/linked-data/cube#dataSet> <http://bike-csecu.com/datasets/covid/cdw/data#vaccineHesitancyDataset> .
+<http://bike-csecu.com/datasets/covid/vaccineHesitancyDataset#2> a <http://purl.org/linked-data/cube#Observation> ; <http://bike-csecu.com/datasets/covid/cdw/covProperty#Confirmed> "0" ; <http://bike-csecu.com/datasets/covid/cdw/covProperty#Deaths> "" ; <http://bike-csecu.com/datasets/covid/cdw/covProperty#adm1> <http://bike-csecu.com/datasets/covid/cdw/ontology#ADM1#5> ; <http://bike-csecu.com/datasets/covid/cdw/covProperty#day> <http://bike-csecu.com/datasets/covid/cdw/ontology#Day#2> ; <http://purl.org/linked-data/cube#dataSet> <http://bike-csecu.com/datasets/covid/cdw/data#vaccineHesitancyDataset> .

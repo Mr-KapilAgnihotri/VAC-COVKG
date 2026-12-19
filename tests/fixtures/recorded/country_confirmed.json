@@ -1,0 +1,8 @@
+{"head": {"link": [], "vars": ["country", "confirmed", "first_day"]},
+ "results": {"distinct": false, "ordered": true, "bindings": [
+  {"country": {"type": "literal", "value": "Germany"},
+   "confirmed": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#decimal", "value": "180"},
+   "first_day": {"type": "literal", "value": "2020-01-01"}},
+  {"country": {"type": "literal", "value": "Italy"},
+   "confirmed": {"type": "typed-literal", "datatype": "http://www.w3.org/2001/XMLSchema#decimal", "value": "40"},
+   "first_day": {"type": "literal", "value": "2020-01-02"}}]}}

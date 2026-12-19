@@ -1,0 +1,1036 @@
+@prefix cdw: <http://bike-csecu.com/datasets/covid/cdw#>.
+@prefix covStructure: <http://bike-csecu.com/datasets/covid/cdw/covStructure#>.
+@prefix covAttribute: <http://bike-csecu.com/datasets/covid/cdw/covAttribute#>.
+@prefix covProperty: <http://bike-csecu.com/datasets/covid/cdw/covProperty#>.
+@prefix onto: <http://bike-csecu.com/datasets/covid/cdw/ontology#>.
+@prefix dataset: <http://bike-csecu.com/datasets/covid/cdw/data#>.
+@prefix geonames: <http://www.geonames.org/ontology#>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix qb: <http://purl.org/linked-data/cube#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix qb4o: <http://purl.org/qb4olap/cubes#>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix dbpedia: <http://dbpedia.org/resource/>.
+@prefix xml: <http://www.w3.org/XML/1998/namespace/>.
+@prefix dbpcat: <http://dbpedia.org/resource/Category/>.
+@prefix wiki: <http://www.wikidata.org/entity/>.
+
+#CUBES
+
+covStructure:COVID_DW a qb:DataStructureDefinition;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb:component [ qb4o:dimension covProperty:geographyDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:urbanicityDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:temperatureDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:airPollutionDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:windspeedDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:vaccineHesitancyDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:ethnicityDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:humidityDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:climateDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:dimension covProperty:occupationDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:placeOfDeathDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:timeDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:precipitationDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:dimension covProperty:comorbidityDim; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum].
+
+
+#CUBOIDS
+
+covStructure:comorbidityCuboid a qb:DataStructureDefinition;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:month; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:diseaseSubtype; qb4o:cardinality qb4o:OneToMany].
+
+cdw:ethnicityCuboid a qb:DataStructureDefinition;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb:component [ qb4o:level covProperty:race; qb4o:cardinality qb4o:OneToOne];
+	qb:component [ qb4o:level covProperty:month; qb4o:cardinality qb4o:OneToOne];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToOne];
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum].
+
+covStructure:airPollutionCuboid a qb:DataStructureDefinition;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:day; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:pollution; qb4o:cardinality qb4o:OneToMany].
+
+covStructure:spatioTemporalCuboid a qb:DataStructureDefinition;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:adm2; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:day; qb4o:cardinality qb4o:OneToMany].
+
+covStructure:occupationCuboid a qb:DataStructureDefinition;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	qb:component [ qb4o:level covProperty:majorOccupation; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:year; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:day; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:minorOccupation; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:individualOccupation; qb4o:cardinality qb4o:OneToMany].
+
+covStructure:weatherCuboid a qb:DataStructureDefinition;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb:component [ qb4o:level covProperty:day; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:precipitation; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:windspeed; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:adm2; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:thermalSubtype; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:humidity; qb4o:cardinality qb4o:OneToMany].
+
+covStructure:placeOfDeathCuboid a qb:DataStructureDefinition;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb:component [ qb4o:level covProperty:deathPlaceType; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:month; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:deathPlaceSubtype; qb4o:cardinality qb4o:OneToMany].
+
+covStructure:climateCuboid a qb:DataStructureDefinition;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:year; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:climateSubtype; qb4o:cardinality qb4o:OneToMany].
+
+cdw:urbanicityCuboid a qb:DataStructureDefinition;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb:component [ qb4o:level covProperty:day; qb4o:cardinality qb4o:OneToOne];
+	qb:component [ qb4o:level covProperty:adm2; qb4o:cardinality qb4o:OneToOne];
+	qb:component [ qb4o:level covProperty:urbanicitySubtype; qb4o:cardinality qb4o:OneToOne];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum].
+
+covStructure:vaccineHesitancyCuboid a qb:DataStructureDefinition;
+	dct:conformsTo <http://purl.org/qb4olap/cubes>;
+	qb4o:isCuboidOf covStructure:COVID_DW;
+	qb:component [ qb:measure covProperty:Confirmed; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb:measure covProperty:Deaths; qb4o:aggregateFunction qb4o:avg, qb4o:count, qb4o:min, qb4o:max, qb4o:sum];
+	qb:component [ qb4o:level covProperty:adm1; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:day; qb4o:cardinality qb4o:OneToMany];
+	qb:component [ qb4o:level covProperty:hesitancyScore; qb4o:cardinality qb4o:OneToMany].
+
+
+#DATASETS
+
+cdw:ethnicityDataset a qb:DataSet;
+	qb:structure cdw:ethnicityCuboid.
+
+cdw:urbanicityDataset a qb:DataSet;
+	qb:structure cdw:urbanicityCuboid.
+
+dataset:airPollutionDataset a qb:DataSet;
+	qb:structure covStructure:airPollutionCuboid.
+
+dataset:climateDataset a qb:DataSet;
+	qb:structure covStructure:climateCuboid.
+
+dataset:comorbidityDataset a qb:DataSet;
+	qb:structure covStructure:comorbidityCuboid.
+
+dataset:occupationDataset a qb:DataSet;
+	qb:structure covStructure:occupationCuboid.
+
+dataset:placeOfDeathDataset a qb:DataSet;
+	qb:structure covStructure:placeOfDeathCuboid.
+
+dataset:spatioTemporalDataset a qb:DataSet;
+	qb:structure covStructure:spatioTemporalCuboid.
+
+dataset:vaccineHesitancyDataset a qb:DataSet;
+	qb:structure covStructure:vaccineHesitancyCuboid.
+
+dataset:weatherDataset a qb:DataSet;
+	qb:structure covStructure:weatherCuboid.
+
+
+#DIMENSIONS
+
+covProperty:airPollutionDim a qb:DimensionProperty;
+	rdfs:label "Air Pollution Dimension"@en;
+	rdfs:range xsd:string;
+	qb4o:hasHierarchy covStructure:airPollutionHierarchy.
+
+covProperty:climateDim a qb:DimensionProperty;
+	qb4o:hasHierarchy covStructure:climateHierarchy;
+	rdfs:range xsd:string;
+	rdfs:label "Climate Dimension"@en.
+
+covProperty:comorbidityDim a qb:DimensionProperty;
+	qb4o:hasHierarchy covStructure:diseaseHierarchy;
+	rdfs:range xsd:string;
+	rdfs:label "Comorbidity Dimension"@en.
+
+covProperty:ethnicityDim a qb:DimensionProperty;
+	qb4o:hasHierarchy covStructure:ethnicitiesHierarchy;
+	rdfs:range xsd:string;
+	rdfs:label "Ethnicity Dimension"@en.
+
+covProperty:geographyDim a qb:DimensionProperty;
+	qb4o:hasHierarchy covStructure:geographyHierarchy;
+	rdfs:range xsd:string;
+	rdfs:label "Geography Dimension"@en.
+
+covProperty:humidityDim a qb:DimensionProperty;
+	rdfs:range xsd:string;
+	rdfs:label "Humidity Dimension"@en.
+
+covProperty:occupationDim a qb:DimensionProperty;
+	qb4o:hasHierarchy covStructure:occupationHierarchy;
+	rdfs:label "Occupation Dimension"@en;
+	rdfs:range xsd:string.
+
+covProperty:placeOfDeathDim a qb:DimensionProperty;
+	rdfs:label "Place Of Death Dimension"@en;
+	rdfs:range xsd:string;
+	qb4o:hasHierarchy covStructure:placeOfDeathHierarchy.
+
+covProperty:precipitationDim a qb:DimensionProperty;
+	rdfs:range xsd:string;
+	rdfs:label "Precipitation Dimension"@en.
+
+covProperty:temperatureDim a qb:DimensionProperty;
+	rdfs:label "Temperature Dimension"@en;
+	rdfs:range xsd:string;
+	qb4o:hasHierarchy covStructure:temperaturehierarchy.
+
+covProperty:timeDim a qb:DimensionProperty;
+	rdfs:label "Time Dimension"@en;
+	rdfs:range xsd:string;
+	qb4o:hasHierarchy covStructure:calendarHierarchy.
+
+covProperty:urbanicityDim a qb:DimensionProperty;
+	rdfs:label "Urbanicity Dimension"@en;
+	rdfs:range xsd:string;
+	qb4o:hasHierarchy covStructure:urbanicityHierarchy.
+
+covProperty:vaccineHesitancyDim a qb:DimensionProperty;
+	rdfs:label "Vaccine Hesitancy Dimension"@en;
+	rdfs:range xsd:string;
+	qb4o:hasHierarchy covStructure:vaccineHesitancyHierarchy.
+
+covProperty:windspeedDim a qb:DimensionProperty;
+	rdfs:label "Windspeed Dimension"@en;
+	rdfs:range xsd:string.
+
+
+#HIERARCHIES
+
+covStructure:airPollutionHierarchy a qb4o:Hierarchy;
+	qb4o:hasLevel covProperty:pollutant, covProperty:pollution;
+	rdfs:label "Air Pollution Hierarchy"@en;
+	qb4o:inDimension covProperty:airPollutionDim.
+
+covStructure:calendarHierarchy a qb4o:Hierarchy;
+	rdfs:label "Calendar Hierarchy"@en;
+	qb4o:inDimension covProperty:timeDim;
+	qb4o:hasLevel covProperty:day, covProperty:month, covProperty:year.
+
+covStructure:climateHierarchy a qb4o:Hierarchy;
+	qb4o:hasLevel covProperty:climateType, covProperty:climateSubtype;
+	qb4o:inDimension covProperty:climateDim;
+	rdfs:label "Climate Hierarchy"@en.
+
+covStructure:diseaseHierarchy a qb4o:Hierarchy;
+	qb4o:hasLevel covProperty:diseaseType, covProperty:diseaseSubtype;
+	qb4o:inDimension covProperty:comorbidityDim;
+	rdfs:label "Disease Hierarchy"@en.
+
+covStructure:ethnicitiesHierarchy a qb4o:Hierarchy;
+	qb4o:inDimension covProperty:ethnicityDim;
+	qb4o:hasLevel covProperty:race, covProperty:raceType;
+	rdfs:label "Ethnicity Hierarchy"@en.
+
+covStructure:geographyHierarchy a qb4o:Hierarchy;
+	qb4o:hasLevel covProperty:adm2, covProperty:continent, covProperty:country, covProperty:adm1;
+	qb4o:inDimension covProperty:geographyDim;
+	rdfs:label "Geography Hierarchy"@en.
+
+covStructure:occupationHierarchy a qb4o:Hierarchy;
+	qb4o:inDimension covProperty:occupationDim;
+	rdfs:label "Occupation Hierarchy"@en;
+	qb4o:hasLevel covProperty:individualOccupation, covProperty:majorOccupation, covProperty:minorOccupation, covProperty:submajorOccupation.
+
+covStructure:placeOfDeathHierarchy a qb4o:Hierarchy;
+	rdfs:label "Place Of Death Hierarchy"@en;
+	qb4o:inDimension covProperty:placeOfDeathDim;
+	qb4o:hasLevel covProperty:deathPlaceSubtype, covProperty:deathPlaceType.
+
+covStructure:temperaturehierarchy a qb4o:Hierarchy;
+	rdfs:label "Temperature Hierarchy"@en;
+	qb4o:inDimension covProperty:temperatureDim;
+	qb4o:hasLevel covProperty:thermalSubtype, covProperty:thermalType.
+
+covStructure:urbanicityHierarchy a qb4o:Hierarchy;
+	rdfs:label "Urbanicity Hierarchy"@en;
+	qb4o:inDimension covProperty:urbanicityDim;
+	qb4o:hasLevel covProperty:urbanicitySubtype, covProperty:urbanicityType.
+
+covStructure:vaccineHesitancyHierarchy a qb4o:Hierarchy;
+	rdfs:label "Vaccine Hesitancy Hierarchy"@en;
+	qb4o:inDimension covProperty:vaccineHesitancyDim;
+	qb4o:hasLevel covProperty:hesitancyScore, covProperty:vaccineAvailabilityTimeRange.
+
+
+#HIERARCHY STEPS
+
+_:hs1 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:occupationHierarchy;
+	qb4o:childLevel covProperty:individualOccupation;
+	qb4o:parentLevel covProperty:minorOccupation;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inMinorOcc.
+
+_:hs2 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:vaccineHesitancyHierarchy;
+	qb4o:childLevel covProperty:hesitancyScore;
+	qb4o:parentLevel covProperty:vaccineAvailabilityTimeRange;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:invaccineAvailabilityTimeRange.
+
+_:hs3 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:urbanicityHierarchy;
+	qb4o:childLevel covProperty:urbanicitySubtype;
+	qb4o:parentLevel covProperty:urbanicityType;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inUrbanicityType.
+
+_:hs4 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:ethnicitiesHierarchy;
+	qb4o:childLevel covProperty:race;
+	qb4o:parentLevel covProperty:raceType;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:ofRaceType.
+
+_:hs5 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:occupationHierarchy;
+	qb4o:childLevel covProperty:submajorOccupation;
+	qb4o:parentLevel covProperty:majorOccupation;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inMajorOcc.
+
+_:hs6 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:geographyHierarchy;
+	qb4o:childLevel covProperty:adm2;
+	qb4o:parentLevel covProperty:adm1;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inAdm1.
+
+_:hs7 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:temperaturehierarchy;
+	qb4o:childLevel covProperty:thermalSubtype;
+	qb4o:parentLevel covProperty:thermalType;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inThermalType.
+
+_:hs8 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:geographyHierarchy;
+	qb4o:childLevel covProperty:country;
+	qb4o:parentLevel covProperty:continent;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inContinent.
+
+_:hs9 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:placeOfDeathHierarchy;
+	qb4o:childLevel covProperty:deathPlaceSubtype;
+	qb4o:parentLevel covProperty:deathPlaceType;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inDeathPlaceType.
+
+_:hs10 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:climateHierarchy;
+	qb4o:childLevel covProperty:climateSubtype;
+	qb4o:parentLevel covProperty:climateType;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inClimateType.
+
+_:hs11 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:diseaseHierarchy;
+	qb4o:childLevel covProperty:diseaseSubtype;
+	qb4o:parentLevel covProperty:diseaseType;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:ofDiseaseType.
+
+_:hs12 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:geographyHierarchy;
+	qb4o:childLevel covProperty:adm1;
+	qb4o:parentLevel covProperty:country;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inCountry.
+
+_:hs13 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:airPollutionHierarchy;
+	qb4o:childLevel covProperty:pollution;
+	qb4o:parentLevel covProperty:pollutants;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:ofPollutant.
+
+_:hs14 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:calendarHierarchy;
+	qb4o:childLevel covProperty:month;
+	qb4o:parentLevel covProperty:year;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inYear.
+
+_:hs15 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:occupationHierarchy;
+	qb4o:childLevel covProperty:minorOccupation;
+	qb4o:parentLevel covProperty:submajorOccupation;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inSubmajorOcc.
+
+_:hs16 a qb4o:HierarchyStep;
+	qb4o:inHierarchy covStructure:calendarHierarchy;
+	qb4o:childLevel covProperty:day;
+	qb4o:parentLevel covProperty:month;
+	qb4o:pcCardinality qb4o:OneToMany;
+	qb4o:rollup covAttribute:inMonth.
+
+
+#LEVELS
+
+covProperty:adm1 a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:adm1Name, covAttribute:adm1ID, covAttribute:inCountry;
+	rdfs:range onto:ADM1;
+	owl:sameAs wiki:Q10864048, geonames:A.ADM1, dbpedia:First-level_administrative_division;
+	rdfs:label "First Administrative Level"@en.
+
+covProperty:adm2 a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:adm2Name, covAttribute:adm2ID, covAttribute:inAdm1;
+	rdfs:range onto:ADM2;
+	owl:sameAs wiki:Q13220204, geonames:A.ADM2, dbpedia:Second_level_administrative_division;
+	rdfs:label "Second Administrative Level"@en.
+
+covProperty:climateSubtype a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:climateSubtypeName, covAttribute:climateSubtypeID, covAttribute:inClimateType;
+	rdfs:range onto:ClimateSubtype;
+	rdfs:label "Climate Subtype"@en.
+
+covProperty:climateType a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:climateTypeName, covAttribute:climateTypeID;
+	rdfs:range onto:ClimateType;
+	rdfs:label "Climate Type"@en.
+
+covProperty:continent a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:continentName, covAttribute:continentID;
+	rdfs:range onto:Continent;
+	owl:sameAs wiki:Q5107, dbpedia:Continent;
+	rdfs:label "Continent"@en.
+
+covProperty:country a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:countryName, covAttribute:countryID, covAttribute:inContinent;
+	rdfs:range onto:Country;
+	owl:sameAs wiki:Q6256, dbpedia:Country;
+	rdfs:label "Country"@en.
+
+covProperty:day a qb4o:LevelProperty;
+	rdfs:label "Day"@en;
+	qb4o:hasAttribute covAttribute:dayID, covAttribute:dayName, covAttribute:inMonth;
+    owl:sameAs wiki:Q573, dbpedia:Day;
+	rdfs:range onto:Day.
+
+covProperty:deathPlaceSubtype a qb4o:LevelProperty;
+	rdfs:label "Death Place Subtype"@en;
+	qb4o:hasAttribute covAttribute:deathPlaceSubtypeID, covAttribute:deathPlaceSubtypeName, covAttribute:inDeathPlaceType;
+	rdfs:range onto:DeathPlaceSubtype.
+
+covProperty:deathPlaceType a qb4o:LevelProperty;
+	rdfs:label "Death Place Type"@en;
+	qb4o:hasAttribute covAttribute:deathPlaceTypeID, covAttribute:deathPlaceTypeName;
+	rdfs:range onto:DeathPlaceType.
+
+covProperty:diseaseSubtype a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:diseaseSubtypeName, covAttribute:diseaseSubtypeID, covAttribute:ofDiseaseType;
+	rdfs:range onto:DiseaseSubtype;
+	rdfs:label "Disease Subtype"@en.
+
+covProperty:diseaseType a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:diseaseTypeName, covAttribute:diseaseTypeID;
+	rdfs:range onto:DiseaseType;
+	rdfs:label "Disease Type"@en.
+
+covProperty:hesitancyScore a qb4o:LevelProperty;
+	rdfs:label "Hesitancy Score"@en;
+	qb4o:hasAttribute covAttribute:hesitancyScoreID, covAttribute:hesitancyScoreName, covAttribute:invaccineAvailabilityTimeRange;
+	rdfs:range onto:HesitancyScore.
+
+covProperty:humidity a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:humidityPartitionUB, covAttribute:humidityPartitionName, covAttribute:humidityPartitionLB, covAttribute:humidityID;
+	rdfs:range onto:Humidity;
+	owl:sameAs wiki:Q180600, dbpedia:Air_humidity;
+	rdfs:label "Humidity"@en.
+
+covProperty:individualOccupation a qb4o:LevelProperty;
+	qb4o:hasAttribute covAttribute:individualOccupationName, covAttribute:individualOccupationID, covAttribute:inMinorOcc;
+	rdfs:label "Individual Occupation"@en;
+	rdfs:range onto:IndividualOccupation.
+
+covProperty:majorOccupation a qb4o:LevelProperty;
+	rdfs:label "Major Occupation"@en;
+	qb4o:hasAttribute covAttribute:majorOccupationID, covAttribute:majorOccupationName;
+	rdfs:range onto:MajorOccupation.
+
+covProperty:minorOccupation a qb4o:LevelProperty;
+	rdfs:label "Minor Occupation"@en;
+	qb4o:hasAttribute covAttribute:minorOccupationID, covAttribute:minorOccupationName, covAttribute:inSubmajorOcc;
+	rdfs:range onto:MinorOccupation.
+
+covProperty:month a qb4o:LevelProperty;
+	rdfs:label "Month"@en;
+	qb4o:hasAttribute covAttribute:monthID, covAttribute:monthName, covAttribute:inYear;
+	owl:sameAs wiki:Q5151, dbpedia:Month_of_year;
+	rdfs:range onto:Month.
+
+covProperty:pollutant a qb4o:LevelProperty;
+	rdfs:label "Pollutants Level"@en;
+	rdfs:range onto:Pollutant;
+	owl:sameAs wiki:Q50429805, dbpedia:Air_pollutants;
+	qb4o:hasAttribute covAttribute:pollutantID, covAttribute:pollutantFormula, covAttribute:pollutantName.
+
+covProperty:pollution a qb4o:LevelProperty;
+	rdfs:range onto:Pollution;
+	qb4o:hasAttribute covAttribute:aqiUb, covAttribute:pollutionID, covAttribute:pollutionName, covAttribute:ofPollutant, covAttribute:aqiLb, covAttribute:pollutionColor;
+	owl:sameAs wiki:Q131123, dbpedia:Air_pollution;
+	rdfs:label "Stages of Pollution Level"@en.
+
+covProperty:precipitation a qb4o:LevelProperty;
+	rdfs:range onto:Precipitation;
+	qb4o:hasAttribute covAttribute:precipitationUB, covAttribute:precipitationName, covAttribute:precipitationLB, covAttribute:precipitationID;
+	owl:sameAs wiki:Q25257, dbpedia:Precipitation;
+	rdfs:label "Precipitation"@en.
+
+covProperty:race a qb4o:LevelProperty;
+	rdfs:range onto:Race;
+	rdfs:label "Race"@en;
+	owl:sameAs wiki:Q41710, dbpedia:Ethnicity;
+	qb4o:hasAttribute covAttribute:raceID, covAttribute:raceName, covAttribute:ofRaceType.
+
+covProperty:raceType a qb4o:LevelProperty;
+	rdfs:range onto:RaceType;
+	rdfs:label "Race Type"@en;
+	qb4o:hasAttribute covAttribute:raceTypeID, covAttribute:raceTypeName.
+
+covProperty:submajorOccupation a qb4o:LevelProperty;
+	rdfs:label "Submajor Occupation"@en;
+	qb4o:hasAttribute covAttribute:submajorOccupationID, covAttribute:submajorOccupationName, covAttribute:inMajorOcc;
+	rdfs:range onto:SubmajorOccupation.
+
+covProperty:thermalSubtype a qb4o:LevelProperty;
+	rdfs:label "Thermal Subtype"@en;
+	qb4o:hasAttribute covAttribute:thermalSubtypeID, covAttribute:thermalSubtypeName, covAttribute:tmeanLB, covAttribute:tmeanUB, covAttribute:inThermalType;
+	rdfs:range onto:ThermalSubtype.
+
+covProperty:thermalType a qb4o:LevelProperty;
+	rdfs:label "Thermal Type"@en;
+	rdfs:range onto:ThermalType;
+	qb4o:hasAttribute covAttribute:thermalTypeID, covAttribute:thermalTypeName, covAttribute:tmaxGT, covAttribute:tmaxLT, covAttribute:tminGT, covAttribute:tminLT.
+
+covProperty:urbanicitySubtype a qb4o:LevelProperty;
+	rdfs:label "Urbanicity Subtype"@en;
+	qb4o:hasAttribute covAttribute:urbanicitySubtypeID, covAttribute:urbanicitySubtypeName, covAttribute:inUrbanicityType;
+	rdfs:range onto:UrbanicitySubtype.
+
+covProperty:urbanicityType a qb4o:LevelProperty;
+	rdfs:label "Urbanicity Type"@en;
+	qb4o:hasAttribute covAttribute:urbanicityTypeID, covAttribute:urbanicityTypeName;
+	rdfs:range onto:UrbanicityType.
+
+covProperty:vaccineAvailabilityTimeRange a qb4o:LevelProperty;
+	rdfs:label "Vaccine Availability Year"@en;
+	qb4o:hasAttribute covAttribute:vaccineAvailabilityTimeRangeID, covAttribute:vaccineAvailabilityTimeRangeName;
+	rdfs:range onto:VaccineAvailabilityTimeRange.
+
+covProperty:windspeed a qb4o:LevelProperty;
+	rdfs:label "Windspeed"@en;
+	qb4o:hasAttribute covAttribute:windspeedID, covAttribute:windspeedLB, covAttribute:windspeedName, covAttribute:windspeedUB;
+	owl:sameAs wiki:Q1464943, dbpedia:Wind_Speed;
+	rdfs:range onto:Windspeed.
+
+covProperty:year a qb4o:LevelProperty;
+	rdfs:label "Year"@en;
+	qb4o:hasAttribute covAttribute:yearID, covAttribute:yearName;
+	owl:sameAs wiki:Q577, dbpedia:The_year;
+	rdfs:range onto:Year.
+
+
+#ATTRIBUTES
+
+covAttribute:adm1ID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Administrative Level 1 ID"@en.
+
+covAttribute:adm1Name a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Administrative Level 1 Name"@en.
+
+covAttribute:adm2ID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Administrative Level 2 ID"@en.
+
+covAttribute:adm2Name a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Administrative Level 2 Name"@en.
+
+covAttribute:aqiLb a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "AQI Lower Bound"@en.
+
+covAttribute:aqiUb a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "AQI Upper Bound"@en.
+
+covAttribute:climateSubtypeID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Climate Subtype ID"@en.
+
+covAttribute:climateSubtypeName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Climate Subtype Name"@en.
+
+covAttribute:climateTypeID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Climate Type ID"@en.
+
+covAttribute:climateTypeName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Climate Type Name"@en.
+
+covAttribute:continentID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Continent ID"@en.
+
+covAttribute:continentName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Continent Name"@en.
+
+covAttribute:countryID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Country ID"@en.
+
+covAttribute:countryName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Country Name"@en.
+
+covAttribute:dayID a qb4o:LevelAttribute;
+	rdfs:label "Day ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:dayName a qb4o:LevelAttribute;
+	rdfs:label "Day Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:deathPlaceSubtypeID a qb4o:LevelAttribute;
+	rdfs:label "Death Place Subtype ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:deathPlaceSubtypeName a qb4o:LevelAttribute;
+	rdfs:label "Death Place Subtype Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:deathPlaceTypeID a qb4o:LevelAttribute;
+	rdfs:label "Death Place Type ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:deathPlaceTypeName a qb4o:LevelAttribute;
+	rdfs:label "Death Place Type Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:diseaseSubtypeID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Disease Subtype ID"@en.
+
+covAttribute:diseaseSubtypeName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Disease Subtype Name"@en.
+
+covAttribute:diseaseTypeID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Disease Type ID"@en.
+
+covAttribute:diseaseTypeName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Disease Type Name"@en.
+
+covAttribute:hesitancyScoreID a qb4o:LevelAttribute;
+	rdfs:label "Hesitancy Score ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:hesitancyScoreName a qb4o:LevelAttribute;
+	rdfs:label "Hesitancy Score Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:humidityID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Humidity ID"@en.
+
+covAttribute:humidityPartitionLB a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Lower Bound of Humidity Partition"@en.
+
+covAttribute:humidityPartitionName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Humidity Partition Name"@en.
+
+covAttribute:humidityPartitionUB a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Upper Bound of Humidity Partition"@en.
+
+covAttribute:inAdm1 a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from adm2 to adm1"@en;
+	rdfs:range onto:ADM1.
+
+covAttribute:inClimateType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from Climate Subtype to Climate type"@en;
+	rdfs:range onto:ClimateType.
+
+covAttribute:inContinent a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from country to continent"@en;
+	rdfs:range onto:Continent.
+
+covAttribute:inCountry a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from adm1 to country"@en;
+	rdfs:range onto:Country.
+
+covAttribute:inDeathPlaceType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from death place subtype to death place type"@en;
+	rdfs:range onto:DeathPlaceType.
+
+covAttribute:inMajorOcc a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from submajor occupation to major occupation"@en;
+	rdfs:range onto:MajorOccupation.
+
+covAttribute:inMinorOcc a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from individual occupation to minor occupation"@en;
+	rdfs:range onto:MinorOccupation.
+
+covAttribute:inMonth a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from day to month"@en;
+	rdfs:range onto:Month.
+
+covAttribute:inSubmajorOcc a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from minor occupation to submajor occupation"@en;
+	rdfs:range onto:SubmajorOccupation.
+
+covAttribute:inThermalType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from thermal subtype to thermal type adm1"@en;
+	rdfs:range onto:ThermalType.
+
+covAttribute:inUrbanicityType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from urbanicity subtype to urbanicity type adm1"@en;
+	rdfs:range onto:UrbanicityType.
+
+covAttribute:inYear a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from month to year"@en;
+	rdfs:range onto:Year.
+
+covAttribute:individualOccupationID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "SOC-2020 or ISCO-2008 Individual Occupation ID"@en.
+
+covAttribute:individualOccupationName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "SOC-2020 or ISCO-2008 Individual Occupation Name"@en.
+
+covAttribute:invaccineAvailabilityTimeRange a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from hesitancy score to vaccine availability time range"@en;
+	rdfs:range onto:VaccineAvailabilityTimeRange.
+
+covAttribute:majorOccupationID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "SOC-2020 or ISCO-2008 Major Occupation ID"@en.
+
+covAttribute:majorOccupationName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "SOC-2020 or ISCO-2008 Major Occupation Name"@en.
+
+covAttribute:minorOccupationID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "SOC-2020 or ISCO-2008 Minor Occupation ID"@en.
+
+covAttribute:minorOccupationName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "SOC-2020 or ISCO-2008 Minor Occupation Name"@en.
+
+covAttribute:monthID a qb4o:LevelAttribute;
+	rdfs:label "Month ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:monthName a qb4o:LevelAttribute;
+	rdfs:label "Month Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:ofDiseaseType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from disease subtype to disease type adm1"@en;
+	rdfs:range onto:DiseaseType.
+
+covAttribute:ofPollutant a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from pollution to pollutant"@en;
+	rdfs:range onto:Pollutant.
+
+covAttribute:ofRaceType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from race to race type"@en;
+	rdfs:range onto:RaceType.
+
+covAttribute:pollutantFormula a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Pollutant Formula"@en.
+
+covAttribute:pollutantID a qb4o:LevelAttribute;
+	rdfs:label "Pollutant ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:pollutantName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Pollutant Name"@en.
+
+covAttribute:pollutionColor a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Pollution Level Color"@en.
+
+covAttribute:pollutionID a qb4o:LevelAttribute;
+	rdfs:label "Pollution ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:pollutionName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Pollution Name"@en.
+
+covAttribute:precipitationID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Precipitation ID"@en.
+
+covAttribute:precipitationLB a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Precipitation Lower Bound"@en.
+
+covAttribute:precipitationName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Precipitation Name"@en.
+
+covAttribute:precipitationUB a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Precipitation Upper Bound"@en.
+
+covAttribute:raceID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Race ID"@en.
+
+covAttribute:raceName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Race Name"@en.
+
+covAttribute:raceTypeID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Race Type ID"@en.
+
+covAttribute:raceTypeName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "Race Type Name"@en.
+
+covAttribute:submajorOccupationID a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "SOC-2020 or ISCO-2008 Submajor Occupation ID"@en.
+
+covAttribute:submajorOccupationName a qb4o:LevelAttribute;
+	rdfs:range xsd:string;
+	rdfs:label "SOC-2020 or ISCO-2008 Submajor Occupation Name"@en.
+
+covAttribute:thermalSubtypeID a qb4o:LevelAttribute;
+	rdfs:label "Thermal Subtype ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:thermalSubtypeName a qb4o:LevelAttribute;
+	rdfs:label "Thermal Subtype Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:thermalTypeID a qb4o:LevelAttribute;
+	rdfs:label "Thermal Type ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:thermalTypeName a qb4o:LevelAttribute;
+	rdfs:label "Thermal Type Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:tmaxGT a qb4o:LevelAttribute;
+	rdfs:label "Maximum Temperature Greater Than"@en;
+	rdfs:range xsd:string.
+
+covAttribute:tmaxLT a qb4o:LevelAttribute;
+	rdfs:label "Maximum Temperature Lower Than"@en;
+	rdfs:range xsd:string.
+
+covAttribute:tmeanLB a qb4o:LevelAttribute;
+	rdfs:label "Mean Temperature Lower Bound"@en;
+	rdfs:range xsd:string.
+
+covAttribute:tmeanUB a qb4o:LevelAttribute;
+	rdfs:label "Mean Temperature Upper Bound"@en;
+	rdfs:range xsd:string.
+
+covAttribute:tminGT a qb4o:LevelAttribute;
+	rdfs:label "Minimum Temperature Greater Than"@en;
+	rdfs:range xsd:string.
+
+covAttribute:tminLT a qb4o:LevelAttribute;
+	rdfs:label "Minimum Temperature Lower Than"@en;
+	rdfs:range xsd:string.
+
+covAttribute:urbanicitySubtypeID a qb4o:LevelAttribute;
+	rdfs:label "Urbanicity Subtype ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:urbanicitySubtypeName a qb4o:LevelAttribute;
+	rdfs:label "Urbanicity Subtype Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:urbanicityTypeID a qb4o:LevelAttribute;
+	rdfs:label "Urbanicity Type ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:urbanicityTypeName a qb4o:LevelAttribute;
+	rdfs:label "Urbanicity Type Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:vaccineAvailabilityTimeRangeID a qb4o:LevelAttribute;
+	rdfs:label "Vaccine Availability Year ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:vaccineAvailabilityTimeRangeName a qb4o:LevelAttribute;
+	rdfs:label "Vaccine Availability Year Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:windspeedID a qb4o:LevelAttribute;
+	rdfs:label "Windspeed ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:windspeedLB a qb4o:LevelAttribute;
+	rdfs:label "Windspeed Lower Bound"@en;
+	rdfs:range xsd:string.
+
+covAttribute:windspeedName a qb4o:LevelAttribute;
+	rdfs:label "Windspeed Name"@en;
+	rdfs:range xsd:string.
+
+covAttribute:windspeedUB a qb4o:LevelAttribute;
+	rdfs:label "Windspeed Upper Bound"@en;
+	rdfs:range xsd:string.
+
+covAttribute:yearID a qb4o:LevelAttribute;
+	rdfs:label "Year ID"@en;
+	rdfs:range xsd:string.
+
+covAttribute:yearName a qb4o:LevelAttribute;
+	rdfs:label "Year Name"@en;
+	rdfs:range xsd:string.
+
+
+#ROLLUP RELATIONSHIPS
+
+covAttribute:inAdm1 a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from adm2 to adm1"@en;
+	rdfs:range onto:ADM1.
+
+covAttribute:inClimateType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from Climate Subtype to Climate type"@en;
+	rdfs:range onto:ClimateType.
+
+covAttribute:inContinent a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from country to continent"@en;
+	rdfs:range onto:Continent.
+
+covAttribute:inCountry a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from adm1 to country"@en;
+	rdfs:range onto:Country.
+
+covAttribute:inDeathPlaceType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from death place subtype to death place type"@en;
+	rdfs:range onto:DeathPlaceType.
+
+covAttribute:inMajorOcc a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from submajor occupation to major occupation"@en;
+	rdfs:range onto:MajorOccupation.
+
+covAttribute:inMinorOcc a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from individual occupation to minor occupation"@en;
+	rdfs:range onto:MinorOccupation.
+
+covAttribute:inMonth a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from day to month"@en;
+	rdfs:range onto:Month.
+
+covAttribute:inSubmajorOcc a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from minor occupation to submajor occupation"@en;
+	rdfs:range onto:SubmajorOccupation.
+
+covAttribute:inThermalType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from thermal subtype to thermal type adm1"@en;
+	rdfs:range onto:ThermalType.
+
+covAttribute:inUrbanicityType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from urbanicity subtype to urbanicity type adm1"@en;
+	rdfs:range onto:UrbanicityType.
+
+covAttribute:inYear a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from month to year"@en;
+	rdfs:range onto:Year.
+
+covAttribute:invaccineAvailabilityTimeRange a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from hesitancy score to vaccine availability time range"@en;
+	rdfs:range onto:VaccineAvailabilityTimeRange.
+
+covAttribute:ofDiseaseType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from disease subtype to disease type adm1"@en;
+	rdfs:range onto:DiseaseType.
+
+covAttribute:ofPollutant a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from pollution to pollutant"@en;
+	rdfs:range onto:Pollutant.
+
+covAttribute:ofRaceType a qb4o:LevelAttribute, qb4o:RollupProperty;
+	rdfs:label "It is a rollup property to roll up from race to race type"@en;
+	rdfs:range onto:RaceType.
+
+
+#MEASURES
+
+covProperty:Confirmed a qb:MeasureProperty;
+	rdfs:label "Total Confirmed Cases"@en;
+	rdfs:range xsd:decimal.
+
+covProperty:Deaths a qb:MeasureProperty;
+	rdfs:label "Total Deaths"@en;
+	rdfs:range xsd:decimal.
+
+
+
