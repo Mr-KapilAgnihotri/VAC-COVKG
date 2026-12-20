@@ -91,11 +91,13 @@ def test_a_condition_from_another_cuboid_is_matched_by_region_and_day(bot):
     assert any("SELECT DISTINCT ?region ?t_day" in q and "weatherDataset" in q for q in a.sparql)
 
 
-def test_a_condition_that_cannot_be_matched_leads_the_answer(bot):
-    # occupation deaths are dated by YEAR only: they cannot be matched with daily weather
+def test_a_condition_that_cannot_be_matched_stops_the_question(bot):
+    # occupation deaths are dated by YEAR only: they cannot be matched with daily weather. The question is
+    # refused; it is never answered with the condition silently dropped (the yearly total stays askable).
     a = bot.ask("How many deaths among occupation Engineers in 2020 at warm temperature?", None)
-    assert a.text.startswith("**Not applied:**") and "per year" in a.text.split("\n")[0]
-    assert a.facts["total"] == ENGINEER_YEARLY_DEATHS
+    assert a.clarification and "per year" in a.text and not a.table and "total" not in a.facts
+    b = bot.ask("How many deaths among occupation Engineers in 2020?", None)
+    assert b.facts["total"] == ENGINEER_YEARLY_DEATHS
 
 
 def test_a_monthly_cuboid_cannot_take_a_weather_condition(cat):

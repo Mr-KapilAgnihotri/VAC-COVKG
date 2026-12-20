@@ -1,0 +1,161 @@
+"""Phase D parser (backend/parser.py): the schema stays within the structured-output limits, and a plan that
+cannot be applied as asked is REFUSED, never run without its filter. Offline: plans are written by hand and
+resolved against the real catalog (data/catalog.json); no LLM is called."""
+import json
+
+import pytest
+
+from backend import parser
+from backend.catalog import Catalog
+from backend.entities import EntityLinker
+from backend.nlu import finalize
+
+
+@pytest.fixture(scope="module")
+def cat():
+    return Catalog.load()
+
+
+@pytest.fixture(scope="module")
+def linker(cat):
+    return EntityLinker(cat)
+
+
+def plan(**kw) -> dict:
+    base = {"intent": "total", "followup_mode": "new", "datasets": ["spatiotemporal"], "measure": "unspecified",
+            "places": [], "members": [], "unmatched_terms": [], "start": "", "end": "", "grain": "auto",
+            "group_by": "none", "top_n": 0, "order": "desc", "per_100k": False, "output_hint": "auto", "why": False,
+            "sum_overlapping": False}
+    base.update(kw)
+    return base
+
+
+def run(js, cat, linker):
+    assert parser._well_formed(js, cat)
+    return parser.resolve(js, "q", cat, linker)
+
+
+# ---------------------------------------------------------------- schema
+def test_schema_has_no_optional_or_union_fields(cat):
+    s = parser.plan_schema(cat)
+    assert s["additionalProperties"] is False and set(s["required"]) == set(s["properties"])
+    text = json.dumps(s)
+    assert "anyOf" not in text and "oneOf" not in text and '"null"' not in text
+    assert all(not isinstance(v["type"], list) for v in s["properties"].values())
+    for banned in ("minimum", "maximum", "minLength", "maxLength", "maxItems"):
+        assert banned not in text
+
+
+def test_schema_and_prompt_are_stable_for_caching(cat):
+    assert parser.plan_schema(cat) == parser.plan_schema(cat)
+    assert parser.system_prompt(cat) == parser.system_prompt(cat)       # identical bytes = cache hits
+    assert "Nursing and Midwifery Professionals" in parser.system_prompt(cat)             # members to choose from are listed
+
+
+def test_badly_shaped_replies_are_rejected(cat):
+    assert not parser._well_formed(plan(intent="dance"), cat)
+    assert not parser._well_formed(plan(top_n="5"), cat)
+    assert not parser._well_formed(plan(start="March 2020"), cat)
+    js = plan()
+    del js["why"]
+    assert not parser._well_formed(js, cat)
+
+
+# ---------------------------------------------------------------- no silent drops
+def test_nurse_cases_in_us_and_turkey_are_refused(cat, linker):
+    # the Phase A failure: "registered nurses" was dropped and all 19 million US cases were reported.
+    # CovKG's nearest member is the minor group below; US occupation rows hold deaths only.
+    _, _, refusal = run(plan(intent="compare", datasets=["occupation"], measure="Confirmed",
+                             places=["United States", "Turkey"], members=["Nursing and Midwifery Professionals"],
+                             start="2020-01-01", end="2020-12-31"), cat, linker)
+    assert refusal and "deaths only" in refusal["text"]
+
+
+def test_turkey_names_major_groups_only(cat, linker):
+    _, _, refusal = run(plan(datasets=["occupation"], measure="Confirmed", places=["Turkey"],
+                             members=["Nursing and Midwifery Professionals"]), cat, linker)
+    assert refusal and "major" in refusal["text"]
+
+
+def test_unmatched_terms_and_unknown_members_are_refused(cat, linker):
+    _, _, r1 = run(plan(places=["Greece"], unmatched_terms=["vaccinated pensioners"]), cat, linker)
+    _, _, r2 = run(plan(places=["Greece"], members=["Pensioners"]), cat, linker)
+    _, _, r3 = run(plan(places=["Atlantis"]), cat, linker)
+    for r in (r1, r2, r3):
+        assert r and "could not match" in r["text"] and r["facts"]["status"] == "not_understood"
+
+
+def test_us_hot_days_are_refused(cat, linker):
+    _, _, refusal = run(plan(datasets=["spatiotemporal", "weather"], measure="Confirmed", places=["United States"],
+                             members=["Hot"], start="2020-07-01", end="2020-07-31"), cat, linker)
+    assert refusal and "thermal" in refusal["text"]
+
+
+def test_yearly_deaths_cannot_take_a_daily_condition(cat, linker):
+    _, _, refusal = run(plan(datasets=["occupation", "weather"], measure="Deaths", places=["United States"],
+                             members=["Science and Engineering Professionals", "High"],
+                             start="2020-01-01", end="2020-12-31"), cat, linker)
+    assert refusal and "per year" in refusal["text"]
+
+
+def test_time_outside_the_data_is_refused(cat, linker):
+    _, _, refusal = run(plan(intent="trend", measure="Confirmed", places=["California"], grain="day",
+                             start="2022-01-01", end="2022-12-31"), cat, linker)
+    assert refusal and refusal["facts"]["status"] == "outside_coverage" and "2021-06-10" in refusal["text"]
+
+
+def test_a_grain_finer_than_the_data_is_refused(cat, linker):
+    _, _, refusal = run(plan(intent="trend", datasets=["comorbidity"], measure="Deaths", places=["Texas"],
+                             grain="day"), cat, linker)
+    assert refusal and refusal["facts"]["status"] == "grain_not_available"
+
+
+def test_quarantined_window_is_refused_as_missing_not_zero(cat, linker):
+    _, _, refusal = run(plan(measure="Confirmed", places=["United States"], start="2020-02-01",
+                             end="2020-03-31"), cat, linker)
+    assert refusal["facts"] == {"status": "data_quarantined", "usable_from": "2020-04-09"}
+    assert "not zero" in refusal["text"]
+
+
+def test_italy_has_no_deaths(cat, linker):
+    _, _, refusal = run(plan(measure="Deaths", places=["Italy"]), cat, linker)
+    assert refusal and "cases only" in refusal["text"].replace("holds cases only", "cases only") or \
+        refusal and "no deaths" in refusal["text"]
+
+
+def test_adding_up_comorbidities_is_refused(cat, linker):
+    _, _, refusal = run(plan(datasets=["comorbidity"], measure="Deaths", places=["Texas"], sum_overlapping=True,
+                             start="2021-01-01", end="2021-01-31"), cat, linker)
+    assert refusal and "overlap" in refusal["text"]
+
+
+# ---------------------------------------------------------------- valid plans compile
+def test_a_valid_plan_compiles(cat, linker):
+    slots, notes, refusal = run(plan(intent="rank", measure="Deaths", places=["United States"], group_by="adm1",
+                                     top_n=10, per_100k=True, start="2020-01-01", end="2020-12-31"), cat, linker)
+    assert refusal is None and slots["per100k"] and slots["top_n"] == 10
+    plans, clar = finalize(slots, cat, notes)
+    assert clar is None and plans[0].group_by == "adm1" and plans[0].top_n == 10 and plans[0].measure == "Deaths"
+
+
+def test_occupation_measure_defaults_to_what_the_country_holds(cat, linker):
+    slots, _, refusal = run(plan(datasets=["occupation"], places=["United States"],
+                                 members=["Health Professionals"], start="2020-01-01", end="2020-12-31"), cat, linker)
+    assert refusal is None and slots["measure"] == "Deaths"
+
+
+def test_rainy_days_condition_is_applied(cat, linker):
+    slots, _, refusal = run(plan(datasets=["spatiotemporal", "weather"], measure="Confirmed", places=["Ohio"],
+                                 members=["Slight precipitation", "High"], start="2020-07-01", end="2020-07-31"),
+                            cat, linker)
+    assert refusal is None
+    assert slots["across"] == [{"cuboid": "weather", "level": "precipitation",
+                                "values": ["Slight precipitation", "High"], "text": "Slight precipitation"}]
+
+
+def test_align_builds_one_plan_per_data_set(cat, linker):
+    slots, _, refusal = run(plan(intent="align", datasets=["ethnicity", "weather"], measure="Deaths",
+                                 places=["United States"], group_by="adm1", start="2020-08-01", end="2020-08-31"),
+                            cat, linker)
+    assert refusal is None
+    assert [p.cuboid for p in parser.align_plans(slots, cat)] == ["ethnicity", "weather"]

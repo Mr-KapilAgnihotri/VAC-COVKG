@@ -341,6 +341,12 @@ like the US; the denominator for "% of deaths mentioning X" is the CDC place-of-
   - traps refused 75% (bar 100%);
   - median 1.6 s.
 
+**Phase D status (20 Dec 2026): first pass, exit bar not met.** Details in `docs/PHASE_D.md`.
+- `backend/parser.py`: native structured outputs (schema from the catalog, no optional or union fields), retrieve-then-choose, resolver, validator.
+- No silent filter drops: a restriction that cannot be applied refuses the question; "Not applied" partial answers are gone.
+- Plan accuracy 95/105 (baseline 49): tuning split 71/74, held-out split 24/31; paraphrase + multi-turn 23/25 (bar 95%).
+- About $0.14 in Haiku credits.
+
 Phase 0 comes first because it is a known wrong answer in today's system. Phase A comes next so every later phase is measured against a baseline.
 
 ---

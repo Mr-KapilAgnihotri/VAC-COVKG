@@ -4,9 +4,10 @@ NATURAL-LANGUAGE UNDERSTANDING: question text -> dialogue SLOTS -> validated Cub
 Two layers, deliberately (as in the prototype):
   1. deterministic rules (always run, ~1 ms): the EntityLinker finds places, members, measure and
      dates; keyword rules find the operation, the dimension asked for ("by race"), order and top N;
-  2. the LLM (optional, LLM_PROVIDER): receives the question plus what layer 1 found and returns a
-     small JSON object. It only FILLS GAPS: a slot the rules recognised (Understanding.explicit) is
-     never overruled, and every LLM value is validated against the generated catalog.
+  2. the LLM parser (phase D, backend/parser.py), tried first when a key is set: a structured plan
+     (native structured outputs), resolved against the catalog and validated; a restriction it cannot
+     apply refuses the question. The rules answer when the LLM is off or fails. (merge_llm below is the
+     older gap-filling layer, kept for its guard tests.)
 The LLM never writes SPARQL and never sees data: it fills in a form; templates build the query.
 
 The SLOTS (a plain dict) are the dialogue state that memory stores and follow-ups merge:
@@ -176,6 +177,11 @@ SUBJECT_SKIP = {"cases", "case", "deaths", "death", "confirmed", "died", "number
                 "weather", "temperature", "count", "counts", "many", "much", "were", "with", "during"}
 
 
+def level_words_plain(level: str) -> str:
+    from backend.query_builder import level_words
+    return level_words(level)
+
+
 def _cue_members(q: str, cat: Catalog, cuboid: str, level: str, pos: int, word: str) -> tuple[str, list[str], str] | None:
     """The class named next to a cue of another cuboid: "at hot temperature" -> (thermalSubtype, ["Hot"]).
     Looks at up to three words before and two after the cue; longest phrase first; finest level first
@@ -248,6 +254,17 @@ def rule_slots(question: str, ex: Extraction, cat: Catalog) -> tuple[dict, set, 
             subject = hits[0]
     if subject and subject != cuboid and (member_cuboid in CONTEXT_CUBOIDS or cuboid in CONTEXT_CUBOIDS):
         cuboid = subject
+    # "cases among registered nurses in the US": words that name members of a subject data set while
+    # nothing else points there. Never answer such a question from the unfiltered case data.
+    subject_words = None
+    if cuboid == "spatiotemporal" and not members and not cues:
+        for c in cat.cuboids_with_data():
+            if c in CONTEXT_CUBOIDS | {"spatiotemporal"}:
+                continue
+            found = _members_by_word(q, cat, c, SUBJECT_SKIP)
+            if found:
+                subject_words = (c, found)
+                break
     if member_cuboid or dim_cuboid:
         explicit.add("cuboid")
     # A condition from ANOTHER cuboid is matched by the same region and day where both cuboids allow it
@@ -266,16 +283,21 @@ def rule_slots(question: str, ex: Extraction, cat: Catalog) -> tuple[dict, set, 
                 return
         across.append({"cuboid": cub, "level": level, "values": names, "text": text})
 
+    if subject_words:
+        c, (lv, names, word) = subject_words
+        unmet.append({"text": word, "cuboid": c, "reason": f"the question was read as being about the case data, "
+                      f"where \"{word}\" cannot be applied; ask about {level_words_plain(lv)}s explicitly "
+                      f"(e.g. \"deaths among {names[0]}\")"})
     for m in list(members):
         mc = _cuboid_for_level(cat, m["level"])
         if mc and mc != cuboid:
             add_across(mc, m["level"], [m["name"]], m["name"])
             members.remove(m)
     for pos, word, cub, lvl in cues:
-        if cub == cuboid and not members:
+        if cub == cuboid:
             # "cases in Bavaria on hot days": the class next to the cue filters this cuboid ("hot" alone is
-            # too common a word for the name matcher)
-            found = _cue_members(q, cat, cub, lvl, pos, word)
+            # too common a word for the name matcher); a cue of the subject itself is never a condition
+            found = None if members else _cue_members(q, cat, cub, lvl, pos, word)
             if found:
                 members.append({"level": found[0], "name": found[1][0], "iri": None, "path": [found[1][0]]})
                 explicit.add("members")
@@ -675,31 +697,54 @@ def _fit_cuboid(u: Understanding, cat: Catalog) -> None:
 
 
 # ============================================================================ entry point
+def _llm_understand(question: str, linker: EntityLinker, cat: Catalog, last, notes: list) -> Understanding | None:
+    """Phase D: the LLM's structured plan, resolved and validated (backend/parser.py). None = use the rules."""
+    from backend import parser
+    js = parser.parse(question, cat, last)
+    if js is None:
+        return None
+    slots, pnotes, refusal = parser.resolve(js, question, cat, linker)
+    op = slots.get("op") or js["intent"]
+    u = Understanding(op, slots, explicit=sorted(k for k in slots if k != "llm_plan"), notes=notes + pnotes,
+                      nlu_source="llm")
+    if js["followup_mode"] == "refine" and last is not None:
+        u.followup = "refine"
+    if refusal:
+        u.clarification = refusal["text"]
+        slots["refusal_facts"] = refusal["facts"]
+        return u
+    if op in ("help", "explain", "catalog"):
+        return u
+    if op in ("align", "correlate"):
+        u.plans = parser.align_plans(slots, cat)
+        return u
+    u.plans, u.clarification = finalize(u.slots, cat, u.notes)
+    return u
+
+
+def _unmet_refusal(u: Understanding, cat: Catalog) -> None:
+    """A condition that cannot be applied stops the question (it is never answered without it)."""
+    if u.clarification or not u.slots.get("unmet"):
+        return
+    words = {"spatiotemporal": "case and death"}
+    lead = "; ".join(f"\"{x['text']}\" is recorded in CovKG's {words.get(x['cuboid'], x['cuboid'])} data, but "
+                     + (x.get("reason") or "it cannot be combined with this question") for x in u.slots["unmet"])
+    u.clarification = (f"I cannot answer that as asked: {lead}. I will not answer without that condition, because "
+                       f"the result would not be what you asked.")
+
+
 def understand(question: str, linker: EntityLinker, cat: Catalog, last=None) -> Understanding:
     from backend.followup import is_followup, resolve
     ex = linker.extract(question)
     slots, explicit, notes = rule_slots(question, ex, cat)
     if slots["op"] == "explain":
         return Understanding("explain", slots, explicit=sorted(explicit))
-    source = "rules"
     llm = get_llm()
     if llm.enabled and slots["op"] != "help":
-        found = {"places": [p["name"] for p in slots["places"]], "members": [m["name"] for m in slots["members"]],
-                 "measure": slots["measure"], "start": slots["start"], "end": slots["end"]}
-        user = f"Question: {question}\nAlready detected: {json.dumps(found, ensure_ascii=False)}"
-        if last is not None:
-            user += _previous_summary(last)
-        js = llm.complete_json(llm_system(cat), user, purpose="parse")
-        if js:
-            slots, changed = merge_llm(slots, explicit, js, cat, linker, question)
-            if last is not None:
-                # Inside a conversation only the USER's words change the dialogue state: a slot the LLM
-                # filled is not "stated", so the remembered value wins in follow-up resolution. (Groq
-                # re-sent the whole window and a country for "their trend", replacing 2021 and the 8
-                # states on screen; counting its places as stated even hid that this was a follow-up.)
-                changed = set()
-            explicit |= changed
-            source = "llm"
+        u = _llm_understand(question, linker, cat, last, list(ex.notes))
+        if u is not None:
+            return u
+    source = "rules"
     u = Understanding(slots["op"], slots, explicit=sorted(explicit), notes=notes, nlu_source=source)
     if u.op != "help" and is_followup(question, u, last):
         u.slots, u.followup = resolve(u, last, question)
@@ -708,4 +753,5 @@ def understand(question: str, linker: EntityLinker, cat: Catalog, last=None) -> 
     if u.op == "help":
         return u
     u.plans, u.clarification = finalize(u.slots, cat, u.notes)
+    _unmet_refusal(u, cat)
     return u

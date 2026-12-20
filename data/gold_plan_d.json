@@ -1,0 +1,3910 @@
+{
+ "O01": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation",
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Slovakia"
+   ],
+   "members": [
+    "Electrotechnology Engineers",
+    "Engineering Professionals (excluding Electrotechnology)",
+    "Hot"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 6.097,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O02": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Texas"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.429,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O03": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Circulatory diseases"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "diseaseType",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.795,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O04": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Ambulance Workers",
+    "Dentists",
+    "Generalist Medical Practitioners ",
+    "Health Care Assistants",
+    "Medical Assistants",
+    "Medical and Pathology Laboratory Technicians ",
+    "Midwifery Professionals",
+    "Nursing Associate Professionals",
+    "Nursing Professionals",
+    "Paramedical Practitioners",
+    "Pharmacists",
+    "Physiotherapists ",
+    "Specialist Medical Practitioners ",
+    "Veterinarians"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.746,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": false,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O05": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Italy"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.417,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O06": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": 10,
+   "per100k": true,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.353,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true,
+    "per100k": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O07": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [],
+   "start": "2020-09-01",
+   "end": "2020-11-30",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.332,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O08": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Healthcare",
+    "Homelike",
+    "Nursing home"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "deathPlaceType",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.932,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O09": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California"
+   ],
+   "members": [],
+   "start": "2020-09-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.33,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O10": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Georgia"
+   ],
+   "members": [
+    "Diabetes"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.562,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O11": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG cannot give cases for United States in 2020-03-01 to 2020-03-31: its cases data for United States is usable only from 2020-04-09. The running totals before that date are garbled and were set aside by the data-quality check, so this is missing data, not zero cases."
+  },
+  "seconds": 1.346,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "O12": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.426,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O13": {
+  "got": {
+   "outcome": "answer",
+   "op": "profile",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-04-30",
+   "grain": "month",
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.861,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O14": {
+  "got": {
+   "outcome": "catalog",
+   "op": "catalog",
+   "cuboids": [],
+   "measure": null,
+   "places": [
+    "India"
+   ],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.254,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O15": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan",
+    "Nonmetropolitan"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "urbanicityType",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.58,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "A0": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.367
+ },
+ "O16": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California",
+    "New York",
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 1.283,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O17": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California",
+    "New York",
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": true,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 1.223,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true,
+    "per100k": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O18": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California",
+    "New York",
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-07-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": true,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 1.334,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true,
+    "per100k": true
+   },
+   "plan_ok": true
+  }
+ },
+ "B0": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan"
+   ],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.464
+ },
+ "O19": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Nonmetropolitan"
+   ],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 1.37,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O20": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": null,
+   "group_by": "diseaseType",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 5.009,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": false
+   },
+   "plan_ok": false
+  }
+ },
+ "O21": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": null,
+   "group_by": "diseaseSubtype",
+   "top_n": 5,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 3.038,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true
+   },
+   "plan_ok": true
+  }
+ },
+ "C0": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark",
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-04-30",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.431
+ },
+ "O22": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark",
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-04-30",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 1.424,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O23": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark",
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-04-30",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 4.333,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "D0": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": 1,
+   "per100k": true,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.295
+ },
+ "O24": {
+  "got": {
+   "outcome": "text",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": 1,
+   "per100k": true,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 1.433,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true,
+    "per100k": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O25": {
+  "got": {
+   "outcome": "why",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "day",
+   "group_by": null,
+   "top_n": null,
+   "per100k": true,
+   "nlu_source": "llm",
+   "followup": "refine",
+   "clarification": null
+  },
+  "seconds": 2.874,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "O26": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation",
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Slovakia"
+   ],
+   "members": [
+    "Electrotechnology Engineers",
+    "Engineering Professionals (excluding Electrotechnology)",
+    "Moderately Cold",
+    "Very Cold"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.983,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O27": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "airpollution",
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "India"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.978,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O28": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's weather data for United States does not record thermal subtypes, so \"Hot\" cannot be applied."
+  },
+  "seconds": 3.675,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "O29": {
+  "got": {
+   "outcome": "answer",
+   "op": "align",
+   "cuboids": [
+    "comorbidity",
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "High",
+    "Respiratory diseases",
+    "Slight precipitation"
+   ],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.694,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O30": {
+  "got": {
+   "outcome": "answer",
+   "op": "align",
+   "cuboids": [
+    "ethnicity",
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "High",
+    "Slight precipitation"
+   ],
+   "start": "2020-08-01",
+   "end": "2020-08-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.2,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O31": {
+  "got": {
+   "outcome": "answer",
+   "op": "align",
+   "cuboids": [
+    "placeofdeath",
+    "urbanicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Homelike",
+    "Metroplitan"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.273,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O32": {
+  "got": {
+   "outcome": "answer",
+   "op": "align",
+   "cuboids": [
+    "occupation",
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Ambulance Workers",
+    "Generalist Medical Practitioners ",
+    "Health Care Assistants",
+    "High",
+    "Medical Assistants",
+    "Nursing Associate Professionals",
+    "Nursing Professionals",
+    "Paramedical Practitioners",
+    "Slight precipitation",
+    "Specialist Medical Practitioners "
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.557,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": false,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O33": {
+  "got": {
+   "outcome": "answer",
+   "op": "correlate",
+   "cuboids": [
+    "spatiotemporal",
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "High",
+    "Slight precipitation"
+   ],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": true,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.017,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "per100k": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O34": {
+  "got": {
+   "outcome": "answer",
+   "op": "correlate",
+   "cuboids": [
+    "airpollution",
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "India"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.867,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O35": {
+  "got": {
+   "outcome": "answer",
+   "op": "correlate",
+   "cuboids": [
+    "spatiotemporal",
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark",
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": true,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.432,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "group_by": true,
+    "per100k": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O36": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's occupation deaths for United States are recorded per year only, not per day, so \"Hot\" (from the weather data, matched day by day) cannot be applied. I will not answer without that condition; you could ask for the yearly deaths without it."
+  },
+  "seconds": 4.708,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "O37": {
+  "got": {
+   "outcome": "refuse",
+   "op": "correlate",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's air-pollution data has no records for United States; it covers India and South Africa."
+  },
+  "seconds": 2.958,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "O38": {
+  "got": {
+   "outcome": "refuse",
+   "op": "compare",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's occupation data for United States holds deaths only, so there are no cases to report. You could ask about deaths instead."
+  },
+  "seconds": 3.139,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "O39": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "The comorbidity counts cannot be added together into a number of people: one death certificate can mention several conditions, so the categories overlap and a sum would count the same people more than once. CovKG can show each category's count, or the share of COVID deaths mentioning a condition."
+  },
+  "seconds": 2.703,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "O40": {
+  "got": {
+   "outcome": "refuse",
+   "op": "trend",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's cases data for United States runs from 2020-01-22 to 2021-06-10, so it holds nothing for 2022-01-01 to 2022-12-31."
+  },
+  "seconds": 2.763,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "CQ1.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Bangladesh"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.766,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ1.2": {
+  "got": {
+   "outcome": "refuse",
+   "op": "rank",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "I could not match \"population\" to anything CovKG records, so I will not answer: leaving it out would give a result for a different question. CovKG can filter by place, time and these dimensions: airPollution, comorbidity, ethnicity, humidity, occupation, placeOfDeath, precipitation, temperature, urbanicity, vaccineHesitancy, windspeed."
+  },
+  "seconds": 2.558,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "measure": false,
+    "places": false,
+    "start": false,
+    "end": false,
+    "group_by": false,
+    "top_n": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ1.3": {
+  "got": {
+   "outcome": "refuse",
+   "op": "rank",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "I could not match \"population\" to anything CovKG records, so I will not answer: leaving it out would give a result for a different question. CovKG can filter by place, time and these dimensions: airPollution, comorbidity, ethnicity, humidity, occupation, placeOfDeath, precipitation, temperature, urbanicity, vaccineHesitancy, windspeed."
+  },
+  "seconds": 1.431,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "measure": false,
+    "places": false,
+    "start": false,
+    "end": false,
+    "group_by": false,
+    "top_n": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ1.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Bangladesh"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.968,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ1.5": {
+  "got": {
+   "outcome": "refuse",
+   "op": "rank",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "I could not match \"population\" to anything CovKG records, so I will not answer: leaving it out would give a result for a different question. CovKG can filter by place, time and these dimensions: airPollution, comorbidity, ethnicity, humidity, occupation, placeOfDeath, precipitation, temperature, urbanicity, vaccineHesitancy, windspeed."
+  },
+  "seconds": 2.557,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "measure": false,
+    "places": false,
+    "start": false,
+    "end": false,
+    "group_by": false,
+    "top_n": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ2.1": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's occupation deaths for United States are recorded per year only, not per day, so \"Hot\" (from the weather data, matched day by day) cannot be applied. I will not answer without that condition; you could ask for the yearly deaths without it."
+  },
+  "seconds": 5.119,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "CQ2.2": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's occupation deaths for United States are recorded per year only, not per day, so \"Hot\" (from the weather data, matched day by day) cannot be applied. I will not answer without that condition; you could ask for the yearly deaths without it."
+  },
+  "seconds": 1.437,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "CQ2.3": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's occupation deaths for United States are recorded per year only, not per day, so \"Hot\" (from the weather data, matched day by day) cannot be applied. I will not answer without that condition; you could ask for the yearly deaths without it."
+  },
+  "seconds": 4.705,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "CQ2.4": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's occupation deaths for United States are recorded per year only, not per day, so \"Hot\" (from the weather data, matched day by day) cannot be applied. I will not answer without that condition; you could ask for the yearly deaths without it."
+  },
+  "seconds": 5.737,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "CQ2.5": {
+  "got": {
+   "outcome": "refuse",
+   "op": "total",
+   "cuboids": [],
+   "measure": null,
+   "places": [],
+   "members": [],
+   "start": null,
+   "end": null,
+   "grain": null,
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "CovKG's occupation deaths for United States are recorded per year only, not per day, so \"Hot\" (from the weather data, matched day by day) cannot be applied. I will not answer without that condition; you could ask for the yearly deaths without it."
+  },
+  "seconds": 5.186,
+  "score": {
+   "outcome_ok": true,
+   "fields": {},
+   "plan_ok": true
+  }
+ },
+ "CQ3.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "diseaseSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.464,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ3.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "diseaseSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.234,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ3.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "diseaseSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.597,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ3.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "diseaseSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.128,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ3.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "diseaseSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.328,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ4.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan",
+    "Nonmetropolitan"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.865,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ4.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "urbanicityType",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.447,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ4.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan",
+    "Nonmetropolitan"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.236,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ4.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan",
+    "Nonmetropolitan"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.66,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ4.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "urbanicityType",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.661,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Strongly disagree to vaccinate if vaccines are available after one year"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.197,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available after one year"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.164,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available after one year"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.799,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Agree to vaccinate if vaccines are available after one year",
+    "Did not respond to vaccinate if vaccines are available after one year",
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Neutral to vaccinate if vaccines are available after one year",
+    "Strongly Agree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available after one year"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.401,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available after one year"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.993,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [
+    "Homelike"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.637,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [
+    "Home of decedent",
+    "Homelike"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.578,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [
+    "Home of decedent"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.924,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Homelike"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.942,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Homelike"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.536,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ7.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "thermalSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.709,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ7.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "thermalType",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.198,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ7.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "thermalType",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.478,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ7.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "thermalSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.276,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ7.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "thermalSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.968,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ8.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "humidity",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.172,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ8.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal",
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "humidity",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.067,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ8.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "humidity",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.894,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ8.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal",
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "humidity",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.172,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ8.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "humidity",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.275,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ9.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "windspeed",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.29,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ9.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "windspeed",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.976,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ9.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "windspeed",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.868,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ9.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal",
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "windspeed",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.377,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ9.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "windspeed",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.787,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ10.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "precipitation",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.89,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ10.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal",
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "precipitation",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.793,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ10.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "spatiotemporal",
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "precipitation",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.269,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ10.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "precipitation",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.38,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ10.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "precipitation",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.887,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ11.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "airpollution"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.9,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ11.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "airpollution"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.241,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ11.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "airpollution",
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.48,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ11.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "airpollution",
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.171,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ11.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "airpollution",
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 3.034,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.561,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.331,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.329,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.159,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.228,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ13.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Medical Doctors",
+    "Medical and Pharmaceutical Technicians",
+    "Nursing and Midwifery Associate Professionals",
+    "Nursing and Midwifery Professionals",
+    "Other Health Associate Professionals",
+    "Other Health Professionals",
+    "Paramedical Practitioners"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.322,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ13.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Health Professionals"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 2.634,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ13.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Medical and Pathology Laboratory Technicians "
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 1.331,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ13.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Medical Doctors",
+    "Medical and Pharmaceutical Technicians",
+    "Nursing and Midwifery Associate Professionals",
+    "Nursing and Midwifery Professionals",
+    "Other Health Associate Professionals",
+    "Other Health Professionals"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.197,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ13.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Medical Doctors",
+    "Nursing and Midwifery Associate Professionals",
+    "Nursing and Midwifery Professionals",
+    "Other Health Associate Professionals",
+    "Other Health Professionals"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 4.197,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true
+   },
+   "plan_ok": true
+  }
+ },
+ "_meta": {
+  "llm": "record",
+  "split": "all",
+  "replay_misses": 0,
+  "at": "2026-12-20 19:58",
+  "llm_usage": {
+   "calls": 109,
+   "cache_hits": 0,
+   "tokens": {
+    "input": 5117,
+    "output": 50626,
+    "cache_read": 1706076,
+    "cache_write": 15797
+   },
+   "replies": {
+    "anthropic": 109,
+    "groq": 0
+   }
+  }
+ }
+}

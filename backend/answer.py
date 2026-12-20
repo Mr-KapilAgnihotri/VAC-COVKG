@@ -399,6 +399,17 @@ class Assistant:
             a.text = HELP
         elif u.clarification:
             a.clarification = a.text = u.clarification
+            a.facts = dict(u.slots.get("refusal_facts") or {})
+        elif u.op == "catalog":
+            a.text, a.facts = self._catalog(u)
+        elif u.op in ("align", "correlate"):
+            # understood (phase D); the join planner that puts two data sets side by side is phase E
+            sets = " and ".join(CUBOID_WORD.get(c, c) for c in u.slots.get("datasets") or [])
+            a.clarification = a.text = (f"I understood this as {'a correlation of' if u.op == 'correlate' else 'putting'} "
+                                        f"CovKG's {sets} data {'' if u.op == 'correlate' else 'side by side '}for the same "
+                                        f"regions and period. Combining two data sets in one answer is not supported "
+                                        f"yet, so I cannot answer it; each data set can be asked about on its own.")
+            a.facts = {"status": "not_supported_yet"}
         else:
             missing: list[str] = []
             from backend import overlap
@@ -410,14 +421,12 @@ class Assistant:
                     results = self._run(u.plans, missing)
                 except qb.AcrossError as e:
                     # the other cuboid's condition cannot be matched for any country asked (US occupation
-                    # deaths are yearly; weather is daily): answer without it and SAY so, first
+                    # deaths are yearly; weather is daily): refuse; never answer without the condition
                     for x in u.slots.get("across") or []:
                         u.slots.setdefault("unmet", []).append({"text": x["text"], "cuboid": x["cuboid"], "reason": str(e)})
                     u.slots["across"] = []
-                    for p in u.plans:
-                        p.across = []
-                    missing.clear()
-                    results = self._run(u.plans, missing)
+                    results = []
+                    a.clarification = a.text = "I cannot answer that as asked."
             except qb.PlanError as e:
                 a.clarification = a.text = f"I cannot answer that from CovKG: {e}"
                 results = []
@@ -450,11 +459,13 @@ class Assistant:
                                  + (f"but {x['reason']}" if x.get("reason") else
                                     f"which cannot be combined with the {CUBOID_WORD.get(u.slots['cuboid'], u.slots['cuboid'])} data")
                                  for x in u.slots["unmet"])
-                if a.clarification:
+                if a.clarification and a.clarification != "I cannot answer that as asked.":
                     a.text = a.clarification = a.clarification + f"\n\n**Also not applicable:** {lead}."
                 else:
-                    a.text = f"**Not applied:** {lead}. The answer below ignores that condition.\n\n" + a.text
-                    a.caveats.insert(0, "not applied: " + ", ".join(x["text"] for x in u.slots["unmet"]))
+                    # a condition that cannot be applied stops the question (docs/DESIGN_V2.md §3.2)
+                    a.text = a.clarification = (f"I cannot answer that as asked: {lead}. I will not answer without "
+                                                f"that condition, because the result would not be what you asked.")
+                    a.table, a.chart, a.chart_kind, a.facts = [], None, "none", {"status": "condition_not_applicable"}
         a.seconds = round(time.perf_counter() - t0, 3)
         a.answered_at = _now()
         if session_id and u.slots.get("ambiguous"):
@@ -466,6 +477,25 @@ class Assistant:
                                              answer={"op": u.op, "measure": u.slots.get("measure"),
                                                      "chart_title": a.chart_title, "facts": a.facts, "text": a.text}))
         return a
+
+    def _catalog(self, u) -> tuple[str, dict]:
+        """Coverage questions, answered from catalog.json with no query (docs/DESIGN_V2.md §3.4)."""
+        from backend import coverage
+        from backend.parser import _country_of
+        countries = {c for c in (_country_of(p) for p in u.slots.get("places") or []) if c}
+        sets = set(u.slots.get("datasets") or []) - ({"spatiotemporal"} if countries and len(
+            u.slots.get("datasets") or []) == 1 and u.slots.get("datasets") == ["spatiotemporal"] else set())
+        rows = [r for r in coverage.rows(self.cat)
+                if (not countries or r["country"] in countries) and (not sets or r["key"] in sets)]
+        if not rows:
+            where = ", ".join(sorted(countries)) or "that request"
+            return f"CovKG holds no data for {where}.", {"status": "no_records"}
+        lines = []
+        for r in rows:
+            held = "; ".join(f"{w} {v}" for w, v in (("cases", r["cases"]), ("deaths", r["deaths"])) if v)
+            lines.append(f"- **{r['data set']}**, {r['country']}: {held}; by {r['geography']}; split by {r['split by']}")
+        head = "What CovKG holds" + (f" for {', '.join(sorted(countries))}" if countries else "") + ":"
+        return head + "\n" + "\n".join(lines), {"status": "ok", "rows": len(rows)}
 
     def _unclassified(self, a: Answer, u, results: list) -> None:
         """A split by a dimension must say how much has NO class in that dimension. 436 US counties have no
