@@ -95,3 +95,20 @@ def test_answers_say_what_the_rules_changed(audited):
     quiet = qb.execute(qb.CubePlan(op="rank", group_by="country", filters={"country": ["Italy"]},
                                    time=qb.TimeSpec("2020-01-10", "2020-01-20")), store, cat)
     assert not any("running total" in c for c in quiet.caveats)        # the window does not meet the set-aside day
+
+
+def test_an_empty_window_inside_a_garbled_start_is_data_quarantined_not_no_records():
+    """NY, March 2020: the US case series before 2020-04-09 was set aside (phase 0, F13). The answer must say the
+    data is unusable (facts status data_quarantined), never "No cases were recorded"."""
+    from types import SimpleNamespace
+    from backend import query_builder as qb
+    from backend.answer import _nothing
+    cat = SimpleNamespace(usable_from=lambda cub, m, c: "2020-04-09" if c == "United States" else None)
+    p = qb.CubePlan(op="total", measure="Confirmed", time=qb.TimeSpec(start="2020-03-01", end="2020-03-31"))
+    facts = {}
+    text = _nothing("cases", " in New York", "In March 2020", p, cat, ["United States"], facts)
+    assert facts["status"] == "data_quarantined" and facts["usable_from"] == {"United States": "2020-04-09"}
+    assert "No cases were recorded" not in text and "usable only from 2020-04-09" in text and "not zero" in text
+    facts = {}
+    text = _nothing("cases", " in Bavaria", "In March 2020", p, cat, ["Germany"], facts)
+    assert facts["status"] == "no_records" and text.startswith("No cases were recorded")

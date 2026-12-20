@@ -180,6 +180,30 @@ def coverage_notes(cat: Catalog, p: qb.CubePlan, countries: list[str]) -> list[s
     return out
 
 
+def _nothing(mw: str, sel: str, when: str, p: qb.CubePlan, cat: Catalog | None, countries: list,
+             facts: dict, any_level: str | None = None) -> str:
+    """The text for an empty result, and facts["status"]: 'data_quarantined' when the window falls in a stretch the
+    data-quality audit set aside (a garbled start: not a zero), else 'no_records'. Never "no cases were recorded"
+    for data that exists but is unusable."""
+    blocked = []
+    for c in countries or []:
+        uf = cat.usable_from(p.cuboid, p.measure, c) if cat else None
+        if uf and p.time.start and p.time.start < uf:
+            blocked.append((c, uf))
+    if blocked:
+        facts["status"] = "data_quarantined"
+        facts["usable_from"] = {c: uf for c, uf in blocked}
+        whole = all(p.time.end and p.time.end < uf for _, uf in blocked)
+        lead = "; ".join(f"its {mw} data for {c} is usable only from {uf}" for c, uf in blocked)
+        return (f"CovKG cannot give {mw}{sel} {when[0].lower() + when[1:]}: {lead}. The running totals before that "
+                f"date are garbled and were set aside by the data-quality check, so this is missing data, not zero "
+                f"{mw}." + ("" if whole else " The rest of the window holds no values either."))
+    facts["status"] = "no_records"
+    if any_level:
+        return f"No {mw} were recorded for any {any_level}{sel} {when[0].lower() + when[1:]}."
+    return f"No {mw} were recorded{sel} {when[0].lower() + when[1:]}."
+
+
 def _facts_and_text(op: str, plans: list[qb.CubePlan], frames: list[pd.DataFrame], places: list,
                     highlight: list | None = None, cat: Catalog | None = None,
                     population: dict | None = None, countries: list | None = None,
@@ -199,7 +223,7 @@ def _facts_and_text(op: str, plans: list[qb.CubePlan], frames: list[pd.DataFrame
                  "countries_with_data": contributors}
         title = f"New {mw}{sel}, {window}"
         if not by or total == 0:
-            return facts, f"No {mw} were recorded{sel} {when[0].lower() + when[1:]}.", title
+            return facts, _nothing(mw, sel, when, p0, cat, contributors, facts), title
         named = " in " in sel
         if len(by) > 1:
             where = " (" + "; ".join(b["name"] + " " + _fmt(b["value"]) for b in by[:5]) + ")"
@@ -223,7 +247,8 @@ def _facts_and_text(op: str, plans: list[qb.CubePlan], frames: list[pd.DataFrame
         facts = {"measure": mw, "window": window, "grain": grain, "places": who, "series": series}
         title = f"New {mw} per {grain}: {who}, {window}"
         if not series:
-            return facts, f"There is no {mw} data for {who} in {window}.", title
+            text = _nothing(mw, sel, when, p0, cat, contributors, facts)
+            return facts, (text if facts["status"] == "data_quarantined" else f"There is no {mw} data for {who} in {window}."), title
         lines = [f"{s['name']}: {_fmt(s['total'])} new {mw} in total; the highest {grain} was {s['peak_period']} "
                  f"with {_fmt(s['peak_value'])}." for s in series[:5]]
         head = (f"Over {window}, " if len(series) > 1 else f"Over {window}, {who} recorded ")
@@ -247,7 +272,7 @@ def _facts_and_text(op: str, plans: list[qb.CubePlan], frames: list[pd.DataFrame
     if items and all(i["value"] == 0 for i in items):
         # a ranking of zeros is no answer: "Alzheimer disease had the most deaths (0)" would be wrong
         title = f"New {mw} by {level_label(level)}, {window}"
-        return facts, f"No {mw} were recorded for any {level_label(level)}{sel} {when[0].lower() + when[1:]}.", title
+        return facts, _nothing(mw, sel, when, p0, cat, contributors, facts, level_label(level)), title
     if mentions and level == mentions["level"]:
         return _mention_text(items, facts, mentions, when, sel, lab_level=level_label(level), window=window, mw=mw)
     if op in ("share", "breakdown"):
@@ -260,7 +285,7 @@ def _facts_and_text(op: str, plans: list[qb.CubePlan], frames: list[pd.DataFrame
              "compare": f"New {mw}: comparison", "share": f"Share of new {mw}",
              "breakdown": f"New {mw} by {lab}"}.get(op, f"New {mw}") + f", {window}" + (f" ({sel.strip()})" if sel else "")
     if not items:
-        return facts, f"No {mw} were recorded{sel} {when[0].lower() + when[1:]}.", title
+        return facts, _nothing(mw, sel, when, p0, cat, contributors, facts), title
     top = items[0]
     hl = [i for i in items if i["name"] in {qb.display_name(h) for h in (highlight or [])}]
     if hl:
@@ -304,6 +329,7 @@ def _mention_text(items: list, facts: dict, m: dict, when: str, sel: str, lab_le
     facts["mentions"] = {"covid_deaths": m["deaths"], "denominator_source": src}
     title = f"COVID {mw} mentioning each {lab_level}, {window}" + (f" ({sel.strip()})" if sel else "")
     if not items:
+        facts["status"] = "no_records"                 # monthly counts: no running-total quarantine applies
         return facts, f"No {mw} were recorded{sel} {when[0].lower() + when[1:]}.", title
     top = items[0]
     if m["deaths"] > 0 and "share_percent" in top:
@@ -589,7 +615,12 @@ class Assistant:
             facts_all["deaths" if measure == "Deaths" else "cases"] = facts
             if chart_src is None:
                 chart_src = (plans_for_chart, frames_for_chart, title)
+        for f in facts_all.values():
+            f.setdefault("status", "ok")                 # ok | no_records | data_quarantined
+        st = {f["status"] for f in facts_all.values()}
         a.facts = facts_all if len(facts_all) > 1 else next(iter(facts_all.values()))
+        if len(facts_all) > 1:
+            a.facts["status"] = "data_quarantined" if "data_quarantined" in st else ("ok" if "ok" in st else "no_records")
         a.facts["caveats"] = a.caveats
         template = "\n\n".join(texts)
         plans_c, frames_c, a.chart_title = chart_src

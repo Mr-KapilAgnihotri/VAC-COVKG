@@ -328,6 +328,19 @@ oracles and the offline suite pass; before/after answers in `data/answers_diff.t
 Turkey's core cases are its occupation records (left out of case questions); Denmark has a 42-day garbled start
 like the US; the denominator for "% of deaths mentioning X" is the CDC place-of-death total.
 
+**Phase A status (20 Dec 2026): baseline measured.**
+- The gold set is in `benchmarks/gold_set.py`; the harness is `benchmarks/gold_eval.py` (plan mode in seconds with no data store; full mode against the store; LLM record and replay); the report is `docs/BASELINE_PHASE_A.md`.
+- Owner's revision (20 Dec): Q5 asks about Italy's cases; Q29, Q30, Q32 and Q33 use US rainy days; Q28 stays the US hot-day refusal test.
+- Empty answers now carry `facts.status`: `ok`, `no_records` or `data_quarantined`. Data the audit set aside is never reported as "no cases were recorded".
+- LLM chain: Claude Haiku 5.5, then Groq, then rules.
+- Baseline (parser and narration recorded with Claude Haiku 5.5; about $0.05 in API credits):
+  - 58 of 105 fully correct;
+  - plan accuracy 59% (bar 95%);
+  - chart 77% (bar 95%);
+  - numbers grounded 100%;
+  - traps refused 75% (bar 100%);
+  - median 1.6 s.
+
 Phase 0 comes first because it is a known wrong answer in today's system. Phase A comes next so every later phase is measured against a baseline.
 
 ---

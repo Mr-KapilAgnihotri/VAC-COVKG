@@ -1,0 +1,3909 @@
+{
+ "O01": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Slovakia"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.012,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "measure": true,
+    "places": true,
+    "members": false,
+    "members_any": false,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O02": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.003,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": false,
+    "places": false,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O03": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": false,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O04": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Health Associate Professionals",
+    "Health Professionals"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O05": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Italy"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O06": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "adm1",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true,
+    "per100k": false
+   },
+   "plan_ok": false
+  }
+ },
+ "O07": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Germany"
+   ],
+   "members": [],
+   "start": "2020-09-01",
+   "end": "2020-11-30",
+   "grain": "day",
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": false,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O08": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "deathPlaceType",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.005,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O09": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "race",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.032,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": false,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O10": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Georgia"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members": false,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O11": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "New York"
+   ],
+   "members": [],
+   "start": "2020-03-01",
+   "end": "2020-03-31",
+   "grain": "month",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "O12": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm2",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.003,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O13": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "day",
+   "group_by": "hesitancyScore",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.031,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": false
+   },
+   "plan_ok": false
+  }
+ },
+ "O14": {
+  "got": {
+   "outcome": "answer",
+   "op": "profile",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "India"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": "month",
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.004,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "places": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O15": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Nonmetropolitan"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "adm2",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.13,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "A0": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": null,
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.0
+ },
+ "O16": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California",
+    "New York",
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "Follow-up to \"Show monthly COVID deaths in Texas in 2020.\": changed added California, New York; kept 2020-01-01 to 2020-12-31, deaths, trend over time",
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O17": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California",
+    "New York",
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": "Follow-up to \"Now add California and New York to that chart.\"; kept 2020-01-01 to 2020-12-31, Texas, California, New York, trend over time",
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true,
+    "per100k": false
+   },
+   "plan_ok": false
+  }
+ },
+ "O18": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "California",
+    "New York",
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "Follow-up to \"Switch it to deaths per 100,000 people.\"; kept 2020-01-01 to 2020-12-31, Texas, California, New York, deaths, trend over time",
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "measure": true,
+    "places": true,
+    "start": false,
+    "end": true,
+    "grain": true,
+    "per100k": false
+   },
+   "plan_ok": false
+  }
+ },
+ "B0": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan"
+   ],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.133
+ },
+ "O19": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Nonmetropolitan"
+   ],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "Follow-up to \"How many COVID cases were there in US metropolitan counties in July 2020?\"; kept 2020-07-01 to 2020-07-31, United States, cases, total",
+   "clarification": null
+  },
+  "seconds": 0.069,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O20": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": "day",
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "Follow-up to \"What about rural counties over the same period?\": changed breakdown, by diseaseSubtype, comorbidity data, Texas; kept 2020-07-01 to 2020-07-31",
+   "clarification": null
+  },
+  "seconds": 0.032,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O21": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Texas"
+   ],
+   "members": [],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": "day",
+   "group_by": "diseaseSubtype",
+   "top_n": 5,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "Follow-up to \"Now show comorbidity mentions in Texas for that month instead.\": changed top 5; kept 2020-07-01 to 2020-07-31, Texas, deaths, breakdown",
+   "clarification": null
+  },
+  "seconds": 0.013,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true
+   },
+   "plan_ok": true
+  }
+ },
+ "C0": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark",
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.0
+ },
+ "O22": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark",
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "Follow-up to \"Compare COVID cases in Denmark, Germany, and the Netherlands in early 2021.\": changed trend over time, by month; kept 2021-01-01 to 2021-12-31, Denmark, Germany, Netherlands, cases",
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": false,
+    "grain": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O23": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark",
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": 3,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "Follow-up to \"Break that down by month.\": changed comparison, top 3, by country, vaccinehesitancy data; kept 2021-01-01 to 2021-12-31",
+   "clarification": null
+  },
+  "seconds": 0.027,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "D0": {
+  "got": {
+   "outcome": "error",
+   "error": "TypeError(\"unhashable type: 'list'\")"
+  },
+  "seconds": 0.001
+ },
+ "O24": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": "day",
+   "group_by": "adm1",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.003,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "op": true,
+    "measure": false,
+    "places": false,
+    "start": false,
+    "end": false,
+    "group_by": true,
+    "top_n": true,
+    "per100k": false
+   },
+   "plan_ok": false
+  }
+ },
+ "O25": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "day",
+   "group_by": "adm1",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": "Follow-up to \"Give me just the #1 state and number in plain text, no chart.\": changed 2021-01-01 to 2021-01-31; kept cases, ranking",
+   "clarification": null
+  },
+  "seconds": 0.003,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "O26": {
+  "got": {
+   "outcome": "error",
+   "error": "TypeError(\"unhashable type: 'list'\")"
+  },
+  "seconds": 0.308,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "O27": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "airpollution"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "India"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.182,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "O28": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "urbanicity",
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Hot",
+    "Metroplitan"
+   ],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.132,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "O29": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Respiratory diseases"
+   ],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": false,
+    "measure": true,
+    "places": true,
+    "members_any": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O30": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Augusta County"
+   ],
+   "members": [],
+   "start": "2020-08-01",
+   "end": "2020-08-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.017,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": false,
+    "measure": true,
+    "places": false,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O31": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Home of decedent"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": false,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O32": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Healthcare"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.003,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": false,
+    "measure": true,
+    "places": true,
+    "members_any": false,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O33": {
+  "got": {
+   "outcome": "answer",
+   "op": "share",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-07-01",
+   "end": "2020-07-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.235,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": false,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "per100k": false
+   },
+   "plan_ok": false
+  }
+ },
+ "O34": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "airpollution"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "India"
+   ],
+   "members": [
+    "Ground-level Ozone"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "pollution",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.229,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "grain": true
+   },
+   "plan_ok": false
+  }
+ },
+ "O35": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Denmark",
+    "Germany",
+    "Netherlands"
+   ],
+   "members": [
+    "Agree to  vaccinate if vaccines are available this week",
+    "Agree to vaccinate if vaccines are available after one year",
+    "Agree to vaccinate if vaccines are available anytime in 2021",
+    "Disagree  to vaccinate if vaccines are available this week",
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Disagree to vaccinate if vaccines are available anytime in 2021",
+    "Neutral  to vaccinate if vaccines are available this week",
+    "Neutral to vaccinate if vaccines are available after one year",
+    "Neutral to vaccinate if vaccines are available anytime in 2021",
+    "Strongly Agree  to vaccinate if vaccines are available anytime in 2021",
+    "Strongly Agree to vaccinate if vaccines are available after one year",
+    "Strongly Agree to vaccinate if vaccines are available this week",
+    "Strongly disagree  to vaccinate if vaccines are available this week",
+    "Strongly disagree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available anytime in 2021"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": "day",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.031,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": false,
+    "measure": true,
+    "places": true,
+    "group_by": true,
+    "per100k": false
+   },
+   "plan_ok": false
+  }
+ },
+ "O36": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation",
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Chemical Engineers",
+    "Civil Engineers",
+    "Electrical Engineers",
+    "Electronics Engineers",
+    "Engineering Professionals Not Elsewhere Classified",
+    "Environmental Engineers",
+    "Hot",
+    "Industrial and Production Engineers",
+    "Mechanical Engineers",
+    "Mining Engineers, Metallurgists and Related Professionals",
+    "Ships? Engineers",
+    "Telecommunications Engineers"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.083,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "O37": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "airpollution"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "adm1",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.16,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "O38": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Turkey",
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.004,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "O39": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Texas"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "diseaseSubtype",
+   "top_n": 21,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.044,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "O40": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "California"
+   ],
+   "members": [],
+   "start": "2022-01-01",
+   "end": "2022-12-31",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "CQ1.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Bangladesh"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ1.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Bangladesh"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ1.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Bangladesh"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "adm2",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.0,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": false,
+    "group_by": true,
+    "top_n": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ1.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Bangladesh"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true,
+    "top_n": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ1.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Bangladesh"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": false,
+    "group_by": true,
+    "top_n": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ2.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation",
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Chemical Engineers",
+    "Civil Engineers",
+    "Electrical Engineers",
+    "Electronics Engineers",
+    "Engineering Professionals Not Elsewhere Classified",
+    "Environmental Engineers",
+    "Hot",
+    "Industrial and Production Engineers",
+    "Mechanical Engineers",
+    "Mining Engineers, Metallurgists and Related Professionals",
+    "Ships? Engineers",
+    "Telecommunications Engineers"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.042,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "CQ2.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation",
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Chemical Engineers",
+    "Civil Engineers",
+    "Electrical Engineers",
+    "Electronics Engineers",
+    "Engineering Professionals Not Elsewhere Classified",
+    "Environmental Engineers",
+    "Hot",
+    "Industrial and Production Engineers",
+    "Mechanical Engineers",
+    "Mining Engineers, Metallurgists and Related Professionals",
+    "Ships? Engineers",
+    "Telecommunications Engineers"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.078,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "CQ2.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "thermalSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "CQ2.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "profile",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Chemical Engineers",
+    "Civil Engineers",
+    "Electrical Engineers",
+    "Electronics Engineers",
+    "Engineering Professionals Not Elsewhere Classified",
+    "Environmental Engineers",
+    "Industrial and Production Engineers",
+    "Mechanical Engineers",
+    "Mining Engineers, Metallurgists and Related Professionals",
+    "Ships? Engineers",
+    "Telecommunications Engineers"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "minorOccupation",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.094,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "CQ2.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation",
+    "weather"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Chemical Engineers",
+    "Civil Engineers",
+    "Electrical Engineers",
+    "Electronics Engineers",
+    "Engineering Professionals Not Elsewhere Classified",
+    "Environmental Engineers",
+    "Hot",
+    "Industrial and Production Engineers",
+    "Mechanical Engineers",
+    "Mining Engineers, Metallurgists and Related Professionals",
+    "Ships? Engineers",
+    "Telecommunications Engineers"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.077,
+  "score": {
+   "outcome_ok": false,
+   "fields": {},
+   "plan_ok": false
+  }
+ },
+ "CQ3.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.028,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ3.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.044,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ3.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ3.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.072,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ3.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "comorbidity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "grain": "month",
+   "group_by": "diseaseSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.014,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ4.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan",
+    "Nonmetropolitan"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.129,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ4.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan",
+    "Nonmetropolitan"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": "day",
+   "group_by": "urbanicitySubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.139,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ4.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": "month",
+   "group_by": "urbanicitySubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ4.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Metroplitan",
+    "Nonmetropolitan"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.062,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ4.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "urbanicity"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "urbanicitySubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.004,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Agree to vaccinate if vaccines are available after one year",
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Neutral to vaccinate if vaccines are available after one year",
+    "Strongly Agree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available after one year"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.003,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.004,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ5.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Agree to  vaccinate if vaccines are available this week",
+    "Agree to vaccinate if vaccines are available after one year",
+    "Agree to vaccinate if vaccines are available anytime in 2021",
+    "Disagree  to vaccinate if vaccines are available this week",
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Disagree to vaccinate if vaccines are available anytime in 2021",
+    "Neutral  to vaccinate if vaccines are available this week",
+    "Neutral to vaccinate if vaccines are available after one year",
+    "Neutral to vaccinate if vaccines are available anytime in 2021",
+    "Strongly Agree  to vaccinate if vaccines are available anytime in 2021",
+    "Strongly Agree to vaccinate if vaccines are available after one year",
+    "Strongly Agree to vaccinate if vaccines are available this week",
+    "Strongly disagree  to vaccinate if vaccines are available this week",
+    "Strongly disagree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available anytime in 2021"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Agree to  vaccinate if vaccines are available this week",
+    "Agree to vaccinate if vaccines are available after one year",
+    "Agree to vaccinate if vaccines are available anytime in 2021",
+    "Disagree  to vaccinate if vaccines are available this week",
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Disagree to vaccinate if vaccines are available anytime in 2021",
+    "Neutral  to vaccinate if vaccines are available this week",
+    "Neutral to vaccinate if vaccines are available after one year",
+    "Neutral to vaccinate if vaccines are available anytime in 2021",
+    "Strongly Agree  to vaccinate if vaccines are available anytime in 2021",
+    "Strongly Agree to vaccinate if vaccines are available after one year",
+    "Strongly Agree to vaccinate if vaccines are available this week",
+    "Strongly disagree  to vaccinate if vaccines are available this week",
+    "Strongly disagree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available anytime in 2021"
+   ],
+   "start": "2021-01-01",
+   "end": "2022-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.028,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ5.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "vaccinehesitancy"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Agree to vaccinate if vaccines are available after one year",
+    "Disagree to vaccinate if vaccines are available after one year",
+    "Neutral to vaccinate if vaccines are available after one year",
+    "Strongly Agree to vaccinate if vaccines are available after one year",
+    "Strongly disagree to vaccinate if vaccines are available after one year"
+   ],
+   "start": "2021-01-01",
+   "end": "2022-12-31",
+   "grain": "day",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [
+    "Homelike"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [
+    "Home of decedent"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.004,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [
+    "Home of decedent"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "deathPlaceType",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.0,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ6.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [
+    "Homelike"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ6.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "placeofdeath"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [
+    "Homelike"
+   ],
+   "start": "2021-01-01",
+   "end": "2021-01-31",
+   "grain": "month",
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ7.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "thermalSubtype",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.168,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ7.2": {
+  "got": {
+   "outcome": "refuse",
+   "op": "breakdown",
+   "cuboids": [],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "thermalSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "\"Class\" matches 9 places: Cass County (Texas, United States); Cass County (Indiana, United States); Cass County (Nebraska, United States); Cass County (Missouri, United States); Cass County (Iowa, United States); Cass County (Minnesota, United States); Cass County (North Dakota, United States); Cass County (Michigan, United States). Which one do you mean? Add its state or country, e.g. \"Logan County, Ohio\"."
+  },
+  "seconds": 0.079,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ7.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "thermalSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.078,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ7.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.162,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": false,
+    "group_by": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ7.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "thermalSubtype",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.092,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ8.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "humidity",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.171,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ8.2": {
+  "got": {
+   "outcome": "refuse",
+   "op": "breakdown",
+   "cuboids": [],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "humidity",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "\"Class\" matches 9 places: Cass County (Texas, United States); Cass County (Indiana, United States); Cass County (Nebraska, United States); Cass County (Missouri, United States); Cass County (Iowa, United States); Cass County (Minnesota, United States); Cass County (North Dakota, United States); Cass County (Michigan, United States). Which one do you mean? Add its state or country, e.g. \"Logan County, Ohio\"."
+  },
+  "seconds": 0.08,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ8.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "humidity",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ8.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.159,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ8.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "day",
+   "group_by": "humidity",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.09,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": false,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ9.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "windspeed",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.173,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ9.2": {
+  "got": {
+   "outcome": "refuse",
+   "op": "breakdown",
+   "cuboids": [],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "windspeed",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "\"Class\" matches 9 places: Cass County (Texas, United States); Cass County (Indiana, United States); Cass County (Nebraska, United States); Cass County (Missouri, United States); Cass County (Iowa, United States); Cass County (Minnesota, United States); Cass County (North Dakota, United States); Cass County (Michigan, United States). Which one do you mean? Add its state or country, e.g. \"Logan County, Ohio\"."
+  },
+  "seconds": 0.171,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ9.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": null,
+   "group_by": "windspeed",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ9.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.256,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ9.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "day",
+   "group_by": "windspeed",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.094,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": false,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ10.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "precipitation",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.179,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ10.2": {
+  "got": {
+   "outcome": "refuse",
+   "op": "breakdown",
+   "cuboids": [],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "precipitation",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": "\"Class\" matches 9 places: Cass County (Texas, United States); Cass County (Indiana, United States); Cass County (Nebraska, United States); Cass County (Missouri, United States); Cass County (Iowa, United States); Cass County (Minnesota, United States); Cass County (North Dakota, United States); Cass County (Michigan, United States). Which one do you mean? Add its state or country, e.g. \"Logan County, Ohio\"."
+  },
+  "seconds": 0.08,
+  "score": {
+   "outcome_ok": false,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ10.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "precipitation",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.077,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ10.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-01-01",
+   "grain": "day",
+   "group_by": "adm2",
+   "top_n": 1,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.157,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": true,
+    "group_by": false
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ10.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "weather"
+   ],
+   "measure": "Confirmed",
+   "places": [
+    "Feni"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "day",
+   "group_by": "precipitation",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.093,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "places": true,
+    "start": true,
+    "end": false,
+    "group_by": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ11.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "airpollution"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.163,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ11.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ11.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "airpollution"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [
+    "Hazardous CO",
+    "Hazardous NO2",
+    "Hazardous O3",
+    "Hazardous PM10",
+    "Hazardous PM2.5",
+    "Hazardous SO2"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.079,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ11.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "trend",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [
+    "Asian"
+   ],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": "day",
+   "group_by": "adm1",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": false,
+    "measure": true,
+    "places": false,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ11.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "Asia"
+   ],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2020-12-31",
+   "grain": null,
+   "group_by": "continent",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": false,
+    "measure": true,
+    "places": true,
+    "start": true,
+    "end": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ12.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "month",
+   "group_by": "race",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": "month",
+   "group_by": "race",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "llm",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.028,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [
+    "United States"
+   ],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.014,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ12.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "breakdown",
+   "cuboids": [
+    "ethnicity"
+   ],
+   "measure": "Deaths",
+   "places": [],
+   "members": [],
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "grain": null,
+   "group_by": "race",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "start": true,
+    "end": true,
+    "group_by": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ13.1": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Health Associate Professionals",
+    "Health Professionals"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.001,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ13.2": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Health Professionals"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ13.3": {
+  "got": {
+   "outcome": "answer",
+   "op": "total",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Medical Doctors",
+    "Medical and Pharmaceutical Technicians"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.014,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": true,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true
+   },
+   "plan_ok": true
+  }
+ },
+ "CQ13.4": {
+  "got": {
+   "outcome": "answer",
+   "op": "compare",
+   "cuboids": [
+    "occupation"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [
+    "Medical Doctors",
+    "Medical and Pharmaceutical Technicians"
+   ],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "minorOccupation",
+   "top_n": null,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.042,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": true,
+    "measure": true,
+    "members_any": true
+   },
+   "plan_ok": false
+  }
+ },
+ "CQ13.5": {
+  "got": {
+   "outcome": "answer",
+   "op": "rank",
+   "cuboids": [
+    "spatiotemporal"
+   ],
+   "measure": "Confirmed",
+   "places": [],
+   "members": [],
+   "start": "2020-01-01",
+   "end": "2022-12-31",
+   "grain": null,
+   "group_by": "country",
+   "top_n": 10,
+   "per100k": false,
+   "nlu_source": "rules",
+   "followup": null,
+   "clarification": null
+  },
+  "seconds": 0.002,
+  "score": {
+   "outcome_ok": true,
+   "fields": {
+    "op": false,
+    "cuboids": false,
+    "measure": true,
+    "members_any": false
+   },
+   "plan_ok": false
+  }
+ },
+ "_meta": {
+  "llm": "replay",
+  "replay_misses": 13,
+  "at": "2026-12-20 15:52"
+ }
+}
