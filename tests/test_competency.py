@@ -70,8 +70,9 @@ def test_q2_us_engineers_deaths_2020_with_temperature_not_applied(bot, sparql):
         ?a1 ca:inCountry ?c . ?c ca:countryName "United States" }} }}""", deaths="float")
     a = bot.ask("What is the number of deaths among occupation Engineers in the United States in the year 2020 "
                 "at hot temperature?", None)
-    assert a.op == "total" and a.facts["total"] == oracle["deaths"][0] > 0
-    assert a.text.startswith("**Not applied:**") and "temperature" in a.text.split("\n")[0]
+    assert oracle["deaths"][0] > 0                       # the yearly total exists ...
+    # ... but the hot-day condition cannot be applied to yearly deaths: refused, never answered without it
+    assert a.clarification and "per year" in a.text and not a.table and "total" not in a.facts
 
 
 # Q3 -------------------------------------------------------------------------------------------------
@@ -260,7 +261,7 @@ def test_no_hot_day_is_a_true_zero_and_says_where_the_cases_fell(bot):
 def test_yearly_deaths_cannot_take_a_daily_condition(bot):
     a = bot.ask("What is the number of deaths among occupation Engineers in the United States in the year 2020 "
                 "at hot temperature?", None)
-    assert a.text.startswith("**Not applied:**") and "per year" in a.text.split("\n")[0]
+    assert a.clarification and "per year" in a.text and not a.table
 
 
 def test_as_well_is_not_a_county(bot):

@@ -92,6 +92,30 @@ class Catalog:
                if per.get(country, 0) > 0 and (dimension is None or self.level(lv).get("dimension") == dimension)]
         return sorted(out, key=lambda lv: -len(self.ancestors(lv)))
 
+    MAX_DEFAULT_GROUPS = 40
+
+    def level_chain(self, cuboid: str, level: str) -> list[str]:
+        """The hierarchy `level` belongs to inside `cuboid`, finest first: thermalType -> [thermalSubtype,
+        thermalType]; minorOccupation -> [individualOccupation, minorOccupation, submajorOccupation, ...]."""
+        C = self.cuboid(cuboid)
+        for b in sorted(C.get("other_levels", []), key=lambda x: -len(self.ancestors(x))):
+            chain = [b] + self.ancestors(b)
+            if level in chain:
+                return chain
+        return [level]
+
+    def default_level(self, cuboid: str, level: str, countries: list[str] | None = None) -> str:
+        """The level a split "by <dimension>" uses unless the user names another one: the FINEST level of
+        that hierarchy that every country asked records and that has at most MAX_DEFAULT_GROUPS members
+        (US occupations: 436 individual titles -> the 11 major groups; comorbidity: the 21 subtypes)."""
+        chain = self.level_chain(cuboid, level)
+        cs = countries or self.countries_with_data(cuboid)
+        usable = [lv for lv in chain if all(self.records(cuboid, lv, c) for c in cs)] or chain
+        for lv in usable:
+            if len(self.members_of(lv)) <= self.MAX_DEFAULT_GROUPS:
+                return lv
+        return usable[-1]
+
     # ---- data quality (mirror/audit.py; docs/DESIGN_V2.md §2.6)
     def quality(self, cuboid: str, measure: str, countries: list[str] | None = None) -> dict:
         """{'rule': single | max_is_total | contaminated, 'drop_values': bool, 'quarantine': bool} for a query on

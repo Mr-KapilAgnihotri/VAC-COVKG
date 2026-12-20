@@ -50,8 +50,10 @@ class Replay:
         self.dirty = False
 
     @staticmethod
-    def key(purpose: str, json_mode: bool, system: str, user: str) -> str:
-        return hashlib.sha256(f"{purpose}|{json_mode}|{system}|{user}".encode()).hexdigest()[:24]
+    def key(purpose: str, json_mode: bool, system: str, user: str, schema: dict | None = None) -> str:
+        from backend.llm import schema_tag, variant_tag
+        tag = schema_tag(schema) + variant_tag(purpose)
+        return hashlib.sha256(f"{purpose}|{json_mode}{tag}|{system}|{user}".encode()).hexdigest()[:24]
 
     def install(self) -> None:
         if self.mode == "off":
@@ -64,13 +66,14 @@ class Replay:
         real = L.LLM.complete
         rp = self
 
-        def complete(self_, system, user, purpose="narrate", json_mode=False, max_tokens=None, valid=None):
-            k = rp.key(purpose, json_mode, system, user)
+        def complete(self_, system, user, purpose="narrate", json_mode=False, max_tokens=None, valid=None, schema=None):
+            k = rp.key(purpose, json_mode, system, user, schema)
             if rp.mode == "replay":
                 if k not in rp.replies:
                     rp.misses += 1
                 return rp.replies.get(k)
-            text = real(self_, system, user, purpose=purpose, json_mode=json_mode, max_tokens=max_tokens, valid=valid)
+            text = real(self_, system, user, purpose=purpose, json_mode=json_mode, max_tokens=max_tokens, valid=valid,
+                        schema=schema)
             if text is not None:
                 rp.replies[k] = text
                 rp.dirty = True
@@ -98,7 +101,7 @@ def canonical(u) -> dict:
     p0 = plans[0] if plans else None
     cuboids = sorted({p.cuboid for p in plans} | {x["cuboid"] for p in plans for x in (p.across or [])}
                      | {x["cuboid"] for x in (s.get("across") or [])})
-    members = [m["name"] for m in s.get("members") or []]
+    members = [m["name"] for m in s.get("members") or []] + list(s.get("highlight") or [])   # "share of X": X
     members += [v for p in plans for x in (p.across or []) for v in x.get("values", [])]
     members += [v for p in plans for lv, vals in (p.filters or {}).items()
                 if lv not in ("country", "adm1", "adm2", "continent") for v in vals]
@@ -283,11 +286,67 @@ def _usage() -> dict:
     """Calls, replies per provider and tokens of this run (names and counts only)."""
     from backend.llm import get_llm
     st = get_llm().status()
-    return {"calls": st["calls"], "cache_hits": st["cache_hits"], "tokens": st["tokens"],
-            "replies": {p: v["replies"] for p, v in st["providers"].items()}}
+    out = {"calls": st["calls"], "cache_hits": st["cache_hits"], "tokens": st["tokens"],
+           "replies": {p: v["replies"] for p, v in st["providers"].items()}}
+    log = [c for c in get_llm().call_log if c.get("purpose") == "parse"]
+    if log:
+        import statistics
+        med = lambda k: statistics.median(c.get(k, 0) for c in log)          # noqa: E731
+        out["parse_latency"] = {"calls": len(log), "median_ms": med("ms"), "median_output_tokens": med("output"),
+                                "median_input_tokens": med("input"), "median_cache_read": med("cache_read"),
+                                "cache_hit_calls": sum(1 for c in log if c.get("cache_read")),
+                                "ms_per_output_token": round(sum(c["ms"] for c in log) /
+                                                             max(1, sum(c.get("output", 0) for c in log)), 2)}
+    return out
 
 
-def run_plan(llm_mode: str) -> dict:
+# ---------------------------------------------------------------- tuning / held-out split (phase D)
+# About 30% of the gold set is HELD OUT: prompt tuning looks only at the tuning split, and the held-out
+# split is scored once at the end, so the reported accuracy is not the accuracy of a prompt fitted to it.
+# Whole conversations and whole competency families (all 5 wordings of CQn) fall on one side, so no
+# wording of a held-out question is seen while tuning.
+HOLDOUT_TENTHS = 3
+
+
+def split_key(item: dict) -> str:
+    if item.get("thread"):
+        return "thread:" + item["thread"]
+    return item["id"].split(".")[0]                       # CQ7.3 -> CQ7
+
+
+def split_of(item: dict) -> str:
+    h = int(hashlib.sha256(("covkg-gold-split|" + split_key(item)).encode()).hexdigest(), 16)
+    return "holdout" if h % 10 < HOLDOUT_TENTHS else "tune"
+
+
+def summary(res: dict, failures: bool = True) -> str:
+    """Plan accuracy per split and group; failures are listed for the TUNING split only."""
+    from benchmarks.gold_set import SCORED
+    out = []
+    for sp in ("tune", "holdout"):
+        items = [x for x in SCORED if split_of(x) == sp and "score" in res.get(x["id"], {})]
+        ok = sum(res[x["id"]]["score"]["plan_ok"] for x in items)
+        by = {}
+        for x in items:
+            g = by.setdefault(x["group"], [0, 0])
+            g[0] += res[x["id"]]["score"]["plan_ok"]
+            g[1] += 1
+        out.append(f"{sp}: {ok}/{len(items)} plan right  " + "  ".join(f"{g} {a}/{b}" for g, (a, b) in sorted(by.items())))
+    if failures:
+        for x in SCORED:
+            r = res.get(x["id"], {})
+            if split_of(x) != "tune" or "score" not in r or r["score"]["plan_ok"]:
+                continue
+            bad = [f for f, v in r["score"]["fields"].items() if not v]
+            got = r["got"]
+            out.append(f"  {x['id']:7} want {x['expect'].get('outcome')}/{x['expect'].get('op')} got "
+                       f"{got.get('outcome')}/{got.get('op')} bad {bad}  {x['q'][:70]}")
+            if got.get("clarification"):
+                out.append(f"          refusal: {got['clarification'][:150]}")
+    return "\n".join(out)
+
+
+def run_plan(llm_mode: str, split: str = "all") -> dict:
     rp = Replay(llm_mode)
     rp.install()
     from backend.catalog import get_catalog
@@ -299,6 +358,8 @@ def run_plan(llm_mode: str) -> dict:
     linker = EntityLinker(cat)
     results = {}
     for thread in _threads(ALL):
+        if split != "all" and split_of(thread[0]) != split:
+            continue
         mem, sid = ConversationStore(), "gold"
         for item in thread:
             last = mem.last(sid) if item.get("thread") else None
@@ -316,7 +377,7 @@ def run_plan(llm_mode: str) -> dict:
                     {"outcome_ok": False, "fields": {}, "plan_ok": False}
             results[item["id"]] = rec
             rp.save()
-    results["_meta"] = {"llm": llm_mode, "replay_misses": rp.misses, "at": time.strftime("%Y-%m-%d %H:%M"),
+    results["_meta"] = {"llm": llm_mode, "split": split, "replay_misses": rp.misses, "at": time.strftime("%Y-%m-%d %H:%M"),
                         "llm_usage": _usage()}
     RESULTS["plan"].write_text(json.dumps(results, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     return results
@@ -521,7 +582,9 @@ def report(plan_paths: dict[str, Path] | None = None) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["plan", "full", "report"])
+    ap.add_argument("cmd", choices=["plan", "full", "report", "summary"])
+    ap.add_argument("--split", choices=["tune", "holdout", "all"], default="all",
+                    help="plan mode: which split to run (tune while tuning prompts; holdout once at the end)")
     ap.add_argument("--llm", choices=["off", "record", "replay"], default="off")
     ap.add_argument("--timeout", type=float, default=300)
     ap.add_argument("--fresh", action="store_true")
@@ -529,10 +592,14 @@ def main() -> None:
     a = ap.parse_args()
     if a.cmd == "plan":
         RESULTS["plan"] = Path(a.out) if a.out else ROOT / "data" / f"gold_plan_{'rules' if a.llm == 'off' else 'llm'}.json"
-        res = run_plan(a.llm)
+        res = run_plan(a.llm, a.split)
         sc = [v["score"] for k, v in res.items() if not k.startswith("_") and "score" in v]
         print(f"plan right: {sum(s['plan_ok'] for s in sc)}/{len(sc)}  (replay misses {res['_meta']['replay_misses']}) "
               f"LLM {res['_meta']['llm_usage']}")
+        print(summary(res, failures=a.split == "tune"))
+    elif a.cmd == "summary":
+        path = Path(a.out) if a.out else ROOT / "data" / "gold_plan_llm.json"
+        print(summary(json.loads(path.read_text(encoding="utf-8")), failures=False))
     elif a.cmd == "full":
         run_full(a.llm, a.timeout, a.fresh)
     else:
