@@ -42,6 +42,8 @@ LLM_MAX_TOKENS_PARSE = int(os.getenv("LLM_MAX_TOKENS_PARSE", "400"))
 LLM_MAX_TOKENS_NARRATE = int(os.getenv("LLM_MAX_TOKENS_NARRATE", "600"))
 # models that think before answering (Haiku 5.5 and later) count thinking in max_tokens: give them room
 LLM_MAX_TOKENS_THINKING = int(os.getenv("LLM_MAX_TOKENS_THINKING", "4096"))
+# parse calls: "adaptive" (the model may think first) or "disabled" (Haiku 5.5 accepts it at effort low)
+LLM_PARSE_THINKING = os.getenv("LLM_PARSE_THINKING", "adaptive").strip().lower()
 
 
 def use_llm() -> bool:

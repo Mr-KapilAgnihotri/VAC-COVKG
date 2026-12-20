@@ -51,8 +51,9 @@ class Replay:
 
     @staticmethod
     def key(purpose: str, json_mode: bool, system: str, user: str, schema: dict | None = None) -> str:
-        from backend.llm import schema_tag
-        return hashlib.sha256(f"{purpose}|{json_mode}{schema_tag(schema)}|{system}|{user}".encode()).hexdigest()[:24]
+        from backend.llm import schema_tag, variant_tag
+        tag = schema_tag(schema) + variant_tag(purpose)
+        return hashlib.sha256(f"{purpose}|{json_mode}{tag}|{system}|{user}".encode()).hexdigest()[:24]
 
     def install(self) -> None:
         if self.mode == "off":
@@ -285,8 +286,18 @@ def _usage() -> dict:
     """Calls, replies per provider and tokens of this run (names and counts only)."""
     from backend.llm import get_llm
     st = get_llm().status()
-    return {"calls": st["calls"], "cache_hits": st["cache_hits"], "tokens": st["tokens"],
-            "replies": {p: v["replies"] for p, v in st["providers"].items()}}
+    out = {"calls": st["calls"], "cache_hits": st["cache_hits"], "tokens": st["tokens"],
+           "replies": {p: v["replies"] for p, v in st["providers"].items()}}
+    log = [c for c in get_llm().call_log if c.get("purpose") == "parse"]
+    if log:
+        import statistics
+        med = lambda k: statistics.median(c.get(k, 0) for c in log)          # noqa: E731
+        out["parse_latency"] = {"calls": len(log), "median_ms": med("ms"), "median_output_tokens": med("output"),
+                                "median_input_tokens": med("input"), "median_cache_read": med("cache_read"),
+                                "cache_hit_calls": sum(1 for c in log if c.get("cache_read")),
+                                "ms_per_output_token": round(sum(c["ms"] for c in log) /
+                                                             max(1, sum(c.get("output", 0) for c in log)), 2)}
+    return out
 
 
 # ---------------------------------------------------------------- tuning / held-out split (phase D)

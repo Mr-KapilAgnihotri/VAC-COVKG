@@ -49,6 +49,11 @@ def schema_tag(schema: dict | None) -> str:
     return "|schema:" + hashlib.sha256(json.dumps(schema, sort_keys=True).encode()).hexdigest()[:16]
 
 
+def variant_tag(purpose: str) -> str:
+    """Request settings that change replies, for cache keys ('' for the defaults, so old keys stay valid)."""
+    return "|thinking:disabled" if purpose == "parse" and config.LLM_PARSE_THINKING == "disabled" else ""
+
+
 class AnswerCache:
     def __init__(self, path: Path):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -78,6 +83,8 @@ class LLM:
         self.tokens = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}
         self.last_error: str | None = None
         self.last_provider: str | None = None
+        self.call_log: list[dict] = []                     # per real call: ms, tokens, cache, stop reason
+        self._last_usage: dict = {}
         self._clients: dict = {}
         self._cache: AnswerCache | None = None
 
@@ -112,7 +119,8 @@ class LLM:
         return self._clients[provider]
 
     # ------------------------------------------------------------------ backends
-    def _anthropic(self, model: str, system: str, user: str, max_tokens: int, schema: dict | None = None) -> str | None:
+    def _anthropic(self, model: str, system: str, user: str, max_tokens: int, schema: dict | None = None,
+                   purpose: str = "parse") -> str | None:
         client = self._get_client("anthropic")
         kwargs = dict(model=model, max_tokens=max_tokens,
                       system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
@@ -122,6 +130,8 @@ class LLM:
             # thinking models: low effort for short routine answers, and room for the thinking itself
             out["effort"] = "low"
             kwargs["max_tokens"] = max(max_tokens, config.LLM_MAX_TOKENS_THINKING)
+        if purpose == "parse" and config.LLM_PARSE_THINKING == "disabled" and model.startswith(_EFFORT_MODELS):
+            kwargs["thinking"] = {"type": "disabled"}       # accepted at effort high or below
         if schema is not None:
             # native structured outputs: the reply is guaranteed to follow the schema (compiled grammar,
             # cached 24 h by the API while the schema's structure does not change)
@@ -133,6 +143,10 @@ class LLM:
         else:
             resp = client.messages.create(**kwargs)
         u = resp.usage
+        self._last_usage = {"input": u.input_tokens or 0, "output": u.output_tokens or 0,
+                            "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0,
+                            "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0,
+                            "stop": resp.stop_reason}
         self.tokens["input"] += u.input_tokens or 0
         self.tokens["output"] += u.output_tokens or 0
         self.tokens["cache_read"] += getattr(u, "cache_read_input_tokens", 0) or 0
@@ -165,6 +179,8 @@ class LLM:
             kwargs["response_format"] = {"type": "json_object"}
             resp = self._get_client("groq").chat.completions.create(**kwargs)
         if resp.usage:
+            self._last_usage = {"input": resp.usage.prompt_tokens or 0, "output": resp.usage.completion_tokens or 0,
+                                "cache_read": 0, "cache_write": 0, "stop": resp.choices[0].finish_reason}
             self.tokens["input"] += resp.usage.prompt_tokens or 0
             self.tokens["output"] += resp.usage.completion_tokens or 0
         return (resp.choices[0].message.content or "").strip() or None
@@ -179,7 +195,7 @@ class LLM:
         max_tokens = max_tokens or (config.LLM_MAX_TOKENS_NARRATE if purpose == "narrate" else config.LLM_MAX_TOKENS_PARSE)
         chain = [p for p in self.providers if p in config.providers_with_keys()]
         models = [f"{p}:{self._model(purpose, p)}" for p in chain]
-        tag = schema_tag(schema)
+        tag = schema_tag(schema) + variant_tag(purpose)
         key = hashlib.sha256(f"{'>'.join(models)}|{purpose}|{json_mode}{tag}|{system}|{user}".encode()).hexdigest()
         if self._cache is None:
             self._cache = AnswerCache(config.LLM_CACHE_PATH)
@@ -191,10 +207,16 @@ class LLM:
             model = self._model(purpose, p)
             t0 = time.perf_counter()
             try:
-                text = (self._anthropic(model, system, user, max_tokens, schema) if p == "anthropic"
+                self._last_usage = {}
+                text = (self._anthropic(model, system, user, max_tokens, schema, purpose) if p == "anthropic"
                         else self._groq(model, system, user, max_tokens, json_mode, schema))
                 self.calls += 1
-                log.info("LLM %s call (%s) %.0f ms", purpose, model, (time.perf_counter() - t0) * 1000)
+                ms = (time.perf_counter() - t0) * 1000
+                # per-call timing, for the latency question (what drives parse time: output and thinking
+                # tokens, cache hits, provider)
+                self.call_log.append({"provider": p, "model": model, "purpose": purpose, "ms": round(ms),
+                                      **self._last_usage})
+                log.info("LLM %s call (%s) %.0f ms %s", purpose, model, ms, self._last_usage)
             except Exception as exc:  # noqa: BLE001  any API/network failure -> the next provider
                 self.last_error = f"{p}: {exc.__class__.__name__}: {str(exc)[:200]}"
                 log.warning("LLM unavailable: %s", self.last_error)

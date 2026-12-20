@@ -87,6 +87,8 @@ def plan_schema(cat: Catalog) -> dict:
         "output_hint": {"type": "string", "enum": ["auto", "text", "chart"]},
         "why": {"type": "boolean"},
         "sum_overlapping": {"type": "boolean"},
+        "include_population": {"type": "boolean"},
+        "level_choice": {"type": "string", "enum": ["default", "as_named"]},
     }
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
@@ -124,6 +126,10 @@ FIELDS
   not spelling: synonyms, plurals, colloquial words and broader words all map ("lung cancer" -> "Malignant
   neoplasms"; "cops" -> "Protective Services Workers"; "teachers" -> "Teaching Professionals", the parent member
   that covers them; "on windy days" -> "Moderate Wind", "Strong Wind").
+  Prefer the MOST SPECIFIC members that match the phrase exactly in meaning ("scorching" -> the hottest thermal
+  subtype class, not a broad type). A GROUP OF PEOPLE described by field or kind ("lawyers", "factory workers",
+  "people in teaching") is always one or more ISCO group members (major, sub-major or minor), never a list of
+  individual job titles; an individual occupation only when the user names that one job.
   When the question asks WHICH member of a dimension is highest or how a dimension splits ("which humidity class",
   "by disease", "comorbidity mentions"), do NOT list its members: set group_by to that level instead.
 - unmatched_terms: a restricting phrase only if NO member is close in meaning (CovKG has no age, sex, vaccination
@@ -144,25 +150,32 @@ FIELDS
 - why: true if the user asks why something happened.
 - sum_overlapping: true ONLY if the user explicitly asks to add up, sum or combine several categories into one
   number of people; asking to see categories, or their counts, is false.
+- include_population: true if the user also wants population figures shown (population is an extra output,
+  never a filter and never an unmatched term).
+- level_choice: as_named only if the user explicitly names the level of a split ("by major occupation group",
+  "by individual occupation", "by disease type"); default otherwise (the system then picks the catalog's
+  default level for that dimension).
 - followup_mode: refine if a previous plan is given and the question continues it; then return the COMPLETE plan,
   carrying over everything the new question does not change. new otherwise.
 
 EXAMPLES (illustrative only)
 Q: Which five Polish provinces had the fewest deaths in March 2021?
-{{"intent":"rank","followup_mode":"new","datasets":["spatiotemporal"],"measure":"Deaths","places":["Poland"],"members":[],"unmatched_terms":[],"start":"2021-03-01","end":"2021-03-31","grain":"auto","group_by":"adm1","top_n":5,"order":"asc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false}}
+{{"intent":"rank","followup_mode":"new","datasets":["spatiotemporal"],"measure":"Deaths","places":["Poland"],"members":[],"unmatched_terms":[],"start":"2021-03-01","end":"2021-03-31","grain":"auto","group_by":"adm1","top_n":5,"order":"asc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false,"include_population":false,"level_choice":"default"}}
 Q: How did infections in Croatia evolve during winter 2020?
-{{"intent":"trend","followup_mode":"new","datasets":["spatiotemporal"],"measure":"Confirmed","places":["Croatia"],"members":[],"unmatched_terms":[],"start":"2020-12-01","end":"2021-02-28","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false}}
+{{"intent":"trend","followup_mode":"new","datasets":["spatiotemporal"],"measure":"Confirmed","places":["Croatia"],"members":[],"unmatched_terms":[],"start":"2020-12-01","end":"2021-02-28","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false,"include_population":false,"level_choice":"default"}}
 Q: Cases among teachers in Slovakia on windy days?
-{{"intent":"total","followup_mode":"new","datasets":["occupation","weather"],"measure":"Confirmed","places":["Slovakia"],"members":["Teaching Professionals","Strong Wind"],"unmatched_terms":[],"start":"","end":"","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false}}
+{{"intent":"total","followup_mode":"new","datasets":["occupation","weather"],"measure":"Confirmed","places":["Slovakia"],"members":["Teaching Professionals","Strong Wind"],"unmatched_terms":[],"start":"","end":"","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false,"include_population":false,"level_choice":"default"}}
 Q: Deaths of vaccinated pensioners in Greece, just the number please.
-{{"intent":"total","followup_mode":"new","datasets":["spatiotemporal"],"measure":"Deaths","places":["Greece"],"members":[],"unmatched_terms":["vaccinated pensioners"],"start":"","end":"","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":false,"output_hint":"text","why":false,"sum_overlapping":false}}
+{{"intent":"total","followup_mode":"new","datasets":["spatiotemporal"],"measure":"Deaths","places":["Greece"],"members":[],"unmatched_terms":["vaccinated pensioners"],"start":"","end":"","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":false,"output_hint":"text","why":false,"sum_overlapping":false,"include_population":false,"level_choice":"default"}}
 Q: Do humid weeks go together with more cases across Swedish counties in 2021?
-{{"intent":"correlate","followup_mode":"new","datasets":["weather","spatiotemporal"],"measure":"Confirmed","places":["Sweden"],"members":[],"unmatched_terms":[],"start":"2021-01-01","end":"2021-12-31","grain":"auto","group_by":"adm1","top_n":0,"order":"desc","per_100k":true,"output_hint":"auto","why":false,"sum_overlapping":false}}
+{{"intent":"correlate","followup_mode":"new","datasets":["weather","spatiotemporal"],"measure":"Confirmed","places":["Sweden"],"members":[],"unmatched_terms":[],"start":"2021-01-01","end":"2021-12-31","grain":"auto","group_by":"adm1","top_n":0,"order":"desc","per_100k":true,"output_hint":"auto","why":false,"sum_overlapping":false,"include_population":false,"level_choice":"default"}}
 Q: Which periods does the Swedish weather data cover?
-{{"intent":"catalog","followup_mode":"new","datasets":["weather"],"measure":"unspecified","places":["Sweden"],"members":[],"unmatched_terms":[],"start":"","end":"","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false}}
+{{"intent":"catalog","followup_mode":"new","datasets":["weather"],"measure":"unspecified","places":["Sweden"],"members":[],"unmatched_terms":[],"start":"","end":"","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false,"include_population":false,"level_choice":"default"}}
+Q: Which Indian state had the most deaths in May 2021, and how many people live there?
+{{"intent":"rank","followup_mode":"new","datasets":["spatiotemporal"],"measure":"Deaths","places":["India"],"members":[],"unmatched_terms":[],"start":"2021-05-01","end":"2021-05-31","grain":"auto","group_by":"adm1","top_n":1,"order":"desc","per_100k":false,"output_hint":"auto","why":false,"sum_overlapping":false,"include_population":true,"level_choice":"default"}}
 Previous plan: {{"intent":"trend","datasets":["spatiotemporal"],"measure":"Confirmed","places":["Croatia"],"start":"2020-12-01","end":"2021-02-28", ...}}
 Q: and the deaths per 100k?
-{{"intent":"trend","followup_mode":"refine","datasets":["spatiotemporal"],"measure":"Deaths","places":["Croatia"],"members":[],"unmatched_terms":[],"start":"2020-12-01","end":"2021-02-28","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":true,"output_hint":"auto","why":false,"sum_overlapping":false}}"""
+{{"intent":"trend","followup_mode":"refine","datasets":["spatiotemporal"],"measure":"Deaths","places":["Croatia"],"members":[],"unmatched_terms":[],"start":"2020-12-01","end":"2021-02-28","grain":"auto","group_by":"none","top_n":0,"order":"desc","per_100k":true,"output_hint":"auto","why":false,"sum_overlapping":false,"include_population":false,"level_choice":"default"}}"""
 
 
 def _coverage_line(cat: Catalog, key: str) -> str:
@@ -502,6 +515,22 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker) -> tupl
                           f"category's count, or the share of COVID deaths mentioning a condition.",
                           status="overlapping_sum")
 
+    # ---- the level of a split: the catalog's default for that dimension unless the user named one
+    if group_by and group_by not in GEO_LEVELS and js["level_choice"] == "default":
+        gc = _cuboid_of_level(cat, group_by, [subject] + [a["cuboid"] for a in across])
+        if gc:
+            d = cat.default_level(gc, group_by, countries or None)
+            if d != group_by:
+                for a in across:
+                    if a.get("group") and a["level"] == group_by:
+                        a["level"] = d
+                group_by = d
+
+    # ---- a group of workers is ISCO groups, never an ad-hoc list of job titles (a partial list undercounts)
+    filters_here, collapsed = _isco_groups(filters_here, cat)
+    if collapsed:
+        notes.append(collapsed)
+
     # ---- slots
     op = intent
     highlight = []
@@ -514,13 +543,43 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker) -> tupl
         "op": op, "cuboid": subject, "measure": measure, "measures": measures, "group_by": group_by,
         "series_by": None, "places": places, "members": filters_here, "start": start, "end": end, "grain": grain,
         "order": js["order"], "top_n": top_n, "highlight": highlight, "unmet": [], "across": across,
-        "ratio": None, "want_population": js["per_100k"], "ambiguous": ambiguous,
+        "ratio": None, "want_population": js["per_100k"] or js["include_population"], "ambiguous": ambiguous,
         "per100k": js["per_100k"], "datasets": datasets or [subject],
         "output": "text" if js["output_hint"] == "text" else None, "why": js["why"],
     })
     if js["per_100k"]:
         notes.append("rates per 100,000 people were asked for")
     return slots, notes, None
+
+
+ISCO_LIST_LIMIT = 3          # up to 3 named job titles stay as asked; more is a group described by its jobs
+
+
+def _isco_groups(members: list[dict], cat: Catalog) -> tuple[list[dict], str | None]:
+    """More than ISCO_LIST_LIMIT individual occupations -> the ISCO groups that contain them: the sub-major
+    groups if the titles span at most 3 of them, else their minor groups. Said in a note."""
+    jobs = [m for m in members if m["level"] == "individualOccupation"]
+    if len(jobs) <= ISCO_LIST_LIMIT:
+        return members, None
+    by_iri = {m["iri"]: m for m in cat.members}
+    by_name = {}
+    for m in cat.members_of("individualOccupation"):
+        by_name.setdefault(fold(re.sub(r"\s+", " ", m["name"])), m)
+
+    def parent_at(m: dict, level: str) -> dict | None:
+        x = by_name.get(fold(re.sub(r"\s+", " ", m["name"])))
+        while x is not None and x["level"] != level:
+            x = by_iri.get(x.get("parent"))
+        return x
+
+    for level in ("submajorOccupation", "minorOccupation"):
+        groups = {g["name"]: g for g in (parent_at(j, level) for j in jobs) if g}
+        if groups and (len(groups) <= 3 or level == "minorOccupation"):
+            rest = [m for m in members if m["level"] != "individualOccupation"]
+            picked = [{"level": level, "name": g["name"], "iri": g["iri"], "path": [g["name"]]} for g in groups.values()]
+            return rest + picked, (f"{len(jobs)} job titles were read as the ISCO group"
+                                   f"{'s' if len(groups) > 1 else ''} that contain them: {', '.join(groups)}")
+    return members, None
 
 
 def _ent(e) -> dict:

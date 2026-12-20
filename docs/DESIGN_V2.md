@@ -346,6 +346,7 @@ like the US; the denominator for "% of deaths mentioning X" is the CDC place-of-
 - No silent filter drops: a restriction that cannot be applied refuses the question; "Not applied" partial answers are gone.
 - Plan accuracy 95/105 (baseline 49): tuning split 71/74, held-out split 24/31; paraphrase + multi-turn 23/25 (bar 95%).
 - About $0.14 in Haiku credits.
+- Second pass: `include_population`, catalog default levels, ISCO groups enforced for groups of workers, a latency log. Tuning split 74/74. A fresh blind hold-out from the owner comes next.
 
 Phase 0 comes first because it is a known wrong answer in today's system. Phase A comes next so every later phase is measured against a baseline.
 

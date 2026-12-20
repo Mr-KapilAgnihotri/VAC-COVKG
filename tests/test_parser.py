@@ -25,7 +25,7 @@ def plan(**kw) -> dict:
     base = {"intent": "total", "followup_mode": "new", "datasets": ["spatiotemporal"], "measure": "unspecified",
             "places": [], "members": [], "unmatched_terms": [], "start": "", "end": "", "grain": "auto",
             "group_by": "none", "top_n": 0, "order": "desc", "per_100k": False, "output_hint": "auto", "why": False,
-            "sum_overlapping": False}
+            "sum_overlapping": False, "include_population": False, "level_choice": "default"}
     base.update(kw)
     return base
 
@@ -159,3 +159,49 @@ def test_align_builds_one_plan_per_data_set(cat, linker):
                             cat, linker)
     assert refusal is None
     assert [p.cuboid for p in parser.align_plans(slots, cat)] == ["ethnicity", "weather"]
+
+
+# ---------------------------------------------------------------- population, levels, ISCO groups
+def test_population_is_an_extra_output_not_a_filter(cat, linker):
+    slots, _, refusal = run(plan(intent="rank", measure="Confirmed", places=["Bangladesh"], group_by="adm2", top_n=1,
+                                 start="2021-01-01", end="2021-01-01", include_population=True), cat, linker)
+    assert refusal is None and slots["want_population"] and not slots["per100k"]
+
+
+def test_split_uses_the_catalog_default_level(cat, linker):
+    # the model chose the coarse type; the user did not name a level -> the finest recorded level
+    slots, _, refusal = run(plan(intent="rank", datasets=["weather"], measure="Confirmed", places=["Feni"],
+                                 group_by="thermalType", top_n=1, start="2021-01-01", end="2021-01-01"), cat, linker)
+    assert refusal is None and slots["group_by"] == "thermalSubtype"
+    slots, _, _ = run(plan(intent="breakdown", datasets=["comorbidity"], measure="Deaths", places=["Texas"],
+                           group_by="diseaseType"), cat, linker)
+    assert slots["group_by"] == "diseaseSubtype"
+
+
+def test_a_named_level_is_kept(cat, linker):
+    slots, _, _ = run(plan(intent="breakdown", datasets=["comorbidity"], measure="Deaths", places=["Texas"],
+                           group_by="diseaseType", level_choice="as_named"), cat, linker)
+    assert slots["group_by"] == "diseaseType"
+
+
+def test_us_occupation_default_is_a_readable_isco_level(cat):
+    # 436 individual titles would be unreadable bars: the default is the finest level with <= 40 groups
+    assert cat.default_level("occupation", "individualOccupation", ["United States"]) == "majorOccupation"
+    assert cat.default_level("occupation", "individualOccupation", ["Turkey"]) == "majorOccupation"
+
+
+def test_a_list_of_job_titles_becomes_isco_groups(cat, linker):
+    jobs = ["Nursing Professionals", "Generalist Medical Practitioners", "Ambulance Workers", "Medical Assistants",
+            "Health Care Assistants"]
+    slots, notes, refusal = run(plan(datasets=["occupation"], measure="Deaths", places=["United States"], members=jobs,
+                                     start="2020-01-01", end="2020-12-31"), cat, linker)
+    assert refusal is None
+    names = {m["name"] for m in slots["members"]}
+    assert names <= {"Health Professionals", "Health Associate Professionals", "Personal Care Workers"}
+    assert "Health Professionals" in names and any("ISCO group" in n for n in notes)
+
+
+def test_a_few_named_jobs_stay_as_asked(cat, linker):
+    slots, _, _ = run(plan(datasets=["occupation"], measure="Deaths", places=["United States"],
+                           members=["Nursing Professionals", "Ambulance Workers"]), cat, linker)
+    assert {m["level"] for m in slots["members"]} == {"individualOccupation"}

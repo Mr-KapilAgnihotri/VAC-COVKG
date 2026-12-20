@@ -53,3 +53,34 @@
 4. **"Urban vs rural: which had more"** was read as a ranking, not a comparison (CQ4.2).
 
 Fixing 1 and 2 is general work. After that, the hold-out needs fresh questions, because the current hold-out failures have now been seen.
+
+## Second pass (20 Dec 2026): the gaps fixed before a fresh blind hold-out
+The fixes were tuned on the tuning split only. The old hold-out was not re-run: its failures have been seen, so it no longer counts as blind. The owner is writing a fresh hold-out set for the exit-bar run.
+
+1. **Population.**
+   - New schema field: `include_population: boolean`. Population is an extra output, never a filter, so it no longer shows up as an unmatched term.
+   - New schema field: `level_choice: "default" | "as_named"`.
+   - The schema still has 0 optional and 0 union fields.
+2. **Category level.**
+   - When the user names no level, a split uses the catalog's default level, `Catalog.default_level`. That is the finest level in the dimension's hierarchy that every country asked about records, and that has at most 40 members. Examples: comorbidity uses the 21 disease subtypes; temperature uses the thermal subtype; US occupations use the 11 ISCO major groups, not 436 job titles.
+   - A level the user names ("by disease type") is kept.
+   - For members, the prompt asks for the most specific match in meaning ("scorching" means the hottest thermal subtype).
+3. **"Healthcare workers": the gold set stays strict.**
+   - US occupations do roll up to ISCO groups in CovKG (individual → minor → sub-major → major group), so selecting the ISCO group is required.
+   - The prompt asks for ISCO group members whenever a group of people is described.
+   - The resolver enforces it: more than three individual job titles are replaced by the ISCO groups that contain them. These are the sub-major groups when the titles span at most three of them, otherwise the minor groups. The answer says so in a note.
+   - Up to three named jobs stay exactly as asked.
+4. **Latency (per-call log in `LLM.call_log`, summarised in `_meta.llm_usage.parse_latency`).**
+   - There is exactly one LLM call per question.
+   - The prompt cache hits on 75 of 76 calls, with about 16.5k tokens read from cache per call. Uncached input is only about 35 tokens.
+   - Time tracks output tokens: about 500 per question at the median, of which the JSON plan is about 170 and the rest is thinking. Each output token takes about 5.5 ms.
+   - The easy speedup is to turn thinking off (`LLM_PARSE_THINKING=disabled`). It was measured on the tuning split:
+
+| Parse thinking | Median parse | Median output tokens | Tuning split |
+|---|---|---|---|
+| adaptive (kept) | 2.67 s | 500 | **74 / 74** |
+| disabled | 1.27 s | 172 | 64 / 74 |
+
+Turning thinking off halves the latency but costs ten plans, so thinking stays on. For speed, the user interface can instead show progress while the parser works (phase F).
+
+Tuning split after these fixes: **74/74** (`data/gold_plan_d2_tune.json`). Cost of this pass: about $0.05.
