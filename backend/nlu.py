@@ -506,6 +506,27 @@ def _finalize_one(slots: dict, cat: Catalog, notes: list) -> tuple[list[CubePlan
 
     op = s["op"]
     plans = []
+    if s.get("ratio"):
+        # numerator and denominator answer counts, divided in the answer (shares of survey respondents):
+        # per place for rankings, totals and profiles; per time step for trends
+        r = s["ratio"]
+        out = []
+        for names in (r["num"], r["den"]):
+            fs = copy.deepcopy(filters)
+            fs[r["level"]] = names
+            for p in places:
+                place_filter(fs, p)
+            if op == "trend":
+                out.append(CubePlan(op="trend", cuboid=s["cuboid"], measure=s["measure"],
+                                    series_by=places[0]["level"] if len(places) > 1 else None, filters=fs,
+                                    time=TimeSpec(s["start"], s["end"], s.get("grain")
+                                                  or default_grain(s["start"], s["end"], C["time_level"]))))
+            else:
+                g = s.get("group_by")
+                level = g if g in GEO_LEVELS else (places[0]["level"] if places else "country")
+                out.append(CubePlan(op="rank", cuboid=s["cuboid"], measure=s["measure"], group_by=level, filters=fs,
+                                    time=TimeSpec(s["start"], s["end"])))
+        return out, None
     if op in ("trend", "profile"):
         series = s.get("series_by")
         levels = {p["level"] for p in places}
@@ -538,19 +559,6 @@ def _finalize_one(slots: dict, cat: Catalog, notes: list) -> tuple[list[CubePlan
             place_filter(fs, p)
         return [CubePlan(op="rank", cuboid=s["cuboid"], measure=s["measure"], group_by=level, filters=fs,
                          time=TimeSpec(s["start"], s["end"]))], None
-    if s.get("ratio"):
-        # numerator and denominator per place; the answer divides them (respondent shares)
-        r = s["ratio"]
-        level = group_by if group_by in GEO_LEVELS else "country"
-        out = []
-        for names in (r["num"], r["den"]):
-            fs = copy.deepcopy(filters)
-            fs[r["level"]] = names
-            for p in places:
-                place_filter(fs, p)
-            out.append(CubePlan(op="rank", cuboid=s["cuboid"], measure=s["measure"], group_by=level, filters=fs,
-                                time=TimeSpec(s["start"], s["end"])))
-        return out, None
     if op == "compare":
         levels = {p["level"] for p in places}
         if len(levels) > 1:                       # places at different levels: one plan per place
@@ -560,7 +568,9 @@ def _finalize_one(slots: dict, cat: Catalog, notes: list) -> tuple[list[CubePlan
                 plans.append(CubePlan(op="rank", cuboid=s["cuboid"], measure=s["measure"], group_by=p["level"],
                                       filters=f2, time=TimeSpec(s["start"], s["end"])))
             return plans, None
-        group_by = group_by if group_by in levels or not places else places[0]["level"]
+        # a split by categories ("urban vs rural in the US") is kept; otherwise the places are compared
+        group_by = group_by if (group_by in levels or not places or (group_by and group_by not in GEO_LEVELS)) \
+            else places[0]["level"]
     if not group_by:                              # rank/share: one level below the place named
         if len(places) == 1 and places[0]["level"] in ("continent", "country", "adm1"):
             group_by = {"continent": "country", "country": "adm1", "adm1": "adm2"}[places[0]["level"]]
@@ -703,7 +713,7 @@ def _llm_understand(question: str, linker: EntityLinker, cat: Catalog, last, not
     js = parser.parse(question, cat, last)
     if js is None:
         return None
-    slots, pnotes, refusal = parser.resolve(js, question, cat, linker)
+    slots, pnotes, refusal = parser.resolve(js, question, cat, linker, last)
     op = slots.get("op") or js["intent"]
     u = Understanding(op, slots, explicit=sorted(k for k in slots if k != "llm_plan"), notes=notes + pnotes,
                       nlu_source="llm")

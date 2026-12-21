@@ -30,9 +30,9 @@ def plan(**kw) -> dict:
     return base
 
 
-def run(js, cat, linker):
+def run(js, cat, linker, question=None, last=None):
     assert parser._well_formed(js, cat)
-    return parser.resolve(js, "q", cat, linker)
+    return parser.resolve(js, question or "question about " + ", ".join(js["places"]), cat, linker, last)
 
 
 # ---------------------------------------------------------------- schema
@@ -205,3 +205,122 @@ def test_a_few_named_jobs_stay_as_asked(cat, linker):
     slots, _, _ = run(plan(datasets=["occupation"], measure="Deaths", places=["United States"],
                            members=["Nursing Professionals", "Ambulance Workers"]), cat, linker)
     assert {m["level"] for m in slots["members"]} == {"individualOccupation"}
+
+
+# ---------------------------------------------------------------- Q4: compared categories are split, not summed
+def test_compared_categories_are_split(cat, linker):
+    slots, _, refusal = run(plan(intent="compare", datasets=["urbanicity"], measure="Confirmed",
+                                 places=["United States"], members=["Metroplitan", "Nonmetropolitan"]), cat, linker,
+                            "How many confirmed cases are in urban areas compared to rural areas in the United States?")
+    assert refusal is None and slots["group_by"] == "urbanicityType"
+    plans, clar = finalize(slots, cat, [])
+    assert clar is None and plans[0].group_by == "urbanicityType"
+    assert plans[0].filters["urbanicityType"] == ["Metroplitan", "Nonmetropolitan"]
+
+
+def test_a_plain_total_over_two_categories_still_sums(cat, linker):
+    slots, _, _ = run(plan(intent="total", datasets=["spatiotemporal", "weather"], measure="Confirmed",
+                           places=["Ohio"], members=["Slight precipitation", "High"]), cat, linker,
+                      "total cases in Ohio on slightly rainy and very rainy days")
+    assert slots["op"] == "total" and slots["group_by"] is None
+
+
+def test_vs_splits_even_a_total(cat, linker):
+    slots, _, _ = run(plan(intent="total", datasets=["urbanicity"], measure="Confirmed", places=["United States"],
+                           members=["Metroplitan", "Nonmetropolitan"]), cat, linker, "metro vs non-metro cases USA")
+    assert slots["op"] == "compare" and slots["group_by"] == "urbanicityType"
+
+
+# ---------------------------------------------------------------- Q5: hesitancy is a share of respondents
+STRONG_YEAR = "Strongly disagree to vaccinate if vaccines are available after one year"
+
+
+def test_hesitancy_rank_is_a_share_of_respondents(cat, linker):
+    slots, _, _ = run(plan(intent="rank", datasets=["vaccinehesitancy"], group_by="country", members=[STRONG_YEAR]),
+                      cat, linker, "Which countries have the strongest vaccine hesitancy for vaccines available "
+                                   "after one year?")
+    r = slots["ratio"]
+    assert r and r["num"] == [STRONG_YEAR] and "Did not respond" not in " ".join(r["den"])
+    assert all("after one year" in d for d in r["den"])
+    plans, _ = finalize(slots, cat, [])
+    assert [p.op for p in plans] == ["rank", "rank"] and plans[0].group_by == "country"
+
+
+def test_hesitancy_single_country_and_trend_use_shares(cat, linker):
+    for intent in ("total", "profile", "trend"):
+        slots, _, _ = run(plan(intent=intent, datasets=["vaccinehesitancy"], places=["Denmark"],
+                               start="2021-01-01", end="2021-04-30"), cat, linker, "How hesitant were Danes in 2021?")
+        assert slots["ratio"], intent
+        plans, _ = finalize(slots, cat, [])
+        assert len(plans) == 2 and plans[0].op == ("trend" if intent == "trend" else "rank")
+
+
+def test_hesitancy_split_by_answer_is_shown_as_percent(cat, linker):
+    slots, _, _ = run(plan(intent="breakdown", datasets=["vaccinehesitancy"], places=["Denmark"],
+                           group_by="hesitancyScore"), cat, linker, "hesitancy answers in Denmark")
+    assert slots["op"] == "share" and slots["ratio"] is None
+
+
+def test_raw_respondent_counts_only_when_asked(cat, linker):
+    slots, _, _ = run(plan(intent="rank", datasets=["vaccinehesitancy"], group_by="country", members=[STRONG_YEAR]),
+                      cat, linker, "Number of respondents who strongly disagree, by country")
+    assert slots["ratio"] is None
+
+
+# ---------------------------------------------------------------- Q13: places must come from the user's words
+def test_an_invented_place_is_dropped_and_coverage_is_noted(cat, linker):
+    slots, notes, refusal = run(plan(datasets=["occupation"], measure="Confirmed", places=["United States"],
+                                     members=["Health Professionals", "Health Associate Professionals"]), cat, linker,
+                                "What is the total number of confirmed cases in medical professions?")
+    assert refusal is None and slots["places"] == []
+    assert any("not named" in n for n in notes)
+    note = slots["scope_note"]
+    assert note.startswith("Answered for Slovakia") and "United States" in note and "no cases" in note
+    assert "Turkey" in note and "major" in note
+
+
+def test_invented_us_on_a_us_only_data_set_resolves_cleanly(cat, linker):
+    slots, _, refusal = run(plan(intent="rank", datasets=["ethnicity"], measure="Deaths", places=["United States"],
+                                 group_by="race", top_n=1, start="2021-01-01", end="2021-12-31"), cat, linker,
+                            "Which race has the most deaths in 2021?")
+    assert refusal is None and slots["places"] == [] and not slots.get("scope_note")
+    plans, clar = finalize(slots, cat, [])
+    assert clar is None and plans[0].group_by == "race"
+
+
+@pytest.mark.parametrize("question,place", [
+    ("total covid deahs in TX in Jan 2021", "Texas"),
+    ("Compare daily cases in NL and Germany", "Netherlands"),
+    ("Which five Polish provinces had the fewest deaths?", "Poland"),
+    ("Name the Bangladeshi district with the most cases", "Bangladesh"),
+    ("cases in Bavria in May 2020", "Bavaria"),
+])
+def test_codes_adjectives_and_typos_are_grounded(cat, linker, question, place):
+    slots, _, refusal = run(plan(places=[place]), cat, linker, question)
+    assert refusal is None and [p["name"] for p in slots["places"]] == [place]
+
+
+def test_a_refine_keeps_the_previous_places(cat, linker):
+    class Last:
+        question = "cases in Croatia in winter 2020"
+        slots = {"places": [{"level": "country", "name": "Croatia", "iri": None, "path": ["Croatia", "Europe"]}]}
+    slots, _, _ = run(plan(followup_mode="refine", places=["Croatia"], measure="Deaths"), cat, linker,
+                      "and the deaths?", Last())
+    assert [p["name"] for p in slots["places"]] == ["Croatia"]
+
+
+def test_a_name_at_two_levels_follows_the_other_members(cat, linker):
+    # "Paramedical Practitioners" is an ISCO minor group and a job title: with other minor groups, the group
+    slots, _, refusal = run(plan(datasets=["occupation"], measure="Confirmed",
+                                 members=["Medical Doctors", "Nursing and Midwifery Professionals",
+                                          "Paramedical Practitioners"]), cat, linker, "cases in medical professions")
+    assert refusal is None and {m["level"] for m in slots["members"]} == {"minorOccupation"}
+
+
+def test_an_explicit_by_country_is_not_replaced_by_a_list_of_answers(cat, linker):
+    answers = [a for a in (m["name"] for m in cat.members_of("hesitancyScore")) if "after one year" in a]
+    slots, _, _ = run(plan(intent="rank", datasets=["vaccinehesitancy"], group_by="country", members=answers),
+                      cat, linker, "Where were people most reluctant to take a vaccine available in a year?")
+    assert slots["group_by"] == "country" and slots["ratio"]
+    assert not any("Did not respond" in n for n in slots["ratio"]["num"])
+    assert all(m["level"] not in ("hesitancyScore",) for m in slots["members"])

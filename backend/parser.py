@@ -307,7 +307,7 @@ def _mword(m: str) -> str:
     return "cases" if m == "Confirmed" else "deaths"
 
 
-def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker) -> tuple[dict, list[str], dict | None]:
+def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker, last=None) -> tuple[dict, list[str], dict | None]:
     """The LLM plan -> slots for nlu.finalize. Returns (slots, notes, refusal) where refusal is
     {"text": ..., "facts": {...}} when the plan cannot be applied as asked."""
     notes: list[str] = []
@@ -339,6 +339,16 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker) -> tupl
         else:                                 # "Atlantis" is not Atlantic County: no loose guesses here
             missing.append(name)
     places = list({p["iri"]: p for p in places}.values())
+    # every place must be traceable to the user's words (or, on a refine, to the previous plan): the model
+    # added "United States" to "cases in medical professions", which then refused a question about Slovakia
+    grounded = _grounded_places(question, linker, last if js["followup_mode"] == "refine" else None)
+    kept = []
+    for p in places:
+        if _is_grounded(p, grounded):
+            kept.append(p)
+        elif not any(p["name"] in (g.get("path") or [])[1:] for g in grounded["places"]):
+            notes.append(f"{p['name']} was not named in the question, so it was not used")
+    places = kept
     if len(places) > 1:      # "Feni, Chittagong, Bangladesh": the outer names only locate the inner one
         inner = [p for p in places if not any(p["name"] in (o.get("path") or [])[1:] for o in places if o is not p)]
         places = inner or places
@@ -361,9 +371,18 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker) -> tupl
             else:
                 missing.append(name)
             continue
-        # a name at several levels ("Hot" is a thermal subtype and type): the finest level wins
-        m = max(cands, key=lambda c: len(cat.ancestors(c["level"])))
-        picked.append({"level": m["level"], "name": m["name"], "iri": m["iri"], "path": [m["name"]]})
+        picked.append({"cands": cands, "name": cands[0]["name"]})
+    # a name at several levels ("Paramedical Practitioners" is an ISCO minor group AND a job title; "Hot" is a
+    # thermal subtype and type): the level of the other members picked with it, else the finest level
+    sure = [c[0]["level"] for c in (x.get("cands") for x in picked) if c and len({m["level"] for m in c}) == 1] \
+        + [x["level"] for x in picked if "cands" not in x]
+    for i, x in enumerate(picked):
+        if "cands" not in x:
+            continue
+        cands = x["cands"]
+        same = [c for c in cands if c["level"] in sure]
+        m = max(same or cands, key=lambda c: (sure.count(c["level"]), len(cat.ancestors(c["level"]))))
+        picked[i] = {"level": m["level"], "name": m["name"], "iri": m["iri"], "path": [m["name"]]}
     unmatched = [t for t in js["unmatched_terms"] if t.strip()] + missing
     if unmatched:
         return refuse(_unmatched_text(unmatched, cat), status="not_understood", terms=unmatched)
@@ -480,6 +499,30 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker) -> tupl
                               + (f"; it names {_lw(rec[0])}s only" if rec else "") + ".",
                               status="condition_not_applicable")
 
+    # ---- no place named: the countries that can answer; the others are named with their reason
+    scope_note = None
+    if not countries and subject != "spatiotemporal" and intent not in ("align", "correlate", "catalog") and \
+            (filters_here or want):
+        ok, out = [], []
+        for c in cat.countries_with_data(subject):
+            held = _measures_held(cat, subject, c)
+            miss = [m for m in want if m not in held] if not measures else []
+            lvl = next((m for m in filters_here if not cat.records(subject, m["level"], c)), None)
+            if miss:
+                out.append(f"{c} ({CUBOID_WORDS.get(subject, subject)} data holds "
+                           f"{' and '.join(_mword(h) for h in held) or 'no counts'} only, no {_mword(miss[0])})")
+            elif lvl is not None:
+                rec = cat.recorded_levels(subject, c, cat.level(lvl["level"]).get("dimension"))
+                out.append(f"{c} (names {_lw(rec[-1]) + 's' if rec else 'other categories'} only, so "
+                           f"\"{lvl['name']}\" cannot be applied)")
+            else:
+                ok.append(c)
+        if not ok:
+            return refuse("No country in CovKG's " + CUBOID_WORDS.get(subject, subject) + " data can answer this: "
+                          + "; ".join(out) + ".", status="outside_coverage")
+        if out:
+            scope_note = f"Answered for {_list(ok)}. Not included: " + "; ".join(out) + "."
+
     # ---- time per country: the window must meet each country's data; the grain must exist
     tl = cat.cuboid(subject)["time_level"]
     for c in countries:
@@ -531,8 +574,34 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker) -> tupl
     if collapsed:
         notes.append(collapsed)
 
-    # ---- slots
+    # ---- two or more named categories of one kind, compared: split by them (never summed together).
+    # Gated on comparing intents or "vs": "total cases on hot and very hot days" still sums.
     op = intent
+    by_level: dict[str, list] = {}
+    for m in filters_here:
+        by_level.setdefault(m["level"], []).append(m)
+    pair = next((lv for lv, ms in by_level.items() if len(ms) >= 2), None)
+    if pair and (not group_by or group_by in cat.level_chain(subject, pair)) and (
+            op in ("compare", "breakdown", "share", "rank") or re.search(r"\b(vs\.?|versus)\b", question.lower())):
+        group_by = pair
+        if op == "total":
+            op = "compare"
+
+    # ---- vaccine hesitancy is a SHARE of survey respondents by default (raw counts only when asked)
+    ratio = None
+    if subject == "vaccinehesitancy" and not RAW_COUNTS.search(question.lower()):
+        if group_by in HESITANCY_LEVELS:
+            op = "share"                                   # each answer's percent of the respondents
+        else:
+            ratio = hesitancy_ratio(question, cat, filters_here)
+            if ratio:
+                filters_here = [m for m in filters_here if m["level"] not in HESITANCY_LEVELS]
+                notes.append("hesitancy = share of survey respondents answering " + " or ".join(
+                    f'"{a}"' for a in ratio["answers"]) + (f' for vaccines {ratio["range"].lower()}'
+                                                           if ratio.get("range") else "")
+                    + '; "did not respond" is not counted as an answer')
+
+    # ---- slots
     highlight = []
     if op == "share" and filters_here and not group_by:
         group_by = filters_here[0]["level"]
@@ -543,13 +612,75 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker) -> tupl
         "op": op, "cuboid": subject, "measure": measure, "measures": measures, "group_by": group_by,
         "series_by": None, "places": places, "members": filters_here, "start": start, "end": end, "grain": grain,
         "order": js["order"], "top_n": top_n, "highlight": highlight, "unmet": [], "across": across,
-        "ratio": None, "want_population": js["per_100k"] or js["include_population"], "ambiguous": ambiguous,
+        "ratio": ratio, "want_population": js["per_100k"] or js["include_population"], "ambiguous": ambiguous,
+        "scope_note": scope_note,
         "per100k": js["per_100k"], "datasets": datasets or [subject],
         "output": "text" if js["output_hint"] == "text" else None, "why": js["why"],
     })
     if js["per_100k"]:
         notes.append("rates per 100,000 people were asked for")
     return slots, notes, None
+
+
+HESITANCY_LEVELS = ("hesitancyScore", "vaccineAvailabilityTimeRange")
+RAW_COUNTS = re.compile(r"\b(number|count|counts|how many)\s+(of\s+)?(respondents|people surveyed|answers|responses)\b"
+                        r"|\braw (counts|numbers)\b|\brespondent counts\b")
+DEMONYMS = {"american": "United States", "austrian": "Austria", "bangladeshi": "Bangladesh", "croatian": "Croatia",
+            "danish": "Denmark", "dane": "Denmark", "finnish": "Finland", "german": "Germany", "greek": "Greece",
+            "indian": "India", "indonesian": "Indonesia", "irish": "Ireland", "italian": "Italy",
+            "lithuanian": "Lithuania", "dutch": "Netherlands", "polish": "Poland", "slovak": "Slovakia",
+            "slovakian": "Slovakia", "south african": "South Africa", "swedish": "Sweden", "turkish": "Turkey",
+            "afghan": "Afghanistan", "australian": "Australia", "canadian": "Canada", "french": "France",
+            "israeli": "Israel", "japanese": "Japan", "spanish": "Spain", "asian": "Asia", "european": "Europe",
+            "african": "Africa"}
+
+
+def _grounded_places(question: str, linker: EntityLinker, last=None) -> dict:
+    """The places the user's words point to: the linker's aliases and controlled fuzzy match, codes written
+    as codes ("TX", "NL"), adjectives ("Polish provinces"), and the previous plan's places on a refine."""
+    found = []
+    ex = linker.extract(question)
+    found += [_ent(e) for e in ex.places] + [c for a in ex.ambiguous for c in (_ent(x) for x in a["candidates"])]
+    names = set()
+    for tok in re.findall(r"\b[A-Z]{2,3}\b|\b(?:[A-Z]\.){2,3}", question):
+        code = tok.replace(".", "")
+        names |= {n for n in (US_STATES.get(code), COUNTRY_CODES.get(code)) if n}
+    q = " " + fold(question) + " "
+    names |= {n for d, n in DEMONYMS.items() if re.search(rf"\b{d}s?\b", q)}
+    for n in names:
+        found += [_ent(e) for e in linker.extract(n).places]
+    if last is not None:
+        found += [p for p in (last.slots or {}).get("places") or []]
+    return {"places": found, "iris": {p.get("iri") for p in found}, "names": {fold(p["name"]) for p in found}}
+
+
+def _is_grounded(p: dict, grounded: dict) -> bool:
+    return p.get("iri") in grounded["iris"] or fold(p["name"]) in grounded["names"]
+
+
+def hesitancy_ratio(question: str, cat: Catalog, members: list[dict]) -> dict | None:
+    """Numerator / denominator answer lists for a share of respondents. The answers picked by the parser
+    are the numerator; none picked -> "Strongly disagree" for strongest/most hesitant, else "Strongly
+    disagree" or "Disagree". The availability range comes from the picked range or answers."""
+    from backend.nlu import _hesitancy_ratio
+    by_iri = {m["iri"]: m for m in cat.members}
+    by_name = {fold(re.sub(r"\s+", " ", m["name"])): m for m in cat.members_of("hesitancyScore")}
+    answers = [by_name.get(fold(re.sub(r"\s+", " ", m["name"]))) for m in members if m["level"] == "hesitancyScore"]
+    answers = [a for a in answers if a]
+    ranges = {m["name"] for m in members if m["level"] == "vaccineAvailabilityTimeRange"}
+    ranges |= {by_iri[a["parent"]]["name"] for a in answers if a.get("parent") in by_iri}
+    base = _hesitancy_ratio(" " + fold(question) + " ", cat,
+                            [{"level": "vaccineAvailabilityTimeRange", "name": r} for r in sorted(ranges)])
+    if not base:
+        return None
+    picked = {a["name"] for a in answers}
+    # the picked answers are the numerator only if they are some, not all, of the real answers: a list of
+    # every answer (or one with "did not respond") names the vaccine timing, not who was hesitant
+    if picked and picked < set(base["den"]):
+        norm = lambda x: re.sub(r"\s+", " ", x).strip()                       # noqa: E731
+        base["num"] = sorted(picked)
+        base["answers"] = sorted({norm(a).split(" to ")[0] for a in picked})
+    return base
 
 
 ISCO_LIST_LIMIT = 3          # up to 3 named job titles stay as asked; more is a group described by its jobs

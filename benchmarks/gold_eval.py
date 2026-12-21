@@ -36,7 +36,21 @@ RESULTS = {"plan": ROOT / "data" / "gold_plan.json", "full": ROOT / "data" / "go
 REPORT = ROOT / "docs" / "BASELINE_PHASE_A.md"
 
 PLAN_FIELDS = ("op", "cuboids", "measure", "places", "members", "members_any", "start", "end", "grain",
-               "group_by", "top_n", "per100k")
+               "group_by", "top_n", "per100k", "respondent_share")
+HESITANCY_LEVELS = ("hesitancyScore", "vaccineAvailabilityTimeRange")
+
+
+def expectations(item: dict) -> dict:
+    """The fields an answer is scored on, with the suite-wide rules added (phase D, owner 21 Dec 2026):
+      * places: an answer may use only the places the gold lists; none listed = none (no invented places);
+      * respondent_share: a vaccine-hesitancy answer is a share of survey respondents unless the item
+        asks for counts ("counts": True)."""
+    e = dict(item["expect"])
+    if e["outcome"] in ("answer", "text"):
+        e.setdefault("places", [])
+        if "vaccinehesitancy" in (e.get("cuboids") or []) and e.get("op") != "correlate":
+            e.setdefault("respondent_share", not e.get("counts", False))
+    return e
 
 
 # ============================================================================ LLM record / replay
@@ -130,6 +144,8 @@ def canonical(u) -> dict:
         "group_by": (p0.group_by or p0.series_by) if p0 else (s.get("group_by") or s.get("series_by")),
         "top_n": p0.top_n if p0 else s.get("top_n"),
         "per100k": _flag(s, "per100k", "per_capita", "rate", "normalize"),
+        "respondent_share": bool(s.get("ratio")) or (u.op == "share" and
+                                                     ((p0.group_by if p0 else s.get("group_by")) in HESITANCY_LEVELS)),
         "nlu_source": u.nlu_source, "followup": u.followup, "clarification": u.clarification,
     }
 
@@ -149,7 +165,7 @@ def field_ok(name: str, want, got: dict) -> bool:
     if name in ("cuboids", "places"):
         return {_low(x) for x in g or []} >= {_low(x) for x in want} if name == "cuboids" else \
             {_low(x) for x in g or []} == {_low(x) for x in want}
-    if name == "per100k":
+    if name in ("per100k", "respondent_share"):
         return bool(g) == bool(want)
     if isinstance(want, list):
         return g in want
@@ -157,7 +173,7 @@ def field_ok(name: str, want, got: dict) -> bool:
 
 
 def score_plan(item: dict, got: dict) -> dict:
-    e = item["expect"]
+    e = expectations(item)
     fields = {f: field_ok(f, e[f], got) for f in PLAN_FIELDS if f in e}
     want_out = e["outcome"]
     out_ok = got["outcome"] == want_out

@@ -84,3 +84,32 @@ The fixes were tuned on the tuning split only. The old hold-out was not re-run: 
 Turning thinking off halves the latency but costs ten plans, so thinking stays on. For speed, the user interface can instead show progress while the parser works (phase F).
 
 Tuning split after these fixes: **74/74** (`data/gold_plan_d2_tune.json`). Cost of this pass: about $0.05.
+
+
+## Third pass (21 Dec 2026): the 13 competency questions end to end
+An end-to-end run with the real data found three wrong answers that plan mode had scored as right. The gold set had not checked the fields that were wrong. The fixes are deterministic resolver rules:
+
+- **Q4, urban vs rural:**
+  - Two or more categories of one kind, compared, are split by their level, not summed. The rule applies only to compare, breakdown, share and rank intents, or to "vs"; "total cases on hot and very hot days" still sums.
+  - `finalize` no longer replaces a category split with a split by place when a place is named.
+- **Q5, vaccine hesitancy:**
+  - The answer is a share of survey respondents for every intent: rank, compare, total, profile and trend. A trend gives a share per time step, and correlate keeps the ratio in the plan for phase E.
+  - A split by the answers themselves is shown as percentages.
+  - Raw counts appear only when the question asks for respondent counts.
+  - Answers the model picks become the numerator only if they are some, but not all, of the real answers.
+- **Q13, medical professions:**
+  - Places must be traceable to the user's words: the linker's aliases and controlled fuzzy match, codes written as codes ("TX"), country adjectives ("Polish"), or the previous plan on a refine. An invented place is dropped, with a note.
+  - With no country named, the answer covers the countries that can answer. A scope note names each country left out and why (Turkey: major groups only; US: deaths only).
+  - A member name that exists at two levels follows the level of the other members picked with it ("Paramedical Practitioners" is both an ISCO minor group and a job title).
+- **Scorer, suite-wide:**
+  - An item with no places listed allows none.
+  - Vaccine-hesitancy items require a share of respondents.
+  - Every item whose answer is a split must state its `group_by`; a test enforces this.
+  - Wordings that say "US" may name it; per-wording overrides are made with `_p(..., per=...)`.
+
+**Results:**
+- 13 of 13 competency questions are right end to end with the AI parser. Q4: 9,723,606 metropolitan and 4,666,599 non-metropolitan.
+- All 21 real-data oracles pass.
+- The tuning split scores 74/74 under the stricter scorer (replayed, no API cost).
+- 295 offline tests pass.
+- The blind hold-out has not been seen.
