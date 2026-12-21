@@ -350,7 +350,9 @@ def _mention_text(items: list, facts: dict, m: dict, when: str, sel: str, lab_le
 
 
 def _ratio_facts(plans: list[qb.CubePlan], frames: list[pd.DataFrame], ratio: dict) -> tuple[dict, str, str, pd.DataFrame]:
-    """Numerator / denominator per place -> share in percent ("strongest vaccine hesitancy")."""
+    """Numerator / denominator per place (or per time step) -> share of respondents in percent."""
+    if plans[0].op == "trend":
+        return _ratio_trend(plans, frames, ratio)
     num = frames[0].groupby("group")["value"].sum()
     den = frames[1].groupby("group")["value"].sum()
     df = pd.DataFrame({"num": num, "den": den}).fillna(0)
@@ -368,11 +370,37 @@ def _ratio_facts(plans: list[qb.CubePlan], frames: list[pd.DataFrame], ratio: di
         return facts, f"No country has survey answers{rng} in {window} (only \"did not respond\").", title, df
     t = items[0]
     rest = "; ".join(f"{i['name']} {i['share_percent']:.1f}%" for i in items[1:4])
-    text = (f"{t['name']} shows the strongest hesitancy{rng}: {t['share_percent']:.1f}% of its "
-            f"{_fmt(t['respondents'])} respondents answered {answers}." + (f" Next: {rest}." if rest else ""))
+    text = (f"{t['name']}: {t['share_percent']:.1f}% of its {_fmt(t['respondents'])} survey respondents answered "
+            f"{answers}{rng}" + (" (the highest share)" if len(items) > 1 else "") + "."
+            + (f" Next: {rest}." if rest else ""))
     out = df.reset_index().rename(columns={"index": "group", "share": "value"})
     out = out.rename(columns={out.columns[0]: "group"}) if "group" not in out else out
     return facts, text, title, out
+
+
+def _ratio_trend(plans, frames, ratio) -> tuple[dict, str, str, pd.DataFrame]:
+    """Share of respondents per time step (and per place when several are compared)."""
+    keys = [k for k in ("series", "period") if k in frames[0].columns and k in frames[1].columns]
+    num = frames[0].groupby(keys)["value"].sum()
+    den = frames[1].groupby(keys)["value"].sum()
+    df = pd.DataFrame({"num": num, "den": den}).fillna(0)
+    df = df[df["den"] > 0]
+    df["value"] = (df["num"] / df["den"] * 100).round(1)
+    df = df.reset_index()
+    answers = " or ".join(f'"{a}"' for a in ratio["answers"])
+    rng = f" for vaccines {ratio['range'].lower()}" if ratio.get("range") else ""
+    title = f"Share of survey respondents answering {answers}{rng}, over time"
+    window = _window(plans[0])
+    points = [{"period": str(r["period"]), "share_percent": float(r["value"]), "respondents": float(r["den"]),
+               **({"series": str(r["series"])} if "series" in df.columns else {})} for _, r in df.iterrows()]
+    facts = {"window": window, "answers": ratio["answers"], "range": ratio.get("range"), "series": points}
+    if not points:
+        return facts, f"No survey answers{rng} in {window} (only \"did not respond\").", title, df
+    hi = max(points, key=lambda x: x["share_percent"])
+    text = (f"The share of survey respondents answering {answers}{rng} went from {points[0]['share_percent']:.1f}% "
+            f"({points[0]['period']}) to {points[-1]['share_percent']:.1f}% ({points[-1]['period']}); the highest was "
+            f"{hi['share_percent']:.1f}% ({hi['period']}).")
+    return facts, text, title, df
 
 
 class Assistant:
@@ -651,11 +679,16 @@ class Assistant:
         a.facts = facts_all if len(facts_all) > 1 else next(iter(facts_all.values()))
         if len(facts_all) > 1:
             a.facts["status"] = "data_quarantined" if "data_quarantined" in st else ("ok" if "ok" in st else "no_records")
+        if u.slots.get("scope_note"):                   # countries left out of a question that named none
+            a.caveats.insert(0, u.slots["scope_note"])
+            texts.append(f"**Scope:** {u.slots['scope_note']}")
         a.facts["caveats"] = a.caveats
         template = "\n\n".join(texts)
         plans_c, frames_c, a.chart_title = chart_src
         a.text, a.narration_source = narrate(question, a.chart_title, a.facts, template)
         op_for_chart = "rank" if u.op == "total" or u.slots.get("mentions") else u.op   # mentions: bars, never a donut
+        if u.slots.get("ratio") and u.op not in ("trend",):
+            op_for_chart = "rank"                        # shares of respondents per place: bars
         a.chart, a.table, a.chart_kind = charts.build(op_for_chart, [p.to_dict() for p in plans_c],
                                                       [f.to_dict("records") for f in frames_c], question,
                                                       a.chart_title, u.slots.get("highlight"),

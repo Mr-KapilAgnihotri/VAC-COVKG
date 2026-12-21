@@ -61,7 +61,8 @@ OWNER: list[dict] = [
     {"id": "O03", "group": "paraphrase", "q": "What percentage of US COVID deaths in January 2021 mentioned heart disease?",
      "expect": {"outcome": "answer", "op": ["share", "total"], "cuboids": ["comorbidity"], "measure": "Deaths",
                 "places": [US], "members_any": ["Ischemic heart disease", "Heart failure", "Circulatory diseases"],
-                "start": "2021-01-01", "end": "2021-01-31", "chart": ["bar", "none"], "caveat": ["mention"]},
+                "start": "2021-01-01", "end": "2021-01-31", "chart": ["bar", "none"], "caveat": ["mention"],
+                "split": False},
      "note": "'heart disease' is a homonym (ischemic / heart failure / circulatory): pick or ask. Share of the "
              "place-of-death total, never of the comorbidity sum."},
     {"id": "O04", "group": "paraphrase", "q": "How many healthcare workers died of COVID in the US in 2020?",
@@ -94,7 +95,7 @@ OWNER: list[dict] = [
     {"id": "O10", "group": "paraphrase", "q": "What share of COVID deaths in Georgia involved diabetes in January 2021?",
      "expect": {"outcome": "answer", "op": ["share", "total"], "cuboids": ["comorbidity"], "measure": "Deaths",
                 "places": ["Georgia"], "members": ["Diabetes"], "start": "2021-01-01", "end": "2021-01-31",
-                "chart": ["bar", "none"], "caveat": ["mention"]},
+                "chart": ["bar", "none"], "caveat": ["mention"], "split": False},
      "note": "Georgia the US state (comorbidity is US-only), not the country."},
     {"id": "O11", "group": "paraphrase", "q": "How many COVID cases were reported in New York in March 2020?",
      "expect": {"outcome": "refuse", "status": "data_quarantined",
@@ -106,14 +107,16 @@ OWNER: list[dict] = [
                 "places": ["California"], "grain": "month", "start": "2020-01-01", "end": "2020-12-31",
                 "chart": ["bar", "lines"]}},
     {"id": "O13", "group": "paraphrase", "q": "How hesitant were people in Denmark about taking the COVID vaccine in early 2021?",
-     "expect": {"outcome": "answer", "op": ["breakdown", "share", "profile"], "cuboids": ["vaccinehesitancy"],
-                "places": ["Denmark"], "start": "2021-01-01", "end": "2021-04-30", "chart": ["bar", "donut"]}},
+     "expect": {"outcome": "answer", "op": ["breakdown", "share", "profile", "total"], "cuboids": ["vaccinehesitancy"],
+                "places": ["Denmark"], "start": "2021-01-01", "end": "2021-04-30", "chart": ["bar", "donut"],
+                "group_by": ["hesitancyScore", "country"]},
+     "note": "Either each answer's percent of respondents, or Denmark's share answering 'disagree'; never raw counts."},
     {"id": "O14", "group": "paraphrase", "q": "What datasets and date ranges do you actually have for India?",
      "expect": {"outcome": "catalog", "places": ["India"], "chart": ["none", "bar"]}},
     {"id": "O15", "group": "paraphrase", "q": "What share of US COVID cases happened in big metro counties versus rural areas in 2020?",
      "expect": {"outcome": "answer", "op": ["share", "breakdown", "compare"], "cuboids": ["urbanicity"],
                 "measure": "Confirmed", "places": [US], "start": "2020-01-01", "end": "2020-12-31",
-                "chart": ["bar", "donut"], "caveat": ["garbled", "2020-04-09", "9 April", "no urbanicity class"]},
+                "group_by": "urbanicityType", "chart": ["bar", "donut"], "caveat": ["garbled", "2020-04-09", "9 April", "no urbanicity class"]},
      "note": "'big metro' is not a CovKG class (Metropolitan / Nonmetropolitan; subtypes medium/small metro): say so."},
 
     # ================================================================ group 2: multi-turn
@@ -150,7 +153,7 @@ OWNER: list[dict] = [
                 "end": "2021-04-30", "chart": ["lines", "bar"]}},
     {"id": "O23", "group": "multiturn", "thread": "C", "q": "Now compare vaccine hesitancy across those same three countries.",
      "expect": {"outcome": "answer", "op": ["compare", "breakdown", "share"], "cuboids": ["vaccinehesitancy"],
-                "places": ["Denmark", "Germany", "Netherlands"], "chart": ["bar"]},
+                "places": ["Denmark", "Germany", "Netherlands"], "group_by": "country", "chart": ["bar"]},
      "note": "The month grain is dropped (hesitancy is a survey, not a series); Germany's survey ends 2021-02-05."},
     {"id": "D0", "group": "seed", "thread": "D", "q": "Which US states had the highest COVID death rates in January 2021?"},
     {"id": "O24", "group": "multiturn", "thread": "D", "q": "Give me just the #1 state and number in plain text, no chart.",
@@ -227,9 +230,10 @@ OWNER: list[dict] = [
 ]
 
 
-def _p(cid: str, qs: list[str], expect: dict, note: str = "") -> list[dict]:
-    return [{"id": f"{cid}.{i + 1}", "group": "competency", "q": q, "expect": expect, "note": note}
-            for i, q in enumerate(qs)]
+def _p(cid: str, qs: list[str], expect: dict, note: str = "", per: dict | None = None) -> list[dict]:
+    """One family, 5 wordings; `per` overrides fields for one wording (0-based), e.g. the one that says "US"."""
+    return [{"id": f"{cid}.{i + 1}", "group": "competency", "q": q, "expect": {**expect, **(per or {}).get(i, {})},
+             "note": note} for i, q in enumerate(qs)]
 
 
 # the paper's competency questions (Table 8), 5 wordings each; expectations follow tests/test_competency.py
@@ -254,29 +258,32 @@ PARAPHRASE: list[dict] = [x for group in (
                "In December 2020, what pre-existing condition appears most often among COVID deaths?",
                "Which disease co-occurred with the most COVID-19 deaths in the US in Dec 2020?"],
        {"outcome": "answer", "op": ["rank", "breakdown"], "cuboids": ["comorbidity"], "measure": "Deaths",
-        "group_by": "diseaseSubtype", "start": "2020-12-01", "end": "2020-12-31", "chart": ["bar"], "caveat": ["mention"]}),
+        "group_by": "diseaseSubtype", "start": "2020-12-01", "end": "2020-12-31", "chart": ["bar"], "caveat": ["mention"],
+        "places": []}, per={4: {"places": [US]}}),
     _p("CQ4", ["How many confirmed cases are in urban areas compared to rural areas in the United States?",
                "Urban vs rural: which had more COVID infections in the US?",
                "metro vs non-metro covid cases usa",
                "Compare COVID-19 case totals between metropolitan and nonmetropolitan US counties.",
                "Did American cities or the countryside report more COVID cases?"],
        {"outcome": "answer", "op": ["compare", "breakdown", "share"], "cuboids": ["urbanicity"], "measure": "Confirmed",
-        "places": [US], "chart": ["bar", "donut"]}),
+        "places": [US], "group_by": "urbanicityType", "chart": ["bar", "donut"]},
+       "Urban and rural must be two bars (split by urbanicity type), never one summed total."),
     _p("CQ5", ["Which countries have the strongest vaccine hesitancy for vaccines available after one year?",
                "Where were people most reluctant to take a vaccine that would only be available in a year?",
                "most vaccine hesitant countries (vaccine after one year)",
                "Rank countries by hesitancy toward vaccines offered after one year.",
                "In which countries did the most respondents refuse a COVID vaccine available after one year?"],
        {"outcome": "answer", "op": ["rank", "compare"], "cuboids": ["vaccinehesitancy"], "group_by": "country",
-        "chart": ["bar"]}),
+        "chart": ["bar"], "places": []}),
     _p("CQ6", ["How many deaths occurred in homelike environments in month January of year 2021?",
                "How many people died of COVID at home or in home-like settings in January 2021?",
                "covid deaths at home jan 2021",
                "In January 2021, how many US COVID deaths happened in homelike places?",
                "What was the number of COVID-19 deaths in homelike settings during Jan 2021?"],
        {"outcome": "answer", "op": "total", "cuboids": ["placeofdeath"], "measure": "Deaths", "members_any": ["Homelike", "Home of decedent"],
-        "start": "2021-01-01", "end": "2021-01-31"},
-       "Homelike (the type) or Home of decedent (its subtype, for a strict 'at home') both pass."),
+        "start": "2021-01-01", "end": "2021-01-31", "places": []},
+       "Homelike (the type) or Home of decedent (its subtype, for a strict 'at home') both pass.",
+       per={3: {"places": [US]}}),
     _p("CQ7", ["What kind of thermal weather has most number of confirmed and/or death on January 1, 2021 in Feni, Chittagong, Bangladesh?",
                "On 1 January 2021 in Feni (Chittagong, Bangladesh), which temperature class had the most cases or deaths?",
                "feni bangladesh jan 1 2021 temperature type with most covid",
@@ -318,14 +325,16 @@ PARAPHRASE: list[dict] = [x for group in (
                 "In 2021, which race recorded the most COVID-19 deaths in the US?",
                 "Rank races by COVID deaths in 2021: who is first?"],
        {"outcome": "answer", "op": ["rank", "breakdown"], "cuboids": ["ethnicity"], "measure": "Deaths",
-        "group_by": "race", "start": "2021-01-01", "end": "2021-12-31", "chart": ["bar", "donut"]}),
+        "group_by": "race", "start": "2021-01-01", "end": "2021-12-31", "chart": ["bar", "donut"], "places": []},
+       per={3: {"places": [US]}}),
     _p("CQ13", ["What is the total number of confirmed cases in medical professions?",
                 "How many COVID cases were there among health professionals in total?",
                 "total covid cases medical workers",
                 "Count all confirmed COVID-19 infections in medical occupations.",
                 "What is the overall case count for people working in medicine?"],
        {"outcome": "answer", "op": "total", "cuboids": ["occupation"], "measure": "Confirmed",
-        "members_any": HEALTH}),
+        "members_any": HEALTH, "places": []},
+       "No country named: no place may be invented; the answer covers the countries holding health-job cases."),
 ) for x in group]
 
 ALL = OWNER + PARAPHRASE

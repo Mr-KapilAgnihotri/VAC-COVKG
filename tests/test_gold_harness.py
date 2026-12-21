@@ -10,7 +10,7 @@ from benchmarks.gold_set import ALL, OWNER, PARAPHRASE, SCORED
 
 OUTCOMES = {"answer", "refuse", "catalog", "text", "why"}
 KNOWN = {"outcome", "op", "cuboids", "measure", "places", "members", "members_any", "start", "end", "grain",
-         "group_by", "top_n", "per100k", "chart", "caveat", "reason", "status"}
+         "group_by", "top_n", "per100k", "chart", "caveat", "reason", "status", "split", "counts", "respondent_share"}
 
 
 def test_gold_set_shape():
@@ -125,3 +125,53 @@ def test_canonical_plan_on_the_fixture_catalog(item_id, synthetic_catalog):
     u = understand(item["q"], EntityLinker(synthetic_catalog), synthetic_catalog, None)
     got = G.canonical(u)
     assert got["outcome"] in OUTCOMES | {"explain"} and isinstance(got["places"], list)
+
+
+# ---------------------------------------------------------------- suite-wide rules (owner, 21 Dec 2026)
+SPLIT_OPS = {"compare", "breakdown", "share", "rank"}
+
+
+def test_every_split_question_states_its_split():
+    """An answer item whose allowed ops are splits must say what it is split by (or say it is not a split,
+    like "share of deaths mentioning diabetes"): otherwise a summed answer could pass as a split one."""
+    from benchmarks.gold_set import SCORED
+    missing = []
+    for x in SCORED:
+        e = x["expect"]
+        ops = e.get("op")
+        ops = set(ops if isinstance(ops, list) else [ops])
+        if e["outcome"] == "answer" and ops & SPLIT_OPS and ops <= SPLIT_OPS | {"total", "profile"} \
+                and "group_by" not in e and e.get("split") is not False:
+            missing.append(x["id"])
+    assert missing == []
+
+
+def test_suite_wide_places_and_respondent_share_rules():
+    from benchmarks.gold_eval import expectations
+    from benchmarks.gold_set import SCORED
+    for x in SCORED:
+        e = expectations(x)
+        if x["expect"]["outcome"] in ("answer", "text"):
+            assert "places" in e, x["id"]                               # none listed = none allowed
+        if "vaccinehesitancy" in (x["expect"].get("cuboids") or []) and x["expect"]["outcome"] == "answer" \
+                and x["expect"].get("op") != "correlate":
+            assert e["respondent_share"] is True, x["id"]
+
+
+def test_an_invented_place_fails_the_plan():
+    from benchmarks.gold_eval import score_plan
+    item = {"id": "t", "expect": {"outcome": "answer", "op": "total", "cuboids": ["occupation"]}}
+    got = {"outcome": "answer", "op": "total", "cuboids": ["occupation"], "places": ["United States"], "members": []}
+    assert score_plan(item, got)["plan_ok"] is False
+    got["places"] = []
+    assert score_plan(item, got)["plan_ok"] is True
+
+
+def test_raw_hesitancy_counts_fail_the_plan():
+    from benchmarks.gold_eval import score_plan
+    item = {"id": "t", "expect": {"outcome": "answer", "op": "rank", "cuboids": ["vaccinehesitancy"], "places": []}}
+    got = {"outcome": "answer", "op": "rank", "cuboids": ["vaccinehesitancy"], "places": [], "members": [],
+           "respondent_share": False}
+    assert score_plan(item, got)["plan_ok"] is False
+    got["respondent_share"] = True
+    assert score_plan(item, got)["plan_ok"] is True

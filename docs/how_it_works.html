@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CovKG chatbot explained</title>
+<meta name="claude:search" content="A plain-English guide to a COVID-19 data chatbot that answers questions with a chart and a short explanation. It shows a full workflow diagram, how each step works, how to change it, the libraries used and the commands to run it. Similar to a project handbook or developer onboarding guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ed);--soft:light-dark(#4a4f57,#a9bdb2);--mist:light-dark(#eafaf2,#0e2419);--line:light-dark(#d5e6dc,#1f3d2d);--green:#00a862;--onG:#ffffff;--warn:light-dark(#b35c00,#ffb15c);--bad:light-dark(#c0262d,#ff7a7f);--card:light-dark(#ffffff,#0b1c14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}
+h3{font-size:19px;margin-top:1.2em}
+p{max-width:72ch}
+a{color:var(--green)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:var(--onG)}
+.hero p{font-size:18px;max-width:64ch}
+.hero .lead{font-size:21px;font-weight:600}
+.mist{background:var(--mist)}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav.scroll a{color:var(--ink);text-decoration:none;font-weight:600;flex:none}
+nav.scroll a:hover{color:var(--green)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--onG);margin-top:26px}
+.figs div{padding:14px 14px 0 0}.figs b{display:block;font:700 34px/1.1 "Space Grotesk",sans-serif}
+figure{margin:0}
+.diagram{background:var(--card);color:var(--ink);border-radius:14px;padding:14px;margin-top:28px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:760px;height:auto}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px;max-width:none}
+.hero figcaption{color:var(--onG);opacity:.9}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif;font-size:14px;color:var(--soft)}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--warn);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px;max-width:900px}
+.steps li{counter-increment:s;padding-left:52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--green);color:var(--onG);font:700 17px/36px "Space Grotesk",sans-serif;text-align:center}
+.steps b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px}
+.phase{display:grid;grid-template-columns:70px minmax(0,1fr) 110px;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.phase b{font:700 22px "Space Grotesk",sans-serif}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;text-align:center}
+.tag.done{background:var(--green);color:var(--onG)}.tag.todo{border:1px solid var(--line);color:var(--soft)}
+.cmd{border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.cmd header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:var(--mist);font-size:14px;font-weight:600}
+.cmd pre{margin:0;padding:12px}
+button{font:600 14px Inter,sans-serif;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--green);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.rules div{border-top:3px solid var(--green);padding-top:10px}
+.rules b{font-family:"Space Grotesk",sans-serif;font-size:17px}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.phase{grid-template-columns:52px minmax(0,1fr)}.phase .tag{grid-column:2;justify-self:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band hero">
+<div class="in">
+<h1>How the CovKG chatbot works</h1>
+<p class="lead">You type a question about COVID-19 in plain English, and the chatbot answers with a chart, a table and a short explanation. Every number comes from the CovKG data. None is made up by the AI.</p>
+<p>This page explains the whole project in everyday words: what it does, how each part works, how it was built and tested, which libraries it uses, how to run it, and where to make changes.</p>
+<div class="figs">
+<div><b>43.78 M</b>facts in the local copy of CovKG</div>
+<div><b>9</b>data sets, 28 countries</div>
+<div><b>95 / 105</b>test questions understood correctly (was 49)</div>
+<div><b>295</b>automatic checks that run without internet</div>
+</div>
+
+<figure class="diagram">
+<svg viewBox="0 0 1180 600" role="img" aria-label="Workflow: the data is downloaded once, checked and described in a catalog. For each question the chatbot understands it, checks it can be answered, builds a database query, runs it, computes the result, draws the chart and writes the explanation; if a part of the question cannot be applied it refuses and says why.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g font-family="Inter,sans-serif" fill="currentColor">
+<text x="20" y="28" font-size="15" font-weight="700">Done once: preparing the data</text>
+<text x="20" y="178" font-size="15" font-weight="700">Every question: from words to an answer</text>
+</g>
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="20" y="42" width="200" height="74" rx="10"/><rect x="250" y="42" width="200" height="74" rx="10"/><rect x="480" y="42" width="200" height="74" rx="10"/><rect x="710" y="42" width="200" height="74" rx="10"/>
+<rect x="940" y="42" width="220" height="74" rx="10" stroke-dasharray="5 4"/>
+<rect x="20" y="192" width="200" height="84" rx="10"/><rect x="250" y="192" width="200" height="84" rx="10" stroke="#00a862" stroke-width="3"/><rect x="480" y="192" width="200" height="84" rx="10"/><rect x="710" y="192" width="200" height="84" rx="10"/><rect x="940" y="192" width="220" height="84" rx="10"/>
+<rect x="940" y="346" width="220" height="84" rx="10"/><rect x="710" y="346" width="200" height="84" rx="10"/><rect x="480" y="346" width="200" height="84" rx="10" stroke="#00a862" stroke-width="3"/><rect x="250" y="346" width="200" height="84" rx="10"/><rect x="20" y="346" width="200" height="84" rx="10" stroke-dasharray="5 4"/>
+<rect x="600" y="500" width="260" height="70" rx="10" stroke="#c0262d" stroke-width="2"/>
+</g>
+<g stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+<path d="M220 79 H246"/><path d="M450 79 H476"/><path d="M680 79 H706"/>
+<path d="M220 234 H246"/><path d="M450 234 H476"/><path d="M680 234 H706"/><path d="M910 234 H936"/>
+<path d="M1050 276 V342"/><path d="M940 388 H914"/><path d="M710 388 H684"/><path d="M480 388 H454"/>
+<path d="M250 388 H224"/><path d="M300 346 C300 320 140 310 120 280"/>
+<path d="M810 116 C810 150 600 160 580 188" stroke-dasharray="4 4"/>
+<path d="M120 346 C120 315 300 310 330 280" stroke-dasharray="4 4"/>
+<path d="M690 276 V496" stroke="#c0262d"/>
+</g>
+<g font-family="Inter,sans-serif" fill="currentColor" text-anchor="middle">
+<text x="120" y="72" font-size="14" font-weight="700">CovKG files</text><text x="120" y="92" font-size="12">5.3 GB of Turtle files</text><text x="120" y="107" font-size="12">from the CovKG website</text>
+<text x="350" y="72" font-size="14" font-weight="700">Local copy (mirror)</text><text x="350" y="92" font-size="12">loaded into pyoxigraph,</text><text x="350" y="107" font-size="12">a database on disk</text>
+<text x="580" y="72" font-size="14" font-weight="700">Quality check</text><text x="580" y="92" font-size="12">finds garbled totals,</text><text x="580" y="107" font-size="12">duplicates, overlaps</text>
+<text x="810" y="72" font-size="14" font-weight="700">Catalog</text><text x="810" y="92" font-size="12">what data exists: places,</text><text x="810" y="107" font-size="12">categories, dates</text>
+<text x="1050" y="72" font-size="14" font-weight="700">AI helpers (optional)</text><text x="1050" y="92" font-size="12">Claude Haiku first,</text><text x="1050" y="107" font-size="12">then Groq, then rules</text>
+<text x="120" y="226" font-size="14" font-weight="700">1 · You ask</text><text x="120" y="246" font-size="12">Streamlit web page</text><text x="120" y="262" font-size="12">or the FastAPI service</text>
+<text x="350" y="226" font-size="14" font-weight="700">2 · Understand</text><text x="350" y="246" font-size="12">AI fills in a plan form</text><text x="350" y="262" font-size="12">(rules if no AI)</text>
+<text x="580" y="226" font-size="14" font-weight="700">3 · Check</text><text x="580" y="246" font-size="12">names → real members;</text><text x="580" y="262" font-size="12">is it in the data?</text>
+<text x="810" y="226" font-size="14" font-weight="700">4 · Build query</text><text x="810" y="246" font-size="12">SPARQL from templates,</text><text x="810" y="262" font-size="12">never written by AI</text>
+<text x="1050" y="226" font-size="14" font-weight="700">5 · Run query</text><text x="1050" y="246" font-size="12">on the local copy;</text><text x="1050" y="262" font-size="12">results are cached</text>
+<text x="1050" y="380" font-size="14" font-weight="700">6 · Compute</text><text x="1050" y="400" font-size="12">totals, rankings, shares,</text><text x="1050" y="416" font-size="12">quality warnings</text>
+<text x="810" y="380" font-size="14" font-weight="700">7 · Draw</text><text x="810" y="400" font-size="12">Plotly chart and table</text><text x="810" y="416" font-size="12">(bar, lines, map, donut)</text>
+<text x="580" y="380" font-size="14" font-weight="700">8 · Explain</text><text x="580" y="400" font-size="12">AI writes the text from</text><text x="580" y="416" font-size="12">facts; numbers checked</text>
+<text x="350" y="380" font-size="14" font-weight="700">9 · You see the answer</text><text x="350" y="400" font-size="12">text, chart, table,</text><text x="350" y="416" font-size="12">SPARQL, PDF report</text>
+<text x="120" y="380" font-size="14" font-weight="700">Memory</text><text x="120" y="400" font-size="12">remembers the last plan</text><text x="120" y="416" font-size="12">for follow-up questions</text>
+<text x="730" y="530" font-size="14" font-weight="700">Refuse and say why</text><text x="730" y="550" font-size="12">e.g. "US weather has no temperature"</text>
+<text x="690" y="152" font-size="12" font-style="italic">names and coverage</text>
+<text x="770" y="470" font-size="12" font-style="italic" text-anchor="start">a filter can't be applied</text>
+<text x="205" y="305" font-size="12" font-style="italic">previous plan</text>
+</g>
+</svg>
+<figcaption>Green outlines mark the two steps where an AI model helps; every other step is ordinary Python code. Dashed boxes are optional. The red path is taken whenever part of a question cannot be honoured: the chatbot stops rather than answer a different question.</figcaption>
+</figure>
+</div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#status">The 13 questions</a><a href="#data">The data</a><a href="#journey">One question, step by step</a><a href="#rules">Safety rules</a><a href="#phases">How it was built</a><a href="#tests">Testing</a><a href="#map">Project map</a><a href="#change">Making changes</a><a href="#libs">Libraries</a><a href="#run">Commands</a><a href="#settings">Settings</a>
+</nav>
+
+<section class="band" id="status">
+<div class="in">
+<h2>The 13 main questions: all 13 answered correctly</h2>
+<p>These are the 13 "competency questions" the project was built to answer. Each was asked in its original wording on 21 December 2026, through the full system with the new AI parser and the real data. Correct numbers were compared with an independent database query (an "oracle") written for each question.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>#</th><th>Question (short)</th><th>Result</th><th>What the chatbot said</th></tr></thead>
+<tbody id="q13"></tbody>
+</table>
+</div>
+<h3>What was fixed on 21 December (three were wrong in the morning)</h3>
+<p><b>Q4, urban vs rural:</b> the two were being added into one total. Now, when two or more categories of the same kind are compared, the answer is split by them. This only happens for "compare", "breakdown", "share", "rank" or "vs", so "total cases on hot and very hot days" still adds up. The first run of a whole-US question still takes about 95 seconds; the pre-computed tables of Phase C fix that.</p>
+<p><b>Q5, vaccine hesitancy:</b> hesitancy is now always a <i>share of survey respondents</i>: for rankings, single countries, trends over time, and (once Phase E exists) correlations. Raw counts are shown only when someone asks for the number of respondents.</p>
+<p><b>Q13, medical professions:</b> the AI had added "United States" on its own. Now every place must be traceable to the user's words: names, aliases, codes such as "TX", country adjectives such as "Polish", small typos, or the previous question in a follow-up. An invented place is dropped. With no country named, the answer covers every country that can answer, and says which were left out and why: Turkey records only broad job groups, and the US records deaths only.</p>
+<p><b>The scorecard is stricter too.</b> Every test question now fails if it invents a place, if a hesitancy answer uses raw counts, or if a comparison of categories is not split. The 74 tuning questions still score 74 out of 74.</p>
+<p class="note">All 21 oracle checks for the 13 questions also pass with the rule-based parser (no AI). The fixes are small and are the next step. Q2 counts as correct: the honest answer is a refusal, because US occupation deaths are recorded per year and US weather has no temperature.</p>
+</div>
+</section>
+
+<section class="band mist" id="data">
+<div class="in">
+<h2>The data: one knowledge graph, nine separate tables</h2>
+<p><b>CovKG</b> is a public COVID-19 "knowledge graph" published by researchers. Facts are stored as small statements such as "Bavaria — had — 120 new cases — on 3 May 2020". It is split into nine data sets (called <i>cuboids</i>), and each one covers different countries and periods:</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Data set</th><th>What it counts</th><th>Where</th><th>Time step</th></tr></thead>
+<tbody>
+<tr><td>Cases &amp; deaths</td><td>new cases and deaths by region</td><td>20 countries</td><td>day</td></tr>
+<tr><td>Weather</td><td>cases by temperature, rain, wind and humidity class</td><td>19 countries (US: rain only)</td><td>day</td></tr>
+<tr><td>Air pollution</td><td>cases and deaths by air-quality band</td><td>India, South Africa</td><td>day</td></tr>
+<tr><td>Urbanicity</td><td>cases in metro vs non-metro counties</td><td>United States</td><td>day</td></tr>
+<tr><td>Occupation</td><td>cases or deaths by job (ISCO groups)</td><td>US (deaths, per year), Slovakia, Turkey</td><td>day / year</td></tr>
+<tr><td>Comorbidity</td><td>deaths mentioning a condition</td><td>United States</td><td>month</td></tr>
+<tr><td>Race / ethnicity</td><td>deaths by race</td><td>United States</td><td>month</td></tr>
+<tr><td>Place of death</td><td>deaths at home, hospital, nursing home…</td><td>United States</td><td>month</td></tr>
+<tr><td>Vaccine hesitancy</td><td>survey answers about getting vaccinated</td><td>9 countries</td><td>day</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Traps in the data that the project handles</h3>
+<p>The quality check (Phase 0) found real problems and fixed or flagged each one. Some places store <b>running totals</b> whose first days are garbled (the US until 8 April 2020): those days are set aside, and the answer says "data missing", never "zero". Some records are <b>duplicated</b> in several graphs and must not be added twice. Comorbidity counts <b>overlap</b>, because one death certificate can mention several diseases, so they can never be added up into "people". Italy has <b>no deaths</b>, and US data <b>ends on 10 June 2021</b>.</p>
+</div>
+</section>
+
+<section class="band" id="journey">
+<div class="in">
+<h2>One question, step by step</h2>
+<p>Example: <i>"Which five Polish provinces had the fewest deaths in March 2021?"</i></p>
+<ol class="steps">
+<li><b>You ask</b>The Streamlit web page (<code>frontend/app.py</code>) sends the question to the assistant (<code>backend/answer.py</code>). The FastAPI service (<code>backend/main.py</code>) offers the same thing to other programs.</li>
+<li><b>Understand: fill in a form, never write code</b>Claude Haiku receives the question and a fixed form, called a <i>schema</i>, listing allowed values: intent (rank, trend, compare…), data sets, measure, places, categories, dates, grouping, top-N. Anthropic's "structured outputs" guarantee the reply fits the form. Here it returns: rank · Deaths · Poland · 2021-03-01 to 2021-03-31 · by province · top 5 · lowest first. If the AI is unavailable, keyword rules (<code>backend/nlu.py</code>) fill in the same form. Code: <code>backend/parser.py</code>.</li>
+<li><b>Check: is every word real and answerable?</b>Places are matched to real CovKG places (<code>backend/entities.py</code>), with abbreviations such as "TX" understood and loose guesses refused. Categories must be exact catalog names. Then the plan is checked against the catalog: does Poland have deaths in this data set? Is March 2021 inside its dates? Is the time step fine enough? <b>If any part fails, the chatbot refuses and explains.</b> It never silently drops a filter.</li>
+<li><b>Build the query</b>Code turns the plan into SPARQL, the database language of knowledge graphs, from tested templates (<code>backend/query_builder.py</code>). The AI never writes queries.</li>
+<li><b>Run the query</b>The query runs on the local copy (<code>store/</code>), or on a SPARQL server if one is configured. Results are cached, so the same question is fast the second time.</li>
+<li><b>Compute</b>Python works out new-per-day values from running totals, sums, rankings and shares, and adds quality warnings from the catalog (<code>backend/answer.py</code>, <code>backend/overlap.py</code>).</li>
+<li><b>Draw</b>Plotly draws the right chart for the question: bars for rankings, lines for trends, donuts for shares, maps for places (<code>backend/charts.py</code>).</li>
+<li><b>Explain</b>Claude Haiku writes a short paragraph from a list of computed facts (<code>backend/narrator.py</code>). A checker makes sure every number in the text appears in those facts. If it doesn't, a fixed template is used instead.</li>
+<li><b>Remember</b>The plan is stored for 30 minutes (<code>backend/memory.py</code>), so "and the deaths?" or "only the top 3" refine it.</li>
+</ol>
+</div>
+</section>
+
+<section class="band mist" id="rules">
+<div class="in">
+<h2>Safety rules the whole project follows</h2>
+<div class="rules">
+<div><b>The AI never writes database queries</b><p>It only fills in a form. Code with fixed templates builds every query, so a confused AI cannot fetch the wrong data.</p></div>
+<div><b>Every number is grounded</b><p>Numbers in the explanation must come from computed facts. The test harness checks this on every answer, and today 100% are grounded.</p></div>
+<div><b>No silent drops</b><p>If "registered nurses", "hot days" or "2022" cannot be applied, the question is refused with the reason. An earlier version once answered with all 19 million US cases instead.</p></div>
+<div><b>Missing is not zero</b><p>Data set aside by the quality check is reported as missing, with the date it becomes usable.</p></div>
+<div><b>Works offline</b><p>Without an AI key, rules and templates answer. Tests never touch the internet.</p></div>
+<div><b>Keys stay private</b><p>API keys live only in <code>.env</code>, which git ignores. Code reports only whether a key is present, never its value.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="phases">
+<div class="in">
+<h2>How it was built: in phases, each with a measured test</h2>
+<p>The plan is in <code>docs/DESIGN_V2.md</code>. No phase counts as done until its exit test passes.</p>
+<div id="phaselist"></div>
+</div>
+</section>
+
+<section class="band mist" id="tests">
+<div class="in">
+<h2>How we know it works</h2>
+<h3>1. Offline checks (295)</h3>
+<p><code>pytest</code> runs small fake data sets through every part: loading, catalog, query building, understanding, answering, charts, PDF, the API and the parser's refusals. No internet, no AI, about 35 seconds.</p>
+<h3>2. Real-data oracles (21)</h3>
+<p>For each of the 13 questions, a separate hand-written SPARQL query computes the true answer from the real copy. The chatbot's number must match it. Run with <code>-m realdata</code>; this takes a while.</p>
+<h3>3. The gold set (105 questions)</h3>
+<p>The owner wrote 40 questions: rephrasings, follow-up conversations, questions that combine data sets, and trick questions that must be refused. Add the 13 questions in 5 wordings each, and that makes 105. <code>benchmarks/gold_eval.py</code> scores each answer: was the question understood, is the chart right, is every number grounded, was a trick refused?</p>
+<p><b>Fair scoring:</b> about 30% of the questions are held back, and the AI prompt is tuned only on the rest. Everything the AI replied is recorded, so a run can be replayed later for free, without calling the AI.</p>
+<div class="scroll"><table>
+<thead><tr><th>Measure</th><th>Before (Phase A)</th><th>Now (Phase D)</th><th>Target</th></tr></thead>
+<tbody>
+<tr><td>Questions understood correctly</td><td>49 / 105</td><td><span class="ok">95 / 105</span></td><td>95%</td></tr>
+<tr><td>Tuning questions</td><td>—</td><td><span class="ok">74 / 74</span></td><td>—</td></tr>
+<tr><td>Held-back questions (first pass)</td><td>—</td><td><span class="warn">24 / 31</span></td><td>a fresh blind set comes next</td></tr>
+<tr><td>Numbers grounded in facts</td><td>100%</td><td>100%</td><td>100%</td></tr>
+<tr><td>Time to understand a question</td><td>—</td><td>2.7 s median</td><td>—</td></tr>
+<tr><td>AI cost per question (understanding)</td><td>—</td><td>about $0.0004</td><td>—</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="map">
+<div class="in">
+<h2>Project map: what lives where</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Folder / file</th><th>In plain words</th></tr></thead>
+<tbody id="files"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band mist" id="change">
+<div class="in">
+<h2>Making changes: where to look</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>I want to…</th><th>Edit this</th><th>Then</th></tr></thead>
+<tbody id="howto"></tbody>
+</table></div>
+<p class="note">Golden rule: after any change, run <code>python -m pytest -q</code>. If you changed how questions are understood, also run <code>python -m benchmarks.gold_eval plan --llm replay</code> (free) or <code>--llm record</code> (a few cents) and compare the score.</p>
+</div>
+</section>
+
+<section class="band" id="libs">
+<div class="in">
+<h2>Libraries used</h2>
+<p>Python 3.11, in a virtual environment at <code>.venv</code>. All are listed in <code>requirements.txt</code>.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Library</th><th>What it does here</th></tr></thead>
+<tbody id="libtable"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band mist" id="run">
+<div class="in">
+<h2>Commands to run the project</h2>
+<p>Open PowerShell in <code>E:\VAC-COVKG</code>. Steps 1 to 3 are only needed once.</p>
+<div id="cmds"></div>
+</div>
+</section>
+
+<section class="band" id="settings">
+<div class="in">
+<h2>Settings (the <code>.env</code> file)</h2>
+<p>Copy <code>.env.example</code> to <code>.env</code> and fill in what you need. Without any key, the chatbot still works with rules and templates.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+<tbody id="envtable"></tbody>
+</table></div>
+<p class="note">Page updated 21 December 2026, branch covkg-chatbot.</p>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const q13=[
+["1","District in Bangladesh with most cases on 1 Jan 2021, and its population","ok","Dhaka, 265 new cases; population 14.7 million"],
+["2","US engineer deaths in 2020 on hot days","ok","Refused, correctly: US job deaths are yearly and US weather has no temperature"],
+["3","Comorbidity with most deaths, December 2020","ok","Influenza and pneumonia, 44,694 deaths mentioning it (46% of COVID deaths)"],
+["4","Urban vs rural cases in the US","ok","Metropolitan 9,723,606, non-metropolitan 4,666,599 (two bars)"],
+["5","Countries with strongest hesitancy for vaccines a year away","ok","Germany 13.0% of respondents, Denmark 11.1%, Netherlands 10.7%"],
+["6","Deaths in homelike places, January 2021","ok","28,544 deaths"],
+["7","Temperature class with most cases, Feni, 1 Jan 2021","ok","Very Warm (1 case)"],
+["8","Humidity class, same place and day","ok","Dry Air (1 case)"],
+["9","Wind class, same place and day","ok","Weak Wind (1 case)"],
+["10","Rain class, same place and day","ok","Without precipitation (1 case)"],
+["11","Deaths in Asia on hazardous air days, 2020","ok","99,977 deaths (India), same as the oracle-checked rule answer"],
+["12","Race with most deaths in 2021","ok","White, 301,648 deaths"],
+["13","Total cases in medical professions","ok","124 cases (Slovakia); notes that Turkey and the US cannot be split this way"]];
+document.getElementById("q13").innerHTML=q13.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="${r[2]}">${r[2]=="ok"?"Correct":"Wrong"}</td><td>${esc(r[3])}</td></tr>`).join("");
+
+const phases=[
+["0","Data integrity: the quality check, fixing values counted twice, garbled running totals, overlapping counts","done"],
+["A","Gold set of 105 questions, the scoring harness, and a measured starting point","done"],
+["D","The AI parser: form-filling with Claude Haiku, checks, refusals instead of silent drops (first two passes)","done"],
+["B","Run our own SPARQL server, and fall back to the local copy if it fails","todo"],
+["C","Pre-computed tables (DuckDB) so whole-country questions take under 1 second","todo"],
+["E","Combining two data sets: side by side, correlation, and suggesting the nearest answerable question","todo"],
+["E.5","Choosing the right chart every time, and the final number check on explanations","todo"],
+["F","Web page polish: live progress, 'understood as' chips, a drawer with table, CSV and SPARQL","todo"]];
+document.getElementById("phaselist").innerHTML=phases.map(p=>`<div class="phase"><b>${esc(p[0])}</b><span>${esc(p[1])}</span><span class="tag ${p[2]}">${p[2]=="done"?"Done":"To do"}</span></div>`).join("");
+
+const files=[
+["frontend/app.py","The web page (Streamlit): chat box, chart, table, PDF button, Chat and VAC modes"],
+["backend/main.py","The FastAPI service: /ask, /coverage, /report; the same assistant for other programs"],
+["backend/answer.py","The conductor: runs understand → check → query → compute → chart → explain"],
+["backend/parser.py","The AI parser: the plan form (schema), the AI prompt, name matching and all refusal checks"],
+["backend/nlu.py","Keyword rules that understand questions without AI, and turn a plan into queries"],
+["backend/entities.py","Finds places, categories and dates in text (aliases such as 'USA', typo-tolerant)"],
+["backend/followup.py, memory.py","Follow-up questions ('and Italy?') and the 30-minute conversation memory"],
+["backend/query_builder.py","Turns a plan into SPARQL from templates; knows how each data set stores its values"],
+["backend/catalog.py","Reads data/catalog.json: which data exists, where, when, at what level"],
+["backend/schema_sync.py","Builds the catalog by asking the data itself what it contains"],
+["backend/overlap.py","Prevents adding up overlapping counts (comorbidities)"],
+["backend/charts.py","Draws charts with Plotly"],
+["backend/narrator.py","Asks the AI for the explanation and checks its numbers"],
+["backend/llm.py, config.py","Talks to Claude Haiku and Groq in order, caches replies, reads settings"],
+["backend/report.py","Makes the PDF report"],
+["mirror/","Downloads CovKG, loads the local copy, checks it against the paper, runs the quality audit"],
+["store/","Runs SPARQL on the local copy or a server, with a cache"],
+["benchmarks/gold_set.py, gold_eval.py","The 105 test questions and the scorer"],
+["tests/","The 295 offline checks plus 21 real-data oracles"],
+["data/","catalog.json, member_index.json, population.json, results of evaluation runs (the big mirror is not in git)"],
+["docs/","DESIGN_V2.md (the plan), BASELINE_PHASE_A.md, PHASE_D.md and this page"]];
+document.getElementById("files").innerHTML=files.map(f=>`<tr><td><code>${esc(f[0])}</code></td><td>${esc(f[1])}</td></tr>`).join("");
+
+const howto=[
+["Teach a new nickname for a place or category ('Big Apple' → New York City)","ALIASES in backend/entities.py","run the tests"],
+["Change how the AI understands questions","PROMPT in backend/parser.py (tune with invented examples, not gold questions)","gold_eval plan --split tune --llm record"],
+["Add a field to the plan form","plan_schema() and resolve() in backend/parser.py; keep every field required","update tests/test_parser.py"],
+["Change why or when a question is refused","resolve() in backend/parser.py","tests/test_parser.py"],
+["Use a different AI model","ANTHROPIC_MODEL_PARSE / _NARRATE in .env","nothing else"],
+["Turn the AI off","USE_LLM=false in .env","rules and templates answer"],
+["Change a chart's look or chart type","backend/charts.py","look at it in the web page"],
+["Change the wording of answers","templates in backend/answer.py; AI instructions in backend/narrator.py","run the tests"],
+["Add a test question","OWNER or PARAPHRASE in benchmarks/gold_set.py, with the expected plan","gold_eval plan"],
+["Data changed or a new data set added","rerun python -m backend.schema_sync to rebuild the catalog","run the tests"]];
+document.getElementById("howto").innerHTML=howto.map(h=>`<tr><td>${esc(h[0])}</td><td><code>${esc(h[1])}</code></td><td>${esc(h[2])}</td></tr>`).join("");
+
+const libs=[
+["pyoxigraph","The database that holds the local copy of CovKG and answers SPARQL"],
+["pandas","Tables in Python: sums, rankings, joining results"],
+["rapidfuzz","Tolerates typos in place names ('Bavria')"],
+["anthropic","Talks to Claude Haiku 5.5 (understanding and explanations)"],
+["openai","Talks to Groq, the backup AI (an OpenAI-compatible service)"],
+["plotly","Interactive charts"],
+["streamlit","The web page"],
+["fastapi + uvicorn","The web service (API) and the server that runs it"],
+["reportlab, kaleido, pypdf","Make the PDF report, turn charts into pictures, test PDFs"],
+["python-dotenv","Reads settings from .env"],
+["requests, httpx, truststore","Downloads and web calls (truststore uses Windows certificates)"],
+["pytest","Runs the automatic checks"]];
+document.getElementById("libtable").innerHTML=libs.map(l=>`<tr><td><code>${esc(l[0])}</code></td><td>${esc(l[1])}</td></tr>`).join("");
+
+const cmds=[
+["1 · Create the environment (once)","python -m venv .venv\n.venv\\Scripts\\Activate.ps1\npip install -r requirements.txt"],
+["2 · Download CovKG and build the local copy (once, about 5.3 GB)","python -m mirror.build --download"],
+["3 · Build the catalog (once, or after the data changes; about 25 s)","python -m backend.schema_sync"],
+["4 · Start the chatbot web page","streamlit run frontend/app.py"],
+["5 · Optional: start the API (docs at http://127.0.0.1:8000/docs)","uvicorn backend.main:app --reload"],
+["6 · Run the offline checks","python -m pytest -q"],
+["7 · Run the real-data oracles (slow)","python -m pytest -m realdata -q"],
+["8 · Score understanding on the gold set (replay: free)","python -m benchmarks.gold_eval plan --llm replay"],
+["9 · Score full answers and write the report","python -m benchmarks.gold_eval full --llm replay\npython -m benchmarks.gold_eval report"]];
+document.getElementById("cmds").innerHTML=cmds.map((c,i)=>`<div class="cmd"><header><span>${esc(c[0])}</span><button type="button" data-i="${i}">Copy</button></header><pre><code>${esc(c[1])}</code></pre></div>`).join("");
+document.getElementById("cmds").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;try{await navigator.clipboard.writeText(cmds[b.dataset.i][1]);b.textContent="Copied"}catch{b.textContent="Select and copy"}setTimeout(()=>b.textContent="Copy",1500)});
+
+const env=[
+["USE_LLM","true or false: use the AI at all"],
+["LLM_PROVIDERS","the order of AI services, default anthropic,groq"],
+["ANTHROPIC_API_KEY / GROQ_API_KEY","your keys (never share or commit them)"],
+["ANTHROPIC_MODEL_PARSE / _NARRATE","which Claude model understands and which explains (default claude-haiku-5-5)"],
+["LLM_PARSE_THINKING","adaptive (default, more accurate) or disabled (about twice as fast, less accurate)"],
+["STORE_BACKEND","local copy or a SPARQL server"],
+["COVKG_MIRROR_DIR","where the local copy lives on disk"],
+["SPARQL_ENDPOINT","address of a SPARQL server, if used"],
+["QUERY_TIMEOUT","how long a query may run before giving up"]];
+document.getElementById("envtable").innerHTML=env.map(v=>`<tr><td><code>${esc(v[0])}</code></td><td>${esc(v[1])}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
