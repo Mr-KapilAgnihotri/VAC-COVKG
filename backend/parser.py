@@ -347,7 +347,7 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker, last=No
         if _is_grounded(p, grounded):
             kept.append(p)
         elif not any(p["name"] in (g.get("path") or [])[1:] for g in grounded["places"]):
-            notes.append(f"{p['name']} was not named in the question, so it was not used")
+            notes.append(f"{p['name']} was not named in the question, so it was not applied as a filter")
     places = kept
     if len(places) > 1:      # "Feni, Chittagong, Bangladesh": the outer names only locate the inner one
         inner = [p for p in places if not any(p["name"] in (o.get("path") or [])[1:] for o in places if o is not p)]
@@ -618,7 +618,7 @@ def resolve(js: dict, question: str, cat: Catalog, linker: EntityLinker, last=No
         "output": "text" if js["output_hint"] == "text" else None, "why": js["why"],
     })
     if js["per_100k"]:
-        notes.append("rates per 100,000 people were asked for")
+        notes.append("a rate per 100,000 people was asked for; rates are not calculated yet, so these are counts")
     return slots, notes, None
 
 

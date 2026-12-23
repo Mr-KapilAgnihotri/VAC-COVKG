@@ -1,0 +1,76 @@
+{
+ "generated": "2026-12-24",
+ "site": "https://bike-csecu.com/datasets/CovKG/",
+ "graphs": {
+  "https://bike-csecu.com/datasets/CovKG/graph/airPollutionDataset": {
+   "file": "airPollutionDataset/airPollutionFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/airPollutionDataset/airPollutionFact_tabox.ttl",
+   "bytes": 147613422,
+   "last_modified": "Tue, 26 Sep 2023 08:52:18 GMT",
+   "sha256": "9b8c7be246a2fe93e751f1abc36df7d84bf85310cbed86e05a5b9124447d159c"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/cdw": {
+   "file": "cdw.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/cdw.ttl",
+   "bytes": 41618,
+   "last_modified": "Mon, 16 Dec 2024 19:10:38 GMT",
+   "sha256": "091c0ac7293e8f935b14cfc0c1780f7eea74648d91c082851b4897c566de97e2"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/comorbidityDataset": {
+   "file": "comorbidityDataset/comorbidityFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/comorbidityDataset/comorbidityFact_tabox.ttl",
+   "bytes": 33696766,
+   "last_modified": "Mon, 20 Mar 2023 21:48:56 GMT",
+   "sha256": "cb2a9de7527d0e07008adc12337cd5aa9abaa0484cc8b737e1295ca9f107991b"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/ethnicityDataset": {
+   "file": "ethnicityDataset/ethnictyFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/ethnicityDataset/ethnictyFact_tabox.ttl",
+   "bytes": 11600277,
+   "last_modified": "Mon, 20 Mar 2023 22:04:08 GMT",
+   "sha256": "fea2171b8d5b3d45c65dd6f119e6e06fcba0caf6694af56ae3f8854c480dd477"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/occupationDataset": {
+   "file": "occupationDataset/occupationFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/occupationDataset/occupationFact_tabox.ttl",
+   "bytes": 7216844,
+   "last_modified": "Mon, 20 Mar 2023 22:36:12 GMT",
+   "sha256": "ae5dac1fc529a1957349f434339bf17925640b7d394ad0625f144133058af8ea"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/placeOfDeathDataset": {
+   "file": "placeOfDeathDataset/deathPlaceFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/placeOfDeathDataset/deathPlaceFact_tabox.ttl",
+   "bytes": 13213135,
+   "last_modified": "Mon, 20 Mar 2023 22:28:50 GMT",
+   "sha256": "9da7a2b8772c8969df279578329b38221ec1715367d22747a8115704512ba201"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/spatioTemporalDataset": {
+   "file": "spatioTemporalDataset/spatioTemporalFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/spatioTemporalDataset/spatioTemporalFact_tabox.ttl",
+   "bytes": 2093018050,
+   "last_modified": "Mon, 20 Mar 2023 22:11:06 GMT",
+   "sha256": "c27235e1ef39b21dfa0752fe0f936622e82aa4844e42a059286a181fcd73ba17"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/urbanicityDataset": {
+   "file": "urbanicityDataset/urbanicityFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/urbanicityDataset/urbanicityFact_tabox.ttl",
+   "bytes": 1446588213,
+   "last_modified": "Mon, 20 Mar 2023 22:40:20 GMT",
+   "sha256": "a807d68ab52460769cecdf11747aab860c834966360e01cb10d21e96675adaaf"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/vaccineHesitancyDataset": {
+   "file": "vaccineHesitancyDataset/vaccineHesitancyFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/vaccineHesitancyDataset/vaccineHesitancyFact_tabox.ttl",
+   "bytes": 6247520,
+   "last_modified": "Fri, 17 Jan 2025 21:29:58 GMT",
+   "sha256": "f62919de2ea4d97b7febab0a12eb810df4e528d6a27c30c318dbd6a0925278f8"
+  },
+  "https://bike-csecu.com/datasets/CovKG/graph/weatherDataset": {
+   "file": "weatherDataset/weatherFact_tabox.ttl",
+   "url": "https://bike-csecu.com/datasets/CovKG/weatherDataset/weatherFact_tabox.ttl",
+   "bytes": 2043757673,
+   "last_modified": "Mon, 20 Mar 2023 22:44:14 GMT",
+   "sha256": "2f8758bd9934b668ffeb3608580d24b4997e7ad5b37bf80851d1ac6a22ff3301"
+  }
+ }
+}

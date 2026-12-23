@@ -71,7 +71,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 <div><b>43.78 M</b>facts in the local copy of CovKG</div>
 <div><b>9</b>data sets, 28 countries</div>
 <div><b>95 / 105</b>test questions understood correctly (was 49)</div>
-<div><b>295</b>automatic checks that run without internet</div>
+<div><b>345</b>automatic checks that run without internet</div>
 </div>
 
 <figure class="diagram">
@@ -193,6 +193,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 <section class="band mist" id="rules">
 <div class="in">
 <h2>Safety rules the whole project follows</h2>
+<p><b>Every answer shows its evidence.</b> Under each answer, a Sources block gives how the question was understood, which data set was used, when it was published, which period it covers, and the formula with its numbers. "Verify this answer" opens the matched CovKG records, links, file checksums and SPARQL. Its button recomputes the numbers from the raw records by a second, separate route. Ordinary code writes all of this, never the AI.</p>
 <div class="rules">
 <div><b>The AI never writes database queries</b><p>It only fills in a form. Code with fixed templates builds every query, so a confused AI cannot fetch the wrong data.</p></div>
 <div><b>Every number is grounded</b><p>Numbers in the explanation must come from computed facts. The test harness checks this on every answer, and today 100% are grounded.</p></div>
@@ -215,7 +216,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 <section class="band mist" id="tests">
 <div class="in">
 <h2>How we know it works</h2>
-<h3>1. Offline checks (295)</h3>
+<h3>1. Offline checks (345)</h3>
 <p><code>pytest</code> runs small fake data sets through every part: loading, catalog, query building, understanding, answering, charts, PDF, the API and the parser's refusals. No internet, no AI, about 35 seconds.</p>
 <h3>2. Real-data oracles (21)</h3>
 <p>For each of the 13 questions, a separate hand-written SPARQL query computes the true answer from the real copy. The chatbot's number must match it. Run with <code>-m realdata</code>; this takes a while.</p>
@@ -283,7 +284,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offs
 <thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
 <tbody id="envtable"></tbody>
 </table></div>
-<p class="note">Page updated 21 December 2026, branch covkg-chatbot.</p>
+<p class="note">Page updated 24 December 2026, branch covkg-chatbot.</p>
 </div>
 </section>
 
@@ -310,6 +311,7 @@ const phases=[
 ["0","Data integrity: the quality check, fixing values counted twice, garbled running totals, overlapping counts","done"],
 ["A","Gold set of 105 questions, the scoring harness, and a measured starting point","done"],
 ["D","The AI parser: form-filling with Claude Haiku, checks, refusals instead of silent drops (first two passes)","done"],
+["D.5","Provenance: sources, formulas, links and a one-click recompute for every answer","done"],
 ["B","Run our own SPARQL server, and fall back to the local copy if it fails","todo"],
 ["C","Pre-computed tables (DuckDB) so whole-country questions take under 1 second","todo"],
 ["E","Combining two data sets: side by side, correlation, and suggesting the nearest answerable question","todo"],
@@ -319,7 +321,7 @@ document.getElementById("phaselist").innerHTML=phases.map(p=>`<div class="phase"
 
 const files=[
 ["frontend/app.py","The web page (Streamlit): chat box, chart, table, PDF button, Chat and VAC modes"],
-["backend/main.py","The FastAPI service: /ask, /coverage, /report; the same assistant for other programs"],
+["backend/main.py","The FastAPI service: /ask, /verify, /coverage, /report; the same assistant for other programs"],
 ["backend/answer.py","The conductor: runs understand → check → query → compute → chart → explain"],
 ["backend/parser.py","The AI parser: the plan form (schema), the AI prompt, name matching and all refusal checks"],
 ["backend/nlu.py","Keyword rules that understand questions without AI, and turn a plan into queries"],
@@ -329,6 +331,8 @@ const files=[
 ["backend/catalog.py","Reads data/catalog.json: which data exists, where, when, at what level"],
 ["backend/schema_sync.py","Builds the catalog by asking the data itself what it contains"],
 ["backend/overlap.py","Prevents adding up overlapping counts (comorbidities)"],
+["backend/provenance.py, grounding.py","Attaches the sources and formulas; withholds any number that cannot be traced"],
+["backend/verify.py","Recomputes an answer from the raw records, only when asked"],
 ["backend/charts.py","Draws charts with Plotly"],
 ["backend/narrator.py","Asks the AI for the explanation and checks its numbers"],
 ["backend/llm.py, config.py","Talks to Claude Haiku and Groq in order, caches replies, reads settings"],
@@ -336,9 +340,9 @@ const files=[
 ["mirror/","Downloads CovKG, loads the local copy, checks it against the paper, runs the quality audit"],
 ["store/","Runs SPARQL on the local copy or a server, with a cache"],
 ["benchmarks/gold_set.py, gold_eval.py","The 105 test questions and the scorer"],
-["tests/","The 295 offline checks plus 21 real-data oracles"],
+["tests/","The 345 offline checks plus 34 real-data checks"],
 ["data/","catalog.json, member_index.json, population.json, results of evaluation runs (the big mirror is not in git)"],
-["docs/","DESIGN_V2.md (the plan), BASELINE_PHASE_A.md, PHASE_D.md and this page"]];
+["docs/","DESIGN_V2.md (the plan), BASELINE_PHASE_A.md, PHASE_D.md, PHASE_D5.md and this page"]];
 document.getElementById("files").innerHTML=files.map(f=>`<tr><td><code>${esc(f[0])}</code></td><td>${esc(f[1])}</td></tr>`).join("");
 
 const howto=[

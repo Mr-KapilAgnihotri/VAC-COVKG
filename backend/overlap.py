@@ -117,6 +117,7 @@ def shares(results: list, cat: Catalog, store) -> dict | None:
     """Mention shares for results split by an overlapping level: value / deaths in the reference data set for
     the same places and period. Returns facts about the denominator (or None if not applicable)."""
     info = None
+    aux = []
     for r in results:
         p = r.plan
         if not overlapping(cat, p.cuboid, p.group_by) or r.df.empty:
@@ -127,6 +128,9 @@ def shares(results: list, cat: Catalog, store) -> dict | None:
             d = qb.execute(qb.CubePlan(op="rank", cuboid=ref, measure=p.measure, group_by="country", filters=geo,
                                        time=qb.TimeSpec(p.time.start, p.time.end)), store, cat)
             deaths = float(d.df["value"].sum())
+            aux.append({"role": "denominator", "plan": d.plan, "countries": sorted(d.semantics),
+                        "purpose": "denominator: all COVID deaths, same places and period",
+                        "sparql": [x.sparql for x in d.parts], "data": d.df.to_dict("records")})
         except qb.PlanError:
             deaths = 0.0
         if deaths > 0:
@@ -141,5 +145,5 @@ def shares(results: list, cat: Catalog, store) -> dict | None:
                             + (f" (shares are of all {deaths:,.0f} COVID deaths in the CDC place-of-death data)"
                                if deaths > 0 else ""))
         info = {"deaths": deaths, "reference": ref, "level": p.group_by,
-                "over_100": [str(n) for n, v in zip(r.df["group"], r.df["value"]) if deaths and v > deaths]}
+                "over_100": [str(n) for n, v in zip(r.df["group"], r.df["value"]) if deaths and v > deaths], "aux": aux}
     return info

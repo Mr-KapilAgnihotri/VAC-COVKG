@@ -107,6 +107,7 @@ class PlanResult:
     seconds: float = 0.0
     cached: bool = False
     source: str = ""
+    total: float | None = None    # share / breakdown: the sum over ALL groups, the denominator of the shares
 
 
 # =========================================================================== validation
@@ -860,6 +861,7 @@ def execute(plan: CubePlan, store, cat: Catalog) -> PlanResult:
         else:
             frames.append(df[["grp", "grp_name", "value"]])
 
+    whole = None
     if plan.op == "trend":
         out = pd.concat(frames).groupby(["bucket", "ser", "ser_name"], as_index=False)["value"].sum()
         g = plan.time.grain
@@ -883,6 +885,7 @@ def execute(plan: CubePlan, store, cat: Catalog) -> PlanResult:
         if plan.op in ("share", "breakdown"):
             if _shares_valid(plan, cat):
                 out["share"] = (out["value"] / total * 100).round(2) if total else 0.0
+                whole = float(total)
             else:
                 out["share"] = float("nan")
                 parent = (cat.level(plan.group_by).get("parent") or {}).get("level")
@@ -890,7 +893,7 @@ def execute(plan: CubePlan, store, cat: Catalog) -> PlanResult:
                                + (f" (one per {parent})" if parent else "")
                                + ": values are cases on days in that band and do not add up to a total"
                                + (f"; pick one {parent} for shares" if parent else ""))
-    return PlanResult(plan, out, parts, caveats, semantics, round(secs, 3), all_cached, store.source)
+    return PlanResult(plan, out, parts, caveats, semantics, round(secs, 3), all_cached, store.source, whole)
 
 
 def _bucket_name(grain: str, iso_day: str) -> str:

@@ -103,6 +103,24 @@ def ask(q: Question) -> dict:
         raise HTTPException(status_code=500, detail=f"{exc.__class__.__name__}: {exc}") from exc
 
 
+class VerifyRequest(BaseModel):
+    plans: list[dict] = Field(..., min_length=1, max_length=20, description="provenance.verify.plans of an answer")
+    data: list[list[dict]] = Field(..., min_length=1, max_length=20, description="provenance.verify.data of an answer")
+
+
+@app.post("/verify")
+def verify_answer(r: VerifyRequest) -> dict:
+    """Recompute an answer's numbers from the raw records, by a second route (backend/verify.py). On demand
+    only: a whole-US question can take a few minutes."""
+    from backend.query_builder import PlanError
+    from backend.verify import verify
+    a = get_assistant()
+    try:
+        return verify(r.plans, r.data, a.store, a.cat)
+    except (PlanError, KeyError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=f"not a plan this chatbot can run: {exc}") from exc
+
+
 @app.post("/reset")
 def reset(s: Session) -> dict:
     return {"session_id": s.session_id, "reset": get_assistant().memory.reset(s.session_id)}

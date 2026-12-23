@@ -60,6 +60,17 @@ def ask(question: str) -> dict:
     return local_assistant().ask(question, sid).to_dict()
 
 
+def recompute(ticket: dict) -> dict:
+    """The answer's numbers worked out again from the raw records (on demand)."""
+    if st.session_state.get("mode") == "api":
+        r = requests.post(f"{config.API_URL}/verify", json=ticket, timeout=900)
+        r.raise_for_status()
+        return r.json()
+    from backend.verify import verify
+    bot = local_assistant()
+    return verify(ticket["plans"], ticket["data"], bot.store, bot.cat)
+
+
 def reset_memory() -> None:
     sid = st.session_state.get("session_id")
     if sid:
@@ -106,6 +117,82 @@ def took(a: dict) -> str:
         return ""
 
 
+# --------------------------------------------------------------------------- sources and verification
+def render_sources(a: dict, key: str) -> None:
+    """Always visible: which data, how old, which period, how the number was made. No IRIs, no SPARQL."""
+    from backend import provenance as pv
+    p = a.get("provenance") or {}
+    if not p.get("sources"):
+        return
+    with st.container(border=True):
+        if p.get("understood_as"):
+            st.markdown(f"**Understood as:** {p['understood_as']}")
+        st.markdown("**Sources**  \n" + "  \n".join(pv.summary_lines(p)))
+        if pv.formula_line(p):
+            st.markdown(f"**How it was calculated:** {pv.formula_line(p)}")
+        if a.get("table"):
+            st.download_button("⬇ Data (CSV)", pd.DataFrame(a["table"]).to_csv(index=False).encode("utf-8-sig"),
+                               file_name="covkg-answer.csv", mime="text/csv", key=f"csv-{key}")
+
+
+def render_verify(a: dict, key: str) -> None:
+    from backend import provenance as pv
+    p = a.get("provenance") or {}
+    if not p:
+        return
+    for c in p.get("checks", []):
+        st.markdown(("✅ " if c["passed"] else "⚠ ") + c["name"] + (f" ({c['detail']})" if c["detail"] else ""))
+    if p.get("verify"):
+        if st.button("Recompute from the raw records", key=f"verify-{key}",
+                     help="A second, separate calculation. Seconds for a region; a few minutes for the whole US."):
+            with st.spinner("Reading the raw records and calculating again…"):
+                try:
+                    st.session_state[f"verified-{a.get('answered_at')}"] = recompute(p["verify"])
+                except Exception as exc:  # noqa: BLE001  a failed check is reported, never shown as a pass
+                    st.error(f"The recomputation could not run: {str(exc)[:200]}")
+        v = st.session_state.get(f"verified-{a.get('answered_at')}")
+        if v:
+            from backend.verify import result_lines
+            (st.success if v["matched"] else st.warning)("  \n".join(result_lines(v)))
+            sample = [{"region": s["region"], "time": s["time"], "used": s["used"],
+                       "values on the record": ", ".join(f"{x:,.0f}" for x in s["values"]), "record": s["record"]}
+                      for r in v["results"] for s in r["sample"]]
+            if sample:
+                st.caption("Sample of the records behind the answer")
+                st.dataframe(pd.DataFrame(sample), use_container_width=True, hide_index=True)
+    if p.get("calculations"):
+        st.markdown("##### Calculation")
+        st.markdown("\n".join("- " + pv.calculation_line(c) for c in p["calculations"]))
+    if p.get("method"):
+        st.markdown("##### How the counts were made")
+        st.markdown("\n".join("- " + m["text"] for m in p["method"]))
+    for r in p.get("rules", []):
+        st.markdown(f"**{r['title']}** ({r['data_set']}): {r['why']}")
+    if p.get("left_out"):
+        st.markdown("**Not included:** " + " ".join(x if x.endswith(".") else x + "." for x in p["left_out"]))
+    if p.get("entities"):
+        st.markdown("##### Matched names and outside links")
+        st.dataframe(pd.DataFrame([{"name": e["name"], "kind": e["level"], "used as": e["role"],
+                                    "Wikidata": e["links"].get("wikidata"), "GeoNames": e["links"].get("geonames"),
+                                    "ESCO": e["links"].get("esco"), "CovKG IRI": e["iri"]} for e in p["entities"]]),
+                     use_container_width=True, hide_index=True,
+                     column_config={c: st.column_config.LinkColumn(c) for c in ("Wikidata", "GeoNames", "ESCO")})
+        if any(not e["links"] for e in p["entities"]):
+            st.caption("An empty link means CovKG gives none for that member (diseases, race, weather, place of death, "
+                       "urbanicity and survey answers have none).")
+    covkg = [s for s in p["sources"] if s["kind"] == "covkg"]
+    if covkg:
+        st.markdown("##### Data files")
+        st.dataframe(pd.DataFrame([{"source": s["id"], "file": s["dump_file"], "named graph": s["named_graph"],
+                                    "published": s["dump_date"], "SHA-256": s["sha256"]} for s in covkg]),
+                     use_container_width=True, hide_index=True)
+    st.caption(f"Paper: {p['references']['paper']} · query templates {p['execution']['templates']} · "
+               f"{p['execution']['engine_text']}")
+    import json
+    st.download_button("⬇ Full provenance (JSON)", json.dumps(p, indent=1, ensure_ascii=False).encode("utf-8"),
+                       file_name="covkg-provenance.json", mime="application/json", key=f"prov-{key}")
+
+
 # --------------------------------------------------------------------------- one answer
 def render_answer(a: dict, key: str) -> None:
     if a.get("followup"):
@@ -131,13 +218,19 @@ def render_answer(a: dict, key: str) -> None:
         else:
             with st.expander("Data behind the chart"):
                 st.dataframe(pd.DataFrame(a["table"]), use_container_width=True, hide_index=True)
+    render_sources(a, key)
     if a.get("sparql") or a.get("plans"):
-        with st.expander("How this was answered"):
+        checked = st.session_state.get(f"verify-{key}") or f"verified-{a.get('answered_at')}" in st.session_state
+        with st.expander("Verify this answer: calculation, records, links and SPARQL", expanded=bool(checked)):
+            render_verify(a, key)
+            st.markdown("##### How it was answered")
             st.markdown(f"**Understood by** {'the LLM (validated)' if a.get('nlu_source') == 'llm' else 'rules'}"
                         f" · **text by** {'the LLM, numbers checked against the facts' if a.get('narration_source') == 'llm' else 'template'}"
                         f" · **query time** {a.get('query_seconds', 0):.2f} s" + (" (cache)" if a.get("cached") else ""))
+            purposes = (a.get("provenance") or {}).get("queries") or []
             for i, q in enumerate(a.get("sparql", []), 1):
-                st.markdown(f"**SPARQL {i}**")
+                why = purposes[i - 1] if i <= len(purposes) else None
+                st.markdown(f"**SPARQL {i}**" + (f" · source [{why['source']}] · {why['purpose']}" if why else ""))
                 st.code(q, language="sparql")
             with st.popover("Plan (JSON)"):
                 st.json(a.get("plans", []))

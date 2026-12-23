@@ -318,6 +318,7 @@ On failure there is one repair pass, then the template text alone.
 | B | Self-hosted engine benchmark and choice; router; fingerprint; dimensions graph | Same 21 oracle values from every source; kill-test of the fallback |
 | C | Pre-aggregated tables + DuckDB; verification against SPARQL | Whole-US questions < 1 s; table totals = live SPARQL |
 | D | LLM parser (schema, retrieve-then-choose, resolver, `followup_mode`, catalog route) | Plan accuracy ≥ 95% on paraphrases and multi-turn |
+| D.5 | Provenance: sources, formulas, links, fingerprints, on-demand recompute | Every number of the 13 answers traces to a source and recomputes exactly |
 | E | Join planner: grain lattice (geo, time, ISCO), filter / align / correlate, nearest-answerable suggestions | Cross-data-set gold questions = oracles; traps refused |
 | E.5 | Visualization planner, takeaways, narrative contract, number check | Chart choice ≥ 95% appropriate; 100% grounded numbers |
 | F | UI: streaming, chips, drawer, rate switch, starter panel | Browser-verified, VAC and Chat modes |
@@ -347,6 +348,12 @@ like the US; the denominator for "% of deaths mentioning X" is the CDC place-of-
 - Plan accuracy 95/105 (baseline 49): tuning split 71/74, held-out split 24/31; paraphrase + multi-turn 23/25 (bar 95%).
 - About $0.14 in Haiku credits.
 - Second pass: `include_population`, catalog default levels, ISCO groups enforced for groups of workers, a latency log. Tuning split 74/74. A fresh blind hold-out from the owner comes next.
+
+**Phase D.5 status (24 Dec 2026): done.** Provenance of every number; details in `docs/PHASE_D5.md`.
+- Sources block, Verify section, PDF appendix; provenance object in `/ask`; `POST /verify` recomputes from raw records on demand.
+- The name-and-number check of §6 is brought forward from E.5.
+- Exit test 13/13: every number traces to a source and recomputes exactly.
+- Phase C tables must carry their named graph, building query, template version, source fingerprint and check result.
 
 Phase 0 comes first because it is a known wrong answer in today's system. Phase A comes next so every later phase is measured against a baseline.
 

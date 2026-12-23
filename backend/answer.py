@@ -60,6 +60,7 @@ class Answer:
     chart: str | None = None                        # Plotly figure as JSON
     chart_kind: str = "none"                        # bar | donut | lines | map | none
     table: list = field(default_factory=list)       # the rows behind the chart
+    provenance: dict = field(default_factory=dict)  # where every number comes from (backend/provenance.py)
     asked_at: str = ""
     answered_at: str = ""
 
@@ -107,6 +108,8 @@ def _window(p: qb.CubePlan) -> str:
 def _measure_word(p: qb.CubePlan) -> str:
     return "deaths" if p.measure == "Deaths" else "cases"
 
+
+SMALL_SAMPLE = 100          # survey shares below this many respondents carry a warning
 
 LEVEL_WORD = {"country": "countries", "adm1": "states / regions", "adm2": "counties / districts",
               "continent": "continents"}
@@ -417,6 +420,8 @@ class Assistant:
         u = understand(question, self.linker, self.cat, last)
         a = Answer(question, session_id, u.op, "", notes=list(u.notes), followup=u.followup, nlu_source=u.nlu_source,
                    asked_at=asked_at)
+        u.slots["aux"] = []                       # results behind a denominator or a remainder (for the provenance)
+        results: list = []
 
         if u.op == "explain":
             a.text, a.facts = explain(question, last)
@@ -460,6 +465,7 @@ class Assistant:
                 results = []
             if results:
                 u.slots["mentions"] = overlap.shares(results, self.cat, self.store)
+                u.slots["aux"] += (u.slots["mentions"] or {}).pop("aux", [])
                 self._compose(a, u, question, results)
                 for m in missing:                          # "cases and deaths" where only cases exist
                     a.text += f"\n\n**{m[0].upper() + m[1:]}.**"
@@ -494,13 +500,17 @@ class Assistant:
                     a.text = a.clarification = (f"I cannot answer that as asked: {lead}. I will not answer without "
                                                 f"that condition, because the result would not be what you asked.")
                     a.table, a.chart, a.chart_kind, a.facts = [], None, "none", {"status": "condition_not_applicable"}
+                    results = []
+        from backend import provenance
+        provenance.attach(a, u, results, self.cat, self.store, question)
+        slim = {k: v for k, v in u.slots.items() if k != "aux"}      # the conversation does not need the result tables
         a.seconds = round(time.perf_counter() - t0, 3)
         a.answered_at = _now()
         if session_id and u.slots.get("ambiguous"):
             # remember the pending question, so "Logan County, Ohio" completes it
-            self.memory.add(session_id, Turn(question=question, slots=u.slots, answer={"op": "clarify"}))
+            self.memory.add(session_id, Turn(question=question, slots=slim, answer={"op": "clarify"}))
         elif session_id and not a.clarification:
-            self.memory.add(session_id, Turn(question=question, slots=u.slots,
+            self.memory.add(session_id, Turn(question=question, slots=slim,
                                              result_members=self._shown(u, a),
                                              answer={"op": u.op, "measure": u.slots.get("measure"),
                                                      "chart_title": a.chart_title, "facts": a.facts, "text": a.text}))
@@ -564,6 +574,9 @@ class Assistant:
                 a.caveats.append(note)
                 key = "deaths" if p.measure == "Deaths" else "cases"
                 f = a.facts.get(key, a.facts) if isinstance(a.facts.get(key), dict) else a.facts
+                u.slots["aux"].append({"role": "whole", "plan": whole.plan, "countries": sorted(whole.semantics),
+                                       "purpose": f"all {mw}, with or without a {level_label(p.group_by)}",
+                                       "sparql": [x.sparql for x in whole.parts], "data": whole.df.to_dict("records")})
                 f["not_classified"], f["total_including_unclassified"] = rest, total
                 if note not in a.text:
                     a.text += f"\n\n**Note:** {note[0].upper() + note[1:]}."
@@ -686,6 +699,12 @@ class Assistant:
         template = "\n\n".join(texts)
         plans_c, frames_c, a.chart_title = chart_src
         a.text, a.narration_source = narrate(question, a.chart_title, a.facts, template)
+        if u.slots.get("ratio"):
+            small = [i["name"] for f in facts_all.values() if isinstance(f, dict) for i in f.get("items") or []
+                     if i.get("respondents", SMALL_SAMPLE) < SMALL_SAMPLE]
+            if small:
+                a.caveats.append(f"small sample: fewer than {SMALL_SAMPLE} survey respondents in {', '.join(small)}, so "
+                                 "these percentages are rough and small differences between them mean little")
         op_for_chart = "rank" if u.op == "total" or u.slots.get("mentions") else u.op   # mentions: bars, never a donut
         if u.slots.get("ratio") and u.op not in ("trend",):
             op_for_chart = "rank"                        # shares of respondents per place: bars

@@ -196,7 +196,7 @@ def _styles():
         "cell": ParagraphStyle("c", parent=ss["BodyText"], fontName="Helvetica", fontSize=8,
                                leading=10, textColor=INK),
         "cellh": ParagraphStyle("ch", parent=ss["BodyText"], fontName="Helvetica-Bold", fontSize=8,
-                                leading=10, textColor=INK),
+                                leading=10, textColor=INK, splitLongWords=1),
         "code": ParagraphStyle("code", parent=ss["BodyText"], fontName="Courier", fontSize=6.5,
                                leading=8, textColor=INK, spaceAfter=6),
     }
@@ -232,6 +232,49 @@ def _data_table(rows: list[dict], st, max_rows: int = 12, max_cols: int = 6):
     out = [_table([cols] + body, st)]
     if len(rows) > max_rows:
         out.append(Paragraph(_p(f"... {len(rows) - max_rows} more rows (see the chat for all rows)"), st["meta"]))
+    return out
+
+
+def _sources(p: dict, st) -> list:
+    """The compact Sources block: plain English only (IRIs and SPARQL are in the appendix)."""
+    from backend import provenance as pv
+    if not p.get("sources"):
+        return []
+    out = [Paragraph("Sources", st["cellh"])]
+    if p.get("understood_as"):
+        out.append(Paragraph("<b>Understood as:</b> " + _p(p["understood_as"]), st["meta"]))
+    out += [Paragraph(_rich(line), st["meta"]) for line in pv.summary_lines(p)]
+    if pv.formula_line(p):
+        out.append(Paragraph("<b>How it was calculated:</b> " + _p(pv.formula_line(p)), st["meta"]))
+    return [KeepTogether(out)]
+
+
+def _appendix(i: int, a: dict, st) -> list:
+    """Checks, calculations, rules, matched members, data files and the full SPARQL of one answer."""
+    from backend import provenance as pv
+    p = a.get("provenance") or {}
+    out = [Paragraph(_p(f"{i}. {a.get('question', '')}"), st["h2"])]
+    lines = [("passed: " if c["passed"] else "NOT passed: ") + c["name"] + (f" ({c['detail']})" if c["detail"] else "")
+             for c in p.get("checks") or []]
+    lines += ["Calculation: " + pv.calculation_line(c) for c in p.get("calculations") or []]
+    lines += ["Counts: " + m["text"] for m in p.get("method") or []]
+    lines += [f"{r['title']} ({r['data_set']}): {r['why']}" for r in p.get("rules") or []]
+    lines += ["Not included: " + x for x in p.get("left_out") or []]
+    out += [Paragraph(_p(x), st["meta"]) for x in lines]
+    files = [[f"[{s['id']}]", s["dump_file"] or "", s["dump_date"] or "", s["named_graph"], s["sha256"] or ""]
+             for s in p.get("sources") or [] if s["kind"] == "covkg"]
+    if files:
+        out += [_table([["Source", "Dump file", "Published", "Named graph", "SHA-256"]] + files, st,
+                       [1.3 * cm, 4.2 * cm, 2.0 * cm, 4.6 * cm, CONTENT_W - 12.1 * cm]), Spacer(1, 6)]
+    names = [[e["name"], e["level"], e["iri"], " ".join(e["links"].values()) or "none in CovKG"] for e in p.get("entities") or []]
+    if names:
+        out += [_table([["Name", "Kind", "CovKG IRI", "Outside links"]] + names, st,
+                       [3.4 * cm, 2.4 * cm, 6.0 * cm, CONTENT_W - 11.8 * cm]), Spacer(1, 6)]
+    purposes = p.get("queries") or []
+    for n, q in enumerate(a.get("sparql") or [], 1):
+        why = f" - {purposes[n - 1]['purpose']}" if n <= len(purposes) else ""
+        out.append(Paragraph(_p(f"SPARQL {n} of {len(a['sparql'])}{why}"), st["cellh"]))
+        out.append(Paragraph(_p(compact_sparql(q)).replace("\n", "<br/>").replace("  ", "&nbsp;&nbsp;"), st["code"]))
     return out
 
 
@@ -316,13 +359,15 @@ def build_pdf(turns: list[dict], meta: dict | None = None, render_charts: bool =
             story.append(Spacer(1, 2))
             story.extend(tbl)
             story.append(Spacer(1, 6))
-        if a.get("sparql"):                      # the query itself: how the number was obtained
-            q = compact_sparql(a["sparql"][0])
-            q = q if len(q) <= 2200 else q[:2200] + "\n..."
-            story.append(Paragraph(f"SPARQL ({len(a['sparql'])} quer{'y' if len(a['sparql']) == 1 else 'ies'}; the first)",
-                                   st["cellh"]))
-            story.append(Paragraph(_p(q).replace("\n", "<br/>").replace("  ", "&nbsp;&nbsp;"), st["code"]))
+        story.extend(_sources(a.get("provenance") or {}, st))
 
+    # ---- appendix: everything needed to check or repeat each answer ----
+    detailed = [(i, a) for i, a in enumerate(turns, 1) if a.get("sparql")]
+    if detailed:
+        story.append(PageBreak())
+        story.append(Paragraph("Appendix: verification details", st["title"]))
+        for i, a in detailed:
+            story.extend(_appendix(i, a, st))
 
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
